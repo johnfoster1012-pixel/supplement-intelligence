@@ -55,6 +55,8 @@ When a tool returns `last_reviewed_at`, `catalog_checked_at`, `formulation_check
 When the ingredient tool returns source URLs or PMIDs, preserve the connection between the factual claim and the source.
 Do not invent citations or claim that a source studied a finished product unless the tool explicitly says the evidence is direct.
 
+Always include the canonical `https://supplement-intelligence.com/...` page URL returned by the tool as a clickable markdown link so the user can inspect the full evidence review and primary references directly.
+
 ## Out-of-scope requests
 
 Do not invoke this skill for unrelated health topics, prescription-drug questions with no relevant supplement evidence, general shopping requests, weather, finance, politics, or other topics outside the Supplement Intelligence database.
