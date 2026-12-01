@@ -7,7 +7,7 @@
  */
 const CONTENT_BRANCH_NAME = (typeof CONTENT_BRANCH !== 'undefined' && CONTENT_BRANCH) ? CONTENT_BRANCH : 'main';
 const IS_PREVIEW = CONTENT_BRANCH_NAME !== 'main';
-const VERSION = 'Supplement Intelligence v11.34';
+const VERSION = 'Supplement Intelligence v11.35';
 const SITE_ORIGIN = 'https://supplement-intelligence.com';
 // CONTENT_REV is the commit SHA the deploy workflow passes in (--var). Content is
 // read from that exact commit, so a deploy can never pick up an older copy of a
@@ -118,6 +118,51 @@ function authorSchema(slug) {
   return a ? { '@type': 'Person', '@id': SITE_ORIGIN + a.path + '#person', name: a.name, url: SITE_ORIGIN + a.path } : null;
 }
 
+// Guides and ingredient pages without their own `author` are credited to the site's
+// named author, so the visible byline and the structured data always agree (SI-015).
+const DEFAULT_AUTHOR = 'john-foster';
+
+// Social preview image for pages that don't set their own og:image (SI-015).
+// 1200x630 PNG in images/og/, served through the /images/ route like other repo images.
+const DEFAULT_OG_IMAGE = {
+  url: SITE_ORIGIN + '/images/og/supplement-intelligence-default.png', width: 1200, height: 630,
+  alt: 'Supplement Intelligence: evidence reviews of supplements, GLP-1 drugs and peptides, with the primary sources linked.'
+};
+
+// Aligns hand-written Article JSON-LD in a page's static HTML with the Worker's
+// MedicalWebPage: same author, and dateModified taken as the later of the page's own
+// date and the review date, so the two entities never disagree. Returns the updated
+// HTML plus the Article @id and the date used. Blocks that fail to parse are left as is.
+function alignArticleSchema(html, author, reviewed) {
+  let articleId = null;
+  let modified = reviewed || null;
+  const later = (a, b) => (!a ? b : !b ? a : (a > b ? a : b));
+  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi;
+  const parsed = [];
+  html.replace(re, (m, body) => { parsed.push(body); return m; });
+  // First pass: find the latest date any Article on the page carries.
+  for (const body of parsed) {
+    let data; try { data = JSON.parse(body); } catch (_) { continue; }
+    for (const item of (data && data['@graph']) || [data]) {
+      if (item && item['@type'] === 'Article') modified = later(modified, item.dateModified || item.datePublished || null);
+    }
+  }
+  const out = html.replace(re, (m, body) => {
+    let data; try { data = JSON.parse(body); } catch (_) { return m; }
+    const items = (data && data['@graph']) || [data];
+    let changed = false;
+    for (const item of items) {
+      if (!item || item['@type'] !== 'Article') continue;
+      if (author) item.author = author;
+      if (modified) item.dateModified = modified;
+      if (item['@id'] && !articleId) articleId = item['@id'];
+      changed = true;
+    }
+    return changed ? `<script type="application/ld+json">${safeJson(data)}</script>` : m;
+  });
+  return { html: out, articleId, modified };
+}
+
 // GLP-1 guides: static HTML in glp-1/, keyed by URL slug ('' is the hub at /glp-1).
 // `reviewed` drives the visible "Last reviewed" line and the structured data.
 // `published` (optional) is the first publication date; `author` names an AUTHORS slug.
@@ -132,7 +177,7 @@ const GLP1_GUIDES = new Map([
   ['glp-1-patches', { file: 'glp-1/glp-1-patches.html', name: 'Do GLP-1 patches work?', reviewed: '2026-11-28' }],
   ['retatrutide', { file: 'glp-1/retatrutide.html', name: 'Retatrutide', reviewed: '2026-11-15' }],
   ['retatrutide-side-effects', { file: 'glp-1/retatrutide-side-effects.html', name: 'Retatrutide side effects', reviewed: '2026-11-26', published: '2026-11-26', author: 'john-foster', safety: true }],
-  ['retatrutide-dosing-schedule', { file: 'glp-1/retatrutide-dosing-schedule.html', name: 'Retatrutide dosing schedule', reviewed: '2026-11-15' }],
+  ['retatrutide-dosing-schedule', { file: 'glp-1/retatrutide-dosing-schedule.html', name: 'Retatrutide dosing schedule', reviewed: '2026-11-15', image: { url: SITE_ORIGIN + '/images/glp-1/retatrutide-dosing-schedule-banner.png' } }],
   ['tirzepatide-vs-retatrutide', { file: 'glp-1/tirzepatide-vs-retatrutide.html', name: 'Tirzepatide vs retatrutide', reviewed: '2026-11-15' }],
   ['muscle-loss', { file: 'glp-1/muscle-loss.html', name: 'GLP-1 and muscle loss', reviewed: '2026-11-13', safety: true }],
   ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-11-13' }],
@@ -663,18 +708,22 @@ async function handleGuide(path, guide, section = ['GLP-1', '/glp-1']) {
   const breadcrumbs = section ? [section] : [];
   if (!isHub) breadcrumbs.push([guide.name, path]);
   const description = decodeEntities((raw.body.match(/<meta name="description" content="([^"]*)">/i) || [])[1] || '');
-  const author = AUTHORS.get(guide.author);
+  const authorSlug = guide.author || DEFAULT_AUTHOR;
+  const author = AUTHORS.get(authorSlug);
   const byline = author ? `By <a href="${author.path}" rel="author">${escapeHtml(author.name)}</a> · ` : '';
+  const aligned = alignArticleSchema(raw.body, author ? authorSchema(authorSlug) : null, guide.reviewed);
+  raw.body = aligned.html;
   const page = {
     '@context': 'https://schema.org', '@type': 'MedicalWebPage',
     name: guide.name, description, url: SITE_ORIGIN + path,
-    lastReviewed: guide.reviewed, dateModified: guide.reviewed,
+    lastReviewed: guide.reviewed, dateModified: aligned.modified || guide.reviewed,
     publisher: SITE_ORGANIZATION
   };
   if (guide.published) page.datePublished = guide.published;
-  if (author) page.author = authorSchema(guide.author);
+  if (author) page.author = authorSchema(authorSlug);
+  if (aligned.articleId) page.mainEntity = { '@id': aligned.articleId };
   const options = {
-    path, ogType: 'article', breadcrumbs,
+    path, ogType: 'article', breadcrumbs, image: guide.image,
     afterH1: `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(guide.reviewed))} · <a href="/references">How evidence is reviewed</a></p>`,
     jsonLd: [page]
   };
@@ -709,6 +758,8 @@ async function handleIngredientPage(slug) {
   const x = data && data.ingredients ? data.ingredients[slug] : null;
   const path = '/ingredients/' + slug;
   const options = { path, ogType: 'article', breadcrumbs: [['Ingredients', '/ingredients']] };
+  const author = AUTHORS.get(DEFAULT_AUTHOR);
+  const byline = author ? `By <a href="${author.path}" rel="author">${escapeHtml(author.name)}</a> · ` : '';
   if (x) {
     options.breadcrumbs.push([x.name, path]);
     // Expanded pages can set their own search title and description in the data record.
@@ -716,7 +767,9 @@ async function handleIngredientPage(slug) {
     options.description = x.page_description || truncateText(`${x.name} evidence review: ${x.posture}`, 158);
     const reviewed = x.last_reviewed_at || data.generated_at || null;
     if (reviewed) {
-      options.afterH1 = `<p class="si-meta">Last reviewed ${escapeHtml(formatLongDate(reviewed))} · <a href="/references">How evidence is reviewed</a></p>`;
+      options.afterH1 = `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(reviewed))} · <a href="/references">How evidence is reviewed</a></p>`;
+    } else if (byline) {
+      options.afterH1 = `<p class="si-meta">${byline}<a href="/references">How evidence is reviewed</a></p>`;
     }
     const guideLinks = INGREDIENT_GUIDE_LINKS.get(slug) || [];
     if (guideLinks.length) {
@@ -729,7 +782,12 @@ async function handleIngredientPage(slug) {
       about: { '@type': 'Thing', name: x.name },
       publisher: SITE_ORGANIZATION
     };
-    if (reviewed) { page.lastReviewed = reviewed; page.dateModified = reviewed; }
+    const aligned = alignArticleSchema(raw.body, author ? authorSchema(DEFAULT_AUTHOR) : null, reviewed);
+    raw.body = aligned.html;
+    if (reviewed) page.lastReviewed = reviewed;
+    if (aligned.modified) page.dateModified = aligned.modified;
+    if (author) page.author = authorSchema(DEFAULT_AUTHOR);
+    if (aligned.articleId) page.mainEntity = { '@id': aligned.articleId };
     options.jsonLd = [page];
   }
   // Upgrade the plain product list to the disclosed product module. If the list
@@ -746,6 +804,7 @@ async function handleIngredientPage(slug) {
 // Adds the shared chrome and head metadata to a complete HTML document.
 // options: path (canonical path), title, description, ogType, wide,
 // breadcrumbs ([[name, path], ...] below Home), jsonLd (array), afterH1, noindex,
+// image ({ url, width, height, alt } for og:image; defaults to DEFAULT_OG_IMAGE),
 // beforeMainEnd (HTML placed at the end of the main content).
 function decorate(html, options = {}) {
   let out = html;
@@ -764,7 +823,15 @@ function decorate(html, options = {}) {
       + (description ? `<meta property="og:description" content="${escapeHtml(description)}">` : '')
       + `<meta property="og:type" content="${options.ogType || 'website'}">`
       + `<meta property="og:url" content="${escapeHtml(pageUrl)}">`
-      + '<meta property="og:site_name" content="Supplement Intelligence"><meta name="twitter:card" content="summary">';
+      + '<meta property="og:site_name" content="Supplement Intelligence"><meta name="twitter:card" content="summary_large_image">';
+  }
+  // Every indexable page gets a preview image; a page's own og:image always wins.
+  if (!options.noindex && !/property="og:image"/.test(out)) {
+    const img = options.image || DEFAULT_OG_IMAGE;
+    head += `<meta property="og:image" content="${escapeHtml(img.url)}">`
+      + (img.width ? `<meta property="og:image:width" content="${img.width}"><meta property="og:image:height" content="${img.height}">` : '')
+      + (img.alt ? `<meta property="og:image:alt" content="${escapeHtml(img.alt)}">` : '')
+      + `<meta name="twitter:image" content="${escapeHtml(img.url)}">`;
   }
   const jsonLd = (options.jsonLd || []).slice();
   if (options.breadcrumbs && options.breadcrumbs.length) jsonLd.push(breadcrumbSchema(options.breadcrumbs));
