@@ -7,8 +7,8 @@ import {
 import worker from "../src/index";
 import { checkClaim, compareLabel, labelInput, studies } from "../src/verify";
 
-// These fixtures supply no berberine quantity. Check nested text as well as mass fields.
-const studyDose = /\d[\d.,]*\s*(?:mg|mcg|µg|g|milligrams?|grams?)\b/i;
+// Check nested text for withheld study amounts while allowing mg/dL concentrations.
+const studyDose = /\d[\d.,]*\s*(?:mg|mcg|µg|g|milligrams?|grams?)\b(?!\/dL\b)/i;
 
 test("reviewed study records retain endpoint units, populations and unknown mass bases", () => {
   for (const [id, basis, endpoint, estimate, unit, days, endpointDay, randomized, completed, population] of [
@@ -92,7 +92,8 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     assert.equal(c.status, "not_assessed");
     assert.equal(c.grade, null);
     assert.ok(c.related_review_summaries.length);
-    assert.ok(!c.reviewed_studies.length);
+    assert.equal(c.finished_product_evidence, "not_assessed");
+    assert.deepEqual(c.reviewed_studies.map((s: any) => s.study_id), ["PMID:23439798"]);
     assert.equal(
       (
         await call("check_supplement_claim", {
@@ -183,6 +184,102 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     assert.equal(creatine.rows[0].reviewed_comparisons[0].amount_comparison, "not_comparable");
     assert.equal(creatine.rows[0].reviewed_comparisons[0].studied_mg_per_day, null);
     assert.equal(creatine.finished_product_evidence, "not_assessed");
+
+    const phase3Claims = [
+      {
+        ingredient: "ashwagandha",
+        outcome: "cortisol",
+        otherOutcome: "salivary cortisol",
+        related: false,
+        claim: "In adults with chronic stress, KSM-66 lowered serum cortisol more than placebo over 60 days in one randomized trial.",
+        studyId: "PMID:23439798",
+        status: "supported_with_limits",
+        estimate: -3.2,
+        unit: "ug/dL",
+      },
+      {
+        ingredient: "magnesium",
+        outcome: "systolic BP",
+        otherOutcome: "diastolic blood pressure",
+        related: true,
+        claim: "Magnesium citrate lowers blood pressure in overweight adults.",
+        studyId: "PMID:35253448",
+        status: "insufficient",
+        estimate: 1,
+        unit: "mmHg",
+      },
+      {
+        ingredient: "omega-3",
+        outcome: "TG",
+        otherOutcome: "blood lipids",
+        related: true,
+        claim: "In adults with moderately raised triglycerides, the higher EPA+DHA dose lowered triglycerides more than placebo over 8 weeks; the lower dose did not.",
+        studyId: "PMID:21159789",
+        status: "supported_with_limits",
+        estimate: -63.6,
+        unit: "mg/dL",
+      },
+    ];
+    for (const { ingredient, outcome, otherOutcome, related, claim, studyId, status, estimate, unit } of phase3Claims) {
+      const result = await call("check_supplement_claim", { ingredient, outcome, claim });
+      assert.equal(result.coverage, "outcome_studies_available", ingredient);
+      assert.equal(result.pending_source_reviews, 0, ingredient);
+      assert.equal(result.status, status, ingredient);
+      assert.equal(result.grade, "B", ingredient);
+      assert.equal(result.reviewed_studies.length, 1, ingredient);
+      const [study] = result.reviewed_studies;
+      assert.equal(study.study_id, studyId);
+      assert.equal(study.editorial_status, "reviewed");
+      assert.equal(study.last_evidence_review, "2026-12-01");
+      assert.equal(study.effect.estimate, estimate);
+      assert.equal(study.effect.unit, unit);
+      if (ingredient === "ashwagandha") {
+        assert.match(study.effect.measure, /ashwagandha minus placebo .*P = 0\.002/);
+        assert.equal(study.locator, "Materials and Methods: KSM-66 extract description; Results: Serum cortisol levels; Table 5.");
+      }
+      if (ingredient === "magnesium") {
+        assert.equal(study.preparation, "Magnesium citrate");
+        assert.equal(study.amount_mg_per_day, 450);
+        assert.equal(study.amount_basis, "elemental");
+        assert.match(study.limitations, /secondary outcome/i);
+      }
+      if (ingredient === "omega-3") {
+        assert.equal(study.amount_mg_per_day, null);
+        assert.equal(study.amount_basis, "EPA+DHA");
+        assert.equal(study.schedule, null);
+        assert.match(study.preparation, /prescription/i);
+        assert.match(study.limitations, /secondary outcome/i);
+        assert.doesNotMatch(JSON.stringify(study), studyDose);
+      }
+
+      const other = await call("check_supplement_claim", { ingredient, outcome: otherOutcome, claim });
+      assert.deepEqual(other.reviewed_studies, []);
+      assert.deepEqual(other.reviewed_assessments, []);
+      assert.deepEqual(other.related_outcome_studies.map((s: any) => s.study_id), related ? [studyId] : []);
+      assert.equal(other.status, "not_assessed");
+      assert.equal(other.grade, null);
+    }
+
+    const phase3Label = await call("compare_supplement_label", {
+      servings_per_day: 1,
+      ingredients: [
+        { name: "magnesium", form: "Magnesium citrate", amount_per_serving: 450, unit: "mg", basis: "elemental" },
+        { name: "omega-3" },
+      ],
+    });
+    const [magnesiumRow, omega3Row] = phase3Label.rows;
+    assert.equal(magnesiumRow.reviewed_comparisons.length, 1);
+    const [magnesiumComparison] = magnesiumRow.reviewed_comparisons;
+    assert.equal(magnesiumComparison.study_id, "PMID:35253448");
+    assert.equal(magnesiumComparison.studied_mg_per_day, 450);
+    assert.equal(magnesiumComparison.amount_comparison, "same_daily_mass");
+    assert.equal(omega3Row.reviewed_comparisons.length, 1);
+    const [omega3Comparison] = omega3Row.reviewed_comparisons;
+    assert.equal(omega3Comparison.study_id, "PMID:21159789");
+    assert.equal(omega3Comparison.studied_mg_per_day, null);
+    assert.equal(omega3Comparison.amount_comparison, "not_comparable");
+    assert.doesNotMatch(JSON.stringify(omega3Comparison), studyDose);
+
     const trial = await call("check_supplement_claim", {
       ingredient: "uva-ursi",
       outcome: "urinary symptoms",
@@ -385,6 +482,7 @@ test("related reviews never authorize a verdict for another endpoint or a pendin
   const claim = "The synthetic endpoint decreased by 2.5%.";
   const record = {
     ...studies[0], ingredient: "example", terms: ["fasting glucose"],
+    related_outcome_terms: ["blood sugar"],
     editorial_status: "reviewed" as const,
     assessments: [{
       claim,
@@ -404,15 +502,19 @@ test("related reviews never authorize a verdict for another endpoint or a pendin
     assert.equal(result.status, "not_assessed");
     assert.equal(result.grade, null);
   }
-  const pending = checkClaim(
-    { ...input, outcome: "fasting glucose" },
-    cat,
-    [{ ...record, editorial_status: "pending_review" }],
-  );
-  assert.ok("pending_source_reviews" in pending);
-  assert.equal(pending.pending_source_reviews, 1);
-  assert.deepEqual(pending.reviewed_studies, []);
-  assert.equal(pending.grade, null);
+  for (const [outcome, count] of [["fasting glucose", 1], ["blood sugar", 0]] as const) {
+    const pending = checkClaim(
+      { ...input, outcome },
+      cat,
+      [{ ...record, editorial_status: "pending_review" }],
+    );
+    assert.ok("pending_source_reviews" in pending);
+    assert.equal(pending.pending_source_reviews, count);
+    assert.deepEqual(pending.reviewed_studies, []);
+    assert.deepEqual(pending.related_outcome_studies, []);
+    assert.deepEqual(pending.reviewed_assessments, []);
+    assert.equal(pending.grade, null);
+  }
   const missing = checkClaim(input, { example: { name: "Example" } }, []);
   assert.ok("coverage" in missing);
   assert.equal(missing.coverage, "no_reviewed_outcome_match");
