@@ -142,6 +142,95 @@ test("exits a blend at a disclosed % DV row or a footnote and keeps label footer
   assert.equal(label.allergens_raw, "Fish");
 });
 
+test("flags named blend, complex, matrix and formula headers with a total and amountless rows", () => {
+  const label = analyzeLabelText([
+    "Supplement Facts",
+    "Serving Size: 2 Capsules",
+    "Cortisol Support Blend 800 mg *",
+    "KSM-66 (Ashwagandha Root Extract) *",
+    "Holy Basil Leaf Extract *",
+    "Magnesium (as Magnesium Citrate) 450 mg 107%",
+    "Adaptogen Complex 0.5 g *",
+    "Rhodiola rosea Root Extract *",
+    "* Daily Value not established.",
+    "Mushroom Matrix 300 mg *",
+    "Reishi *",
+    "Calm Formula 200 mg *",
+    "L-Theanine *",
+  ].join("\n"));
+
+  const names = (blend: string) => label.ingredients
+    .filter(ingredient => ingredient.parent_blend_name === blend)
+    .map(ingredient => ingredient.ingredient_name_raw);
+  assert.equal(label.ingredients[0].is_proprietary_blend, true);
+  assert.equal(label.proprietary_blend_total_raw, "200 mg");
+  assert.deepEqual(names("Cortisol Support Blend"), ["KSM-66 (Ashwagandha Root Extract)", "Holy Basil Leaf Extract"]);
+  assert.deepEqual(names("Adaptogen Complex"), ["Rhodiola rosea Root Extract"]);
+  assert.deepEqual(names("Mushroom Matrix"), ["Reishi"]);
+  assert.deepEqual(names("Calm Formula"), ["L-Theanine"]);
+  for (const ingredient of label.ingredients.filter(ingredient => ingredient.parent_blend_name)) {
+    assert.ok(ingredient.review_reasons.includes("proprietary_blend_undisclosed"));
+  }
+  // The existing exit rule still applies: a disclosed % DV row ends the blend.
+  assert.equal(label.ingredients[3].is_proprietary_blend, false);
+  assert.equal(label.needs_human_review, true);
+});
+
+test("does not flag named blends whose rows disclose amounts or that have no total", () => {
+  const label = analyzeLabelText([
+    "Supplement Facts",
+    "Serving Size: 2 Capsules",
+    "Full Spectrum Ashwagandha Blend 1000 mg *",
+    "KSM-66 (Ashwagandha Root Extract) 600 mg *",
+    "Ashwagandha Root Powder 400 mg *",
+    "Mental Energy Complex *",
+    "L-Theanine 200 mg *",
+    "Ashwagandha Root Extract & Root Powder Blend 350 mg *",
+    "* Daily Value not established.",
+    "Other Ingredients: Hypromellose",
+  ].join("\n"));
+
+  assert.equal(label.ingredients.length, 6);
+  assert.ok(label.ingredients.every(ingredient => !ingredient.is_proprietary_blend));
+  assert.equal(label.proprietary_blend_total_raw, null);
+});
+
+test("treats a row marked with a 'Daily Value not established' footnote symbol as an explicit no-DV", () => {
+  const single = analyzeLabelText([
+    "Supplement Facts",
+    "Serving Size: 1 Capsule",
+    "KSM-66 (Ashwagandha Root Extract) 600 mg *",
+    "* Daily Value not established.",
+  ].join("\n"));
+  const [ashwagandha] = single.ingredients;
+  assert.equal(ashwagandha.daily_value_percent, null);
+  assert.deepEqual(ashwagandha.review_reasons, []);
+  assert.equal(single.needs_human_review, false);
+
+  const combinedFootnote = analyzeLabelText([
+    "Supplement Facts",
+    "Serving Size: 1 Capsule",
+    "Ashwagandha Root Extract 300 mg †",
+    "Rhodiola rosea Root Extract 200 mg *",
+    "*Percent Daily Values are based on a 2,000 calorie diet. †Daily Value not established.",
+  ].join("\n"));
+  const [declared, undeclared] = combinedFootnote.ingredients;
+  assert.deepEqual(declared.review_reasons, []);
+  // "*" here footnotes the 2,000-calorie basis, not "not established", so the DV is still missing.
+  assert.deepEqual(undeclared.review_reasons, ["missing_daily_value"]);
+
+  const noFootnote = analyzeLabelText([
+    "Supplement Facts",
+    "Serving Size: 1 Capsule",
+    "Ashwagandha Root Extract 300 mg *",
+    "Ashwagandha Root Powder 200 mg",
+  ].join("\n"));
+  for (const ingredient of noFootnote.ingredients) {
+    assert.deepEqual(ingredient.review_reasons, ["missing_daily_value"]);
+  }
+  assert.equal(noFootnote.needs_human_review, true);
+});
+
 test("flags the original noisy OCR label as incomplete", () => {
   const label = analyzeLabelText("SUPPL3MENT FACTS\nCurcumin Phytosome extract", { source_type: "ocr" });
 

@@ -122,6 +122,29 @@ function normalizeForm(value: string): string {
     .replace(/\s*\belemental$/, "");
 }
 
+// Words that describe KSM-66 itself (an ashwagandha root extract) without naming
+// another preparation or ingredient. Numbers are allowed for standardization text.
+const ksm66Descriptors = new Set([
+  "a", "and", "as", "ashwagandha", "certified", "contain", "containing", "contains",
+  "extract", "full", "less", "made", "min", "minimum", "organic", "root",
+  "somnifera", "spectrum", "standardised", "standardized", "than", "to", "total",
+  "with", "withaferin", "withania", "withanolides",
+]);
+
+/**
+ * True when the full ingredient name, parentheticals included, names KSM-66 and
+ * otherwise only describes it, e.g. "KSM-66 (Ashwagandha Root Extract)" or
+ * "KSM-66 Ashwagandha root extract (standardized to 5% withanolides)".
+ */
+function nameCarriesKsm66Only(rawName: string): boolean {
+  const name = normalizeText(rawName);
+  if (!/\bksm ?66\b/.test(name)) return false;
+  return name.replace(/\bksm ?66\b/g, " ")
+    .split(/[\s+]+/)
+    .filter(Boolean)
+    .every(word => ksm66Descriptors.has(word) || /^\d+$/.test(word));
+}
+
 export function isPreparationFormMatch(
   ingredient: ParsedIngredient,
   preparation: string,
@@ -132,7 +155,9 @@ export function isPreparationFormMatch(
   const name = normalizeForm(ingredient.ingredient_name_raw);
   const form = ingredient.chemical_form ? normalizeForm(ingredient.chemical_form) : name;
   if (studied === "ksm 66" || studied === "ksm66") {
-    return /^(?:(?:ashwagandha|withania somnifera) )?ksm ?66(?: (?:root )?extract)?$/.test(form);
+    return /^(?:(?:ashwagandha|withania somnifera) )?ksm ?66(?: (?:root )?extract)?$/.test(form) ||
+      // The brand often leads the row name instead: "KSM-66 (Ashwagandha Root Extract)".
+      nameCarriesKsm66Only(ingredient.ingredient_name_raw);
   }
 
   // A label can say "Magnesium (as citrate)" or spell out "Magnesium citrate".

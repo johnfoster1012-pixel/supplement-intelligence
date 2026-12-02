@@ -86,6 +86,36 @@ function extractChemicalForm(name: string): string | null {
   return form?.trim().replace(/^as\s+/i, "") || null;
 }
 
+const supplementFactsHeading = /^suppl[e3]ment\s*facts\s*:?\s*$/i;
+const otherIngredientsLine = /^other\s+ingredients?\s*:\s*(.*)$/i;
+const allergensLine = /^(?:allergens?(?:\s+information)?|contains)\s*:\s*(.*)$/i;
+const servingSizeLine = /^serving\s*size\s*:\s*(.+)$/i;
+const servingsPerContainerLine = /^servings\s*per\s*container\s*:\s*(.+)$/i;
+const dailyValueFootnote = /^[*†‡]*\s*(?:percent\s+)?daily\s*values?(?:\s*\(dv\))?\s+(?:not\s+established|are\s+based\b)/i;
+const amountPerServingHeading = /^(?:amount\s+per\s+serving(?:\s+%\s*(?:daily value|dv))?|%\s*(?:daily value|dv))$/i;
+// Named blends without the word "Proprietary", e.g. "Cortisol Support Blend 800 mg *".
+const blendHeaderKeyword = /\b(?:proprietary|blend|complex|matrix|formula)\b/i;
+// A footnote such as "* Daily Value not established." or "† Daily Value (DV) not established".
+const dailyValueNotEstablished = /([*†‡]+)\s*(?:percent\s+)?daily\s*values?(?:\s*\(dv\))?\s+(?:is\s+|are\s+)?not\s+established/gi;
+
+function isLabelStructureLine(line: string): boolean {
+  return [
+    supplementFactsHeading,
+    otherIngredientsLine,
+    allergensLine,
+    servingSizeLine,
+    servingsPerContainerLine,
+    dailyValueFootnote,
+    amountPerServingHeading,
+  ].some(pattern => pattern.test(line));
+}
+
+/** True when the next non-empty line is an ingredient row that lists no amount of its own. */
+function nextRowHasNoAmount(lines: readonly string[], index: number): boolean {
+  const next = lines.slice(index + 1).map(line => line.trim()).find(Boolean);
+  return next !== undefined && !isLabelStructureLine(next) && readAmount(next) === null;
+}
+
 export function analyzeLabelText(
   rawText: string,
   options?: {
@@ -113,17 +143,23 @@ export function analyzeLabelText(
     warnings.push("OCR or noisy label text detected. Verify ingredient amounts and serving size manually.");
   }
 
-  for (const [lineIndex, rawLine] of rawText.split(/\r?\n/).entries()) {
+  const lines = rawText.split(/\r?\n/);
+  // Footnote symbols the label itself defines as "Daily Value not established".
+  const noDailyValueMarkers = new Set(
+    [...rawText.matchAll(dailyValueNotEstablished)].map(match => match[1]),
+  );
+
+  for (const [lineIndex, rawLine] of lines.entries()) {
     const line = rawLine.trim();
     if (!line) continue;
 
-    if (/^suppl[e3]ment\s*facts\s*:?\s*$/i.test(line)) {
+    if (supplementFactsHeading.test(line)) {
       activeBlendName = null;
       inFooter = false;
       continue;
     }
-    const other = /^other\s+ingredients?\s*:\s*(.*)$/i.exec(line);
-    const allergens = /^(?:allergens?(?:\s+information)?|contains)\s*:\s*(.*)$/i.exec(line);
+    const other = otherIngredientsLine.exec(line);
+    const allergens = allergensLine.exec(line);
     if (other || allergens) {
       activeBlendName = null;
       inFooter = true;
@@ -133,12 +169,12 @@ export function analyzeLabelText(
     }
     if (inFooter) continue;
 
-    const servingSize = /^serving\s*size\s*:\s*(.+)$/i.exec(line);
+    const servingSize = servingSizeLine.exec(line);
     if (servingSize) {
       servingInfo.serving_size_raw = servingSize[1];
       continue;
     }
-    const perContainer = /^servings\s*per\s*container\s*:\s*(.+)$/i.exec(line);
+    const perContainer = servingsPerContainerLine.exec(line);
     if (perContainer) {
       servingInfo.servings_per_container_raw = perContainer[1];
       const count = /\d+(?:,\d{3})*(?:\.\d+)?/.exec(perContainer[1]);
@@ -146,11 +182,11 @@ export function analyzeLabelText(
       servingInfo.servings_per_container_num = Number.isFinite(parsed) ? parsed : null;
       continue;
     }
-    if (/^[*†‡]*\s*(?:percent\s+)?daily\s*values?(?:\s*\(dv\))?\s+(?:not\s+established|are\s+based\b)/i.test(line)) {
+    if (dailyValueFootnote.test(line)) {
       activeBlendName = null;
       continue;
     }
-    if (/^(?:amount\s+per\s+serving(?:\s+%\s*(?:daily value|dv))?|%\s*(?:daily value|dv))$/i.test(line)) {
+    if (amountPerServingHeading.test(line)) {
       continue;
     }
 
@@ -165,8 +201,16 @@ export function analyzeLabelText(
       : nameWithAmount
     ).replace(/\s*[*†‡]+\s*$/g, "").replace(/\s+/g, " ").trim();
     if (!name) continue;
+    // A "*" or "†" row whose symbol the label footnotes as "Daily Value not established".
+    const rowMarker = /([*†‡]+)\s*$/.exec(line)?.[1];
+    const dailyValueNotEstablishedForRow = dailyValue === null &&
+      rowMarker !== undefined && noDailyValueMarkers.has(rowMarker);
 
-    const isBlendHeader = /\bproprietary\s*blend\b/i.test(name);
+    const isBlendHeader = /\bproprietary\s*blend\b/i.test(name) || (
+      blendHeaderKeyword.test(name) &&
+      amount.normalized_mg != null &&
+      nextRowHasNoAmount(lines, lineIndex)
+    );
     // A disclosed Supplement Facts row with its own % DV ends a preceding blend.
     if (!isBlendHeader && dailyValue !== null && amount.value !== null) {
       activeBlendName = null;
@@ -181,7 +225,7 @@ export function analyzeLabelText(
     if (parentBlend !== null) reviewReasons.push("proprietary_blend_undisclosed");
     if (amount.value === null) reviewReasons.push("missing_amount");
     if (locatedAmount?.ambiguous) reviewReasons.push("ambiguous_unit");
-    if (!isBlendHeader && parentBlend === null && dailyValue === null) {
+    if (!isBlendHeader && parentBlend === null && dailyValue === null && !dailyValueNotEstablishedForRow) {
       reviewReasons.push("missing_daily_value");
     }
     if (isOcrNoisy && amount.value === null) reviewReasons.push("low_ocr_confidence");
