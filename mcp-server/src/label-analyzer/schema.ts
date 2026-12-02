@@ -1,3 +1,14 @@
+import * as z from "zod/v4";
+
+export const supplementLabelToolInput = z.object({
+  label_text: z.string()
+    .max(12_000)
+    .refine(text => text.trim().length > 0, "Label text is required.")
+    .describe("Supplement Facts text transcribed from the label, with one row per line."),
+  source_type: z.enum(["text", "ocr"]).optional()
+    .describe("Use ocr for text extracted from an image. Defaults to text."),
+});
+
 export type MassUnit = "mcg" | "mg" | "g";
 export type ActivityUnit = "IU" | "CFU" | "activity_unit" | "unknown";
 export type IngredientUnit = MassUnit | ActivityUnit;

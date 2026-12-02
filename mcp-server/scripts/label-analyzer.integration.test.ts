@@ -72,6 +72,50 @@ const reviewedStudies = new Map(
 );
 const phase3Count = phase3Records.filter(row => reviewedStudies.has(row.id)).length;
 
+test("MCP analyzer validates arguments and returns a readable summary for one ingredient", async () => {
+  const client = new Client({ name: "label-analyzer-contract-test", version: "1" });
+  await client.connect(
+    new StreamableHTTPClientTransport(new URL("https://local.invalid/mcp"), {
+      fetch: async (input, init) => worker.fetch(new Request(input, init), {}),
+    }),
+  );
+  try {
+    const response = await client.callTool({
+      name: "analyze_supplement_label",
+      arguments: { label_text: "Supplement Facts\nServing Size: 1 scoop\nCreatine monohydrate 3 g *" },
+    });
+    assert.ok(!response.isError, JSON.stringify(response.content));
+    const result = response.structuredContent as {
+      analysis: SupplementLabelAnalysis;
+      evidence: LabelEvidenceBridgeResult;
+    };
+    assert.equal(result.analysis.source_type, "text");
+    assert.equal(result.analysis.ingredients.length, 1);
+    assert.equal(result.analysis.ingredients[0].amount.normalized_mg, 3_000);
+    assert.equal(result.evidence.items[0].comparison_status, "study_amount_withheld");
+    assert.equal(result.evidence.items[0].provenance?.study_id, "PMID:8828669");
+    assert.deepEqual(response.content, [
+      { type: "text", text: JSON.stringify(response.structuredContent) },
+      { type: "text", text: "Label rows parsed: 1. Rows comparable with reviewed studies: 0. Review the flagged rows and label warnings." },
+    ]);
+
+    for (const [args, field] of [
+      [{}, "label_text"],
+      [{ label_text: 42 }, "label_text"],
+      [{ label_text: " \n " }, "label_text"],
+      [{ label_text: "a".repeat(12_001) }, "label_text"],
+      [{ label_text: "Creatine 3 g", source_type: "url" }, "source_type"],
+    ] as const) {
+      const invalid = await client.callTool({ name: "analyze_supplement_label", arguments: args });
+      assert.equal(invalid.isError, true, field);
+      assert.match(JSON.stringify(invalid.content), new RegExp(field));
+      assert.equal(invalid.structuredContent, undefined);
+    }
+  } finally {
+    await client.close();
+  }
+});
+
 test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records from the bundled catalog", async () => {
   // The port can run before or after the approved evidence batch lands as a unit.
   assert.ok(phase3Count === 0 || phase3Count === phase3Records.length);
@@ -84,8 +128,25 @@ test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records f
     }),
   );
   try {
-    const tool = (await client.listTools()).tools.find(item => item.name === "analyze_supplement_label");
+    const { tools } = await client.listTools();
+    const tool = tools.find(item => item.name === "analyze_supplement_label");
     assert.equal(tool?.annotations?.readOnlyHint, true);
+    const toolNames = tools.map(item => item.name);
+    for (const name of [
+      "search_supplement_intelligence",
+      "get_ingredient_evidence",
+      "get_product_formulation",
+      "list_reviewed_ingredients",
+      "check_supplement_claim",
+      "compare_supplement_label",
+      "find_educational_guides",
+    ]) {
+      assert.ok(toolNames.includes(name), name);
+    }
+    const root = await worker.fetch(new Request("https://local.invalid/"), {});
+    assert.equal(root.status, 200);
+    const capabilities = await root.json() as { tools: string[] };
+    assert.deepEqual(capabilities.tools.sort(), toolNames.sort());
 
     const labelText = [
       "Supplement Facts",
@@ -94,10 +155,13 @@ test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records f
       "Berberine *",
       "† Daily Value not established.",
       ...[...originalRecords, ...phase3Records].map(row => row.line),
+      "Vitamin B12 25 mcg 1042%",
+      "Vitamin D 400 IU *",
+      "Lactobacillus acidophilus 2 billion CFU *",
     ].join("\n");
     const response = await client.callTool({
       name: "analyze_supplement_label",
-      arguments: { label_text: labelText },
+      arguments: { label_text: labelText, source_type: "ocr" },
     });
     assert.ok(!response.isError, JSON.stringify(response.content));
     const result = response.structuredContent as {
@@ -107,8 +171,16 @@ test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records f
     };
     assert.match(result.snapshot_revision, /^[\da-f]{64}$/);
     assert.equal(result.analysis.serving_info.serving_size_raw, "2 Capsules");
+    assert.equal(result.analysis.source_type, "ocr");
+    assert.deepEqual(result.analysis.ingredients.slice(-3).map(({ amount }) => [
+      amount.value, amount.unit, amount.normalized_mg,
+    ]), [
+      [25, "mcg", 0.025],
+      [400, "IU", null],
+      [2_000_000_000, "CFU", null],
+    ]);
     assert.equal(result.evidence.non_dosing_notice, NON_DOSING_NOTICE);
-    assert.equal(result.evidence.total_ingredients, 9);
+    assert.equal(result.evidence.total_ingredients, 12);
     assert.equal(result.evidence.comparable_count, phase3Count ? 3 : 1);
     assert.equal(result.evidence.needs_human_review, true);
     const [header, component, ...standalone] = result.evidence.items;
@@ -153,12 +225,6 @@ test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records f
       assert.equal(standalone[5].provenance?.amount_basis, "elemental");
       assert.equal(standalone[5].ratio_per_serving_to_study_daily, 1);
     }
-
-    const invalid = await client.callTool({
-      name: "analyze_supplement_label",
-      arguments: { label_text: " \n " },
-    });
-    assert.equal(invalid.isError, true);
   } finally {
     await client.close();
   }
