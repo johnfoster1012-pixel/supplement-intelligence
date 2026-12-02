@@ -12,7 +12,7 @@
     "pretypecheck": "npm run sync-data",
     "predeploy": "npm run sync-data",
     "predev": "npm run sync-data",
-    "test": "tsx --test scripts/verification.test.ts",
+    "test": "node --import tsx --test scripts/*.test.ts",
     "pretest": "npm run sync-data"
   },
   "dependencies": {
