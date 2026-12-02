@@ -130,7 +130,15 @@ test("MCP analyzer resolves " + (4 + phase3Count) + " reviewed outcome records f
   try {
     const { tools } = await client.listTools();
     const tool = tools.find(item => item.name === "analyze_supplement_label");
-    assert.equal(tool?.annotations?.readOnlyHint, true);
+    assert.ok(tool);
+    assert.deepEqual(tool.annotations, {
+      readOnlyHint: true,
+      destructiveHint: false,
+      openWorldHint: false,
+      idempotentHint: true,
+    });
+    assert.deepEqual(tool.inputSchema.required, ["label_text"]);
+    assert.deepEqual(Object.keys(tool.inputSchema.properties ?? {}).sort(), ["label_text", "source_type"]);
     const toolNames = tools.map(item => item.name);
     for (const name of [
       "search_supplement_intelligence",
