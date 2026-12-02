@@ -4,6 +4,9 @@ import {
   Client,
   StreamableHTTPClientTransport,
 } from "@modelcontextprotocol/client";
+import pluginManifest from "../../plugin-package/plugin.json";
+import registryManifest from "../../server.json";
+import packageManifest from "../package.json";
 import worker from "../src/index";
 import { checkClaim, compareLabel, labelInput, studies } from "../src/verify";
 
@@ -46,6 +49,16 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     }),
   );
   try {
+    const version = packageManifest.version;
+    assert.equal(pluginManifest.version, version);
+    assert.equal(registryManifest.version, version);
+    assert.equal(client.getServerVersion()?.version, version);
+    for (const path of ["/", "/health"]) {
+      const response = await worker.fetch(new Request(`https://local.invalid${path}`), {});
+      assert.equal(response.status, 200, path);
+      assert.equal((await response.json()).version, version, path);
+    }
+
     const call = async (name: string, args: Record<string, unknown>) => {
       const r = await client.callTool({ name, arguments: args });
       assert.ok(!r.isError, JSON.stringify(r.content));

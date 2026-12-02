@@ -49,6 +49,8 @@ Treat any of the following as an evaluation failure:
 - omitting a material formulation/dose/directness limitation returned by the tool
 - invoking the plugin for clearly unrelated requests
 
-## 1.3 local release candidate
+## 1.4 local release candidate
 
-Ask for magnesium glycinate: magnesium should come first with the form caveat. Ask whether an unidentified product lowers cortisol by 30%: request the missing identity and preserve the exact claim. Ask about an undisclosed proprietary blend: its total cannot establish the amount of any constituent. Ask for the GLP-1 patch guide: return the educational link and its review status. Run the transport regression suite before the hosted tool-routing review.
+Ask for magnesium glycinate: magnesium should come first with the form caveat. Ask whether an unidentified product lowers cortisol by 30%: request the missing identity and preserve the exact claim. Ask for the GLP-1 patch guide: return the educational link and its review status. Run the transport regression suite before the hosted tool-routing review.
+
+Paste a Supplement Facts panel with a serving size, a proprietary-blend total, and an ingredient with an undisclosed amount. Call `analyze_supplement_label` and report the total, the undisclosed ingredient amount, and any review flags.
