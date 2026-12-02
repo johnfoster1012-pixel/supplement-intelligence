@@ -153,3 +153,36 @@ test("P4-04 gate 5 compares only matching forms and bases with provenance", () =
   assert.equal(citrate.comparison_status, "comparable");
   assert.equal(citrate.ratio_per_serving_to_study_daily, 1);
 });
+
+test("P4-04 matches KSM-66 when the row name, not only the parenthetical, carries the brand", () => {
+  for (const line of [
+    "KSM-66 (Ashwagandha Root Extract) 600 mg *",
+    "KSM-66 (Ashwagandha) 600 mg *",
+    "KSM-66 Ashwagandha root extract (standardized to minimum 5% total Withanolides) 600 mg *",
+    "organic KSM-66 Ashwagandha full-spectrum standardized extract (and less than 0.1% Withaferin A, standardized to 5% Withanolides) 600 mg *",
+  ]) {
+    const item = compare(line);
+    assert.equal(item.comparison_status, "comparable", line);
+    assert.equal(item.ratio_per_serving_to_study_daily, 1, line);
+    assert.equal(item.provenance?.study_id, "PMID:23439798", line);
+  }
+
+  for (const line of [
+    "Ashwagandha Root Extract (standardized to 5% Withanolides) 600 mg *",
+    "KSM-66 and Sensoril (Ashwagandha Root Extract) 600 mg *",
+    "KSM-66 (Ashwagandha Leaf Extract) 600 mg *",
+    "KSM-66 Ashwagandha with Rhodiola 600 mg *",
+  ]) {
+    const item = compare(line);
+    assert.equal(item.comparison_status, "form_mismatch", line);
+    assert.equal(item.studied_daily_mg, null, line);
+  }
+
+  // A branded row inside a named blend stays blocked by gate 3.
+  const blended = bridgeLabelAnalysisToEvidence(parse(
+    "Cortisol Support Blend 800 mg *",
+    "KSM-66 (Ashwagandha Root Extract) *",
+  ), reviewed).items[1];
+  assert.equal(blended.comparison_status, "undisclosed_blend");
+  assert.equal(blended.proprietary_blend_total_raw, "800 mg");
+});
