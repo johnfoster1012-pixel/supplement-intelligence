@@ -8,7 +8,7 @@
 
 ## Tool annotation justifications
 
-All four tools advertise readOnlyHint=true, destructiveHint=false, openWorldHint=false, and idempotentHint=true.
+All MCP tools advertise readOnlyHint=true, destructiveHint=false, openWorldHint=false, and idempotentHint=true.
 
 ### search_supplement_intelligence
 Read-only because it searches public product and ingredient records only; non-destructive because it performs no writes; closed-world because V1.1 reads a bundled, versioned repository snapshot and does not make external network calls during tool execution; idempotent because repeated calls have no side effects.
@@ -22,8 +22,11 @@ Read-only because it retrieves one tracked product formulation; non-destructive 
 ### list_reviewed_ingredients
 Read-only because it lists the public evidence catalog; non-destructive because it performs no writes; closed-world because the backing evidence catalog is bundled into the Worker at deployment; idempotent because repeated calls do not change state.
 
+### analyze_supplement_label
+Parses supplied Supplement Facts text and checks the bundled reviewed outcomes. The tool reads the supplied text and bundled data, performs no writes or external calls, and has no side effects.
+
 ## Data handling
-The tools request only a query, product slug, ingredient slug, or no input. They do not request PHI, medical records, diagnoses, contact details, credentials, payment data, government IDs, or precise location.
+The tools may request a search term, catalog identifier, exact claim and outcome, or label facts. For label analysis, send only the Supplement Facts text. Exclude PHI, medical records, diagnoses, contact details, credentials, payment data, government IDs, and precise location.
 
 ## Domain verification
 The OpenAI submission dashboard will generate an exact verification token. Host that token at:

@@ -1,6 +1,7 @@
 import { search, norm, type Catalog } from "./search";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import packageManifest from "../package.json";
 import productsSnapshot from "../data/products-data.json";
 import ingredientSnapshot from "../data/ingredient-evidence.json";
 
@@ -12,7 +13,7 @@ import revision from "../data/revision.json";
 import guides from "../data/guides.json";
 
 const SERVER_NAME = "supplement-intelligence";
-const SERVER_VERSION = "1.3.0";
+const SERVER_VERSION = packageManifest.version;
 const DATA_SOURCE = "bundled-repository-snapshot";
 const PRODUCTS_DOC = productsSnapshot as unknown as JsonObject;
 const INGREDIENT_DOC = ingredientSnapshot as unknown as JsonObject;

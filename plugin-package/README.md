@@ -1,4 +1,4 @@
-# Supplement Intelligence portable plugin package v1.3.0
+# Supplement Intelligence portable plugin package v1.4.0
 
 This folder is the portable Agent Plugins package for Supplement Intelligence.
 
@@ -8,6 +8,10 @@ This folder is the portable Agent Plugins package for Supplement Intelligence.
 - `mcp.json` — remote Streamable HTTP MCP server configuration
 - `skills/supplement-evidence-research/SKILL.md` — workflow and evidence-interpretation instructions
 - `EVALS.md` — golden prompts and failure conditions
+
+## V1.4 label analysis and evidence
+
+Use `analyze_supplement_label` to parse pasted Supplement Facts or OCR text and map eligible label rows to reviewed studies. It records proprietary-blend totals separately from undisclosed component amounts. The curated outcome catalog now has seven reviewed records, including ashwagandha, magnesium citrate, and prescription omega-3 evidence.
 
 ## V1.3 tools
 

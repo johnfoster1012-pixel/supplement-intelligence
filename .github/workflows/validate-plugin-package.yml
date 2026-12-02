@@ -48,15 +48,19 @@ jobs:
         run: python scripts/validate_plugin_package.py
 
       - name: Build upload ZIP
+        id: package
         run: |
+          version=$(python -c 'import json; print(json.load(open("plugin-package/plugin.json"))["version"])')
+          artifact="supplement-intelligence-plugin-v${version}"
           cd plugin-package
-          zip -r ../supplement-intelligence-plugin-v1.2.0.zip . -x '*.DS_Store'
+          zip -r "../${artifact}.zip" . -x '*.DS_Store'
           cd ..
-          unzip -l supplement-intelligence-plugin-v1.2.0.zip
+          unzip -l "${artifact}.zip"
+          echo "name=${artifact}" >> "$GITHUB_OUTPUT"
 
       - name: Upload plugin ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: supplement-intelligence-plugin-v1.2.0
-          path: supplement-intelligence-plugin-v1.2.0.zip
+          name: ${{ steps.package.outputs.name }}
+          path: ${{ steps.package.outputs.name }}.zip
           if-no-files-found: error

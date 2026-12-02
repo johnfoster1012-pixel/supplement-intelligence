@@ -1,5 +1,6 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import ingredientSnapshot from "../data/ingredient-evidence.json";
+import packageManifest from "../package.json";
 
 const endpoint = process.argv[2] ?? "https://mcp.supplement-intelligence.com/mcp";
 // The live library should report as many topics as the data deployed with it
@@ -19,7 +20,7 @@ const expectedTools = [
 
 const client = new Client({
   name: "supplement-intelligence-smoke-test",
-  version: "1.3.0",
+  version: packageManifest.version,
 });
 
 async function callTool(name: string, args: Record<string, unknown>) {
