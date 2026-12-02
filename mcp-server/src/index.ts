@@ -4,7 +4,10 @@ import * as z from "zod/v4";
 import productsSnapshot from "../data/products-data.json";
 import ingredientSnapshot from "../data/ingredient-evidence.json";
 
-import { checkClaim, claimInput, compareLabel, labelInput } from "./verify";
+import { checkClaim, claimInput, compareLabel, labelInput, studies } from "./verify";
+import { analyzeLabelText } from "./label-analyzer/analyzer";
+import { bridgeLabelAnalysisToEvidence } from "./label-analyzer/evidence-bridge";
+import { supplementLabelToolInput } from "./label-analyzer/schema";
 import revision from "../data/revision.json";
 import guides from "../data/guides.json";
 
@@ -429,6 +432,22 @@ function createServer(): McpServer {
     description:"Compare ingredients and quantities transcribed from a label with reviewed research. Mark unreadable values; omit unstated amounts. Only send label facts.",
     inputSchema:labelInput,annotations:readOnlyAnnotations
   }, async input=>toolOutput(compareLabel(input,ingredientMap,undefined,productMap)));
+  server.registerTool("analyze_supplement_label", {
+    title: "Analyze Supplement Facts",
+    description: "Parse pasted Supplement Facts or OCR text and compare disclosed ingredient amounts with reviewed studies. Blend totals are recorded separately from ingredient amounts. Only send label text.",
+    inputSchema: supplementLabelToolInput,
+    annotations: readOnlyAnnotations,
+  }, async ({ label_text, source_type }) => {
+    const analysis = analyzeLabelText(label_text, { source_type });
+    const evidence = bridgeLabelAnalysisToEvidence(analysis, studies);
+    const result = toolOutput({ analysis, evidence });
+    const summary = `Label rows parsed: ${evidence.total_ingredients}. Rows comparable with reviewed studies: ${evidence.comparable_count}.`;
+    result.content.push({
+      type: "text",
+      text: evidence.needs_human_review ? `${summary} Review the flagged rows and label warnings.` : summary,
+    });
+    return result;
+  });
   return server;
 }
 
@@ -471,6 +490,7 @@ export default {
           "get_ingredient_evidence",
           "get_product_formulation",
           "list_reviewed_ingredients", "check_supplement_claim", "compare_supplement_label", "find_educational_guides",
+          "analyze_supplement_label",
         ],
       });
     }
