@@ -387,7 +387,9 @@ async function route(request, url, path) {
   // Retired with the old site: the feed and humans.txt described withdrawn
   // articles and an author persona; /pages/* were those articles.
   const legacyPage = path.match(/^\/pages\/([a-z0-9-]+?)(\.html)?$/);
-  if (legacyPage && LEGACY_PAGE_REDIRECTS.has(legacyPage[1])) return redirect(url, LEGACY_PAGE_REDIRECTS.get(legacyPage[1]));
+  if (legacyPage && LEGACY_PAGE_REDIRECTS.has(legacyPage[1])) {
+    return redirect(url, LEGACY_PAGE_REDIRECTS.get(legacyPage[1]) + url.search);
+  }
   if (path === '/feed.xml' || path === '/humans.txt' || path.startsWith('/pages/')) return gone();
 
   if (request.method === 'OPTIONS' && path.startsWith('/api/v1')) return apiOptions();
@@ -447,7 +449,9 @@ async function route(request, url, path) {
 
   const articleMatch = path.match(/^\/articles\/([a-z0-9-]+?)(\.html)?$/);
   if (articleMatch) {
-    const target = ARTICLE_REDIRECTS.get(articleMatch[1]);
+    const slug = articleMatch[1];
+    const target = ARTICLE_REDIRECTS.get(slug);
+    if (slug === 'genius-shake-kids-benefits' && target) return redirect(url, target + url.search);
     return target ? redirect(url, target) : notFound('Article Not Found');
   }
 

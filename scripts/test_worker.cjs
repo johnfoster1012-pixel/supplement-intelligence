@@ -114,6 +114,29 @@ test('the five landing paths render HTTPS apex canonicals and one tracked inline
   }
 });
 
+test('retired product URLs preserve campaign parameters through to the canonical product', async () => {
+  const fetch = await loadWorker();
+  const query = '?utm_source=release%20check&utm_medium=email&tag=a%2Bb&tag=c%2Fd&empty=';
+  const aliases = [
+    ['/pages/v-daily-all-in-one-nutrition-adults', '/products/v-daily'],
+    ['/articles/genius-shake-kids-benefits', '/products/genius-shake-kids'],
+  ];
+  for (const [legacy, target] of aliases) {
+    for (const suffix of ['', '.html']) {
+      const path = legacy + suffix;
+      const www = await fetch(new Request('https://www.supplement-intelligence.com' + path + query));
+      assert.equal(www.status, 301);
+      assert.equal(www.headers.get('location'), apex + path + query);
+      const result = await fetch(new Request(www.headers.get('location')));
+      assert.equal(result.status, 301);
+      assert.equal(result.headers.get('location'), apex + target + query);
+      const final = await fetch(new Request(result.headers.get('location')));
+      assert.equal(final.status, 200);
+      assert.equal(final.headers.get('location'), null);
+    }
+  }
+});
+
 test('404 pages do not get a homepage canonical or an inline signup', async () => {
   const fetch = await loadWorker();
   const response = await fetch(new Request(`${apex}/ingredients/unknown-ingredient`));
