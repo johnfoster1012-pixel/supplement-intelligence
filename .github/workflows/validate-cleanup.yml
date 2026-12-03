@@ -24,6 +24,7 @@ on:
       - 'llms.txt'
       - 'robots.txt'
       - 'parse_products.py'
+      - 'scripts/test_worker.cjs'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -43,6 +44,9 @@ jobs:
 
       - name: Check Worker syntax
         run: node --check worker.js
+
+      - name: Test Worker redirects and landing pages
+        run: node --test scripts/test_worker.cjs
 
       - name: Validate JSON
         run: |
