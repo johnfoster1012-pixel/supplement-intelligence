@@ -338,7 +338,45 @@ async function handleRequest(request) {
   if (response.status === 200 && url.pathname !== path && !path.startsWith('/api/') && path !== '/bingsiteauth.xml') {
     return redirect(url, path + url.search);
   }
-  return response;
+  return applyNewsletterCampaign(request, url, response);
+}
+
+const NEWSLETTER_SUBSCRIBE_URL = 'https://supplementintel.beehiiv.com/subscribe';
+const NEWSLETTER_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+
+function newsletterCampaign(url) {
+  const tags = new URL(NEWSLETTER_SUBSCRIBE_URL).searchParams;
+  for (const key of NEWSLETTER_UTM_KEYS) {
+    const value = url.searchParams.get(key)?.trim();
+    // Only short marketing labels, not IDs from other query fields or email addresses.
+    if (value && /^[a-z0-9_ .+~:-]{1,100}$/i.test(value)) tags.set(key, value);
+  }
+  return tags;
+}
+
+async function applyNewsletterCampaign(request, url, response) {
+  if (request.method !== 'GET' || response.status !== 200 ||
+      response.headers.get('X-Powered-By') !== VERSION ||
+      !response.headers.get('Content-Type')?.startsWith('text/html')) return response;
+  const tags = newsletterCampaign(url);
+  if (!tags.size) return response;
+
+  const signup = new URL(NEWSLETTER_SUBSCRIBE_URL);
+  signup.search = tags.toString();
+  const html = (await response.text()).replace(
+    /(<a\b[^>]*?\s)href="([^"]+)"/gi,
+    (match, opening, href) => {
+      const target = href === '/newsletter' ? '/newsletter?' + tags.toString()
+        : href === NEWSLETTER_SUBSCRIBE_URL || href.startsWith(NEWSLETTER_SUBSCRIBE_URL + '?')
+          ? signup.href : null;
+      return target ? opening + 'href="' + escapeHtml(target) + '"' : match;
+    }
+  );
+  const rewritten = new Response(html, response);
+  rewritten.headers.set('Cache-Control', 'private, no-store');
+  rewritten.headers.delete('Content-Length');
+  rewritten.headers.delete('ETag');
+  return rewritten;
 }
 
 // IndexNow (Bing, Yandex and others): the key file proves we own the site. See the deploy workflow's IndexNow step.
@@ -387,7 +425,10 @@ async function route(request, url, path) {
     const a = AUTHORS.get(authorMatch[1]);
     return a ? proxyHtml(a.file, { path: a.path, breadcrumbs: [[a.name, a.path]] }) : notFound('Author Not Found');
   }
-  if (path === '/newsletter.html' || path === '/newsletter/') return redirect(url, '/newsletter');
+  if (path === '/newsletter.html') {
+    const tags = newsletterCampaign(url);
+    return redirect(url, '/newsletter' + (tags.size ? '?' + tags : ''));
+  }
   if (path === '/newsletter') return proxyHtml('site/newsletter.html', { path: '/newsletter' });
   if (path === '/references.html') return redirect(url, '/references');
   if (path === '/references') return proxyHtml('site/references.html', { path: '/references' });
@@ -582,7 +623,7 @@ var ul=document.createElement('ul');ul.className='si-results';
 rs.slice(0,12).forEach(function(x){
 var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
 var u=String(x.canonical_url||'');a.href=u.replace(/^https:\\/\\/supplement-intelligence\\.com/,'');a.textContent=x.name;
-s.className='si-home-kind';s.textContent=x.type==='product'?'Product':'Ingredient review';
+s.className='si-home-kind';s.textContent=x.type==='product'?'Product':x.type==='guide'?'Guide':'Ingredient review';
 li.appendChild(s);li.appendChild(a);ul.appendChild(li);});
 o.appendChild(ul);
 if(rs.length>12)add('Showing 12 of '+rs.length+' matches. Try a more specific term.');
@@ -993,40 +1034,78 @@ async function handleApiIngredients(request) {
   return jsonResponse({ count: ingredients.length, ingredients });
 }
 
+function normalizeSiteSearch(text) {
+  return String(text || '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+const SITE_SEARCH_QUERY_ALIASES = new Map([
+  ['better sleep', 'sleep'],
+  ['trouble sleeping', 'sleep'],
+  ['sleep support', 'sleep'],
+]);
+
+function siteSearchRank(query, identities, context) {
+  const phrase = (text, term) => (' ' + text + ' ').includes(' ' + term + ' ');
+  const normalizedNames = identities.map(normalizeSiteSearch);
+  if (normalizedNames.includes(query)) return 4;
+  if (normalizedNames.some(name => phrase(name, query))) return 3;
+  const terms = query.split(' ');
+  if (terms.length > 1 && normalizedNames.some(name => terms.every(term => phrase(name, term)))) return 2;
+  return context.some(text => phrase(normalizeSiteSearch(text), query)) ? 1 : 0;
+}
+
+function siteSearchGuides() {
+  const featured = new Map(HOME_GUIDES.map(([path, , , summary]) => [path, summary]));
+  return [
+    ['/ingredients', INGREDIENT_TOPIC_GUIDES],
+    ['/glp-1', GLP1_GUIDES],
+    ['/peptides', PEPTIDE_GUIDES],
+  ].flatMap(([section, guides]) => Array.from(guides, ([slug, guide]) => {
+    const path = slug ? section + '/' + slug : section;
+    return {
+      result: { type: 'guide', slug: slug || section.slice(1), name: guide.name, canonical_url: SITE_ORIGIN + path },
+      identities: [guide.name, slug],
+      context: [featured.get(path)],
+    };
+  }));
+}
+
 async function handleApiSearch(request, url) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
-  const q = (url.searchParams.get('q') || '').trim().toLowerCase();
-  if (q.length < 2) return jsonResponse({ error: 'Query must contain at least 2 characters' }, 400);
-
+  const rawQuery = (url.searchParams.get('q') || '').trim();
+  const key = normalizeSiteSearch(rawQuery);
+  if (key.length < 2 || rawQuery.length > 120) {
+    return jsonResponse({ error: 'Query must contain 2 to 120 characters' }, 400);
+  }
+  const q = SITE_SEARCH_QUERY_ALIASES.get(key) || key;
   const [productsData, ingredientData] = await Promise.all([getProductsData(), getIngredientData()]);
-  const productResults = Object.values((productsData && productsData.products) || {})
-    .filter(p => [p.name, p.slug, p.ingredients].some(v => String(v || '').toLowerCase().includes(q)))
-    .slice(0, 20)
-    .map(p => ({
-      type: 'product',
-      slug: p.slug,
-      name: p.name,
-      canonical_url: 'https://supplement-intelligence.com/products/' + p.slug,
-      formulation_status: p.formulationStatus || null,
-      evidence_status: p.evidenceGrade || 'Under Review'
-    }));
+  const products = Object.values((productsData && productsData.products) || {}).map(p => ({
+    result: {
+      type: 'product', slug: p.slug, name: p.name, canonical_url: SITE_ORIGIN + '/products/' + p.slug,
+      formulation_status: p.formulationStatus || null, evidence_status: p.evidenceGrade || 'Under Review',
+    },
+    identities: [p.name, p.slug],
+    context: [p.ingredients],
+  }));
+  const ingredients = Object.entries((ingredientData && ingredientData.ingredients) || {}).map(([slug, x]) => ({
+    result: {
+      type: 'ingredient', slug, name: x.name, canonical_url: SITE_ORIGIN + '/ingredients/' + slug,
+      evidence_posture: x.posture,
+    },
+    identities: [slug, x.name],
+    context: [x.posture, x.summary],
+  }));
 
-  const ingredientResults = Object.entries((ingredientData && ingredientData.ingredients) || {})
-    .filter(([slug, x]) => [slug, x.name, x.posture, x.summary].some(v => String(v || '').toLowerCase().includes(q)))
-    .slice(0, 20)
-    .map(([slug, x]) => ({
-      type: 'ingredient',
-      slug,
-      name: x.name,
-      canonical_url: 'https://supplement-intelligence.com/ingredients/' + slug,
-      evidence_posture: x.posture
-    }));
-
-  return jsonResponse({
-    query: q,
-    count: productResults.length + ingredientResults.length,
-    results: [...ingredientResults, ...productResults]
-  });
+  // Prefer evidence over product mentions at equal relevance. Preserve exact product lookup.
+  const byType = { guide: 0, ingredient: 1, product: 2 };
+  const results = [...siteSearchGuides(), ...ingredients, ...products]
+    .map(({ result, identities, context }) => ({ result, rank: siteSearchRank(q, identities, context) }))
+    .filter(({ rank }) => rank > 0)
+    .sort((a, b) => b.rank - a.rank || byType[a.result.type] - byType[b.result.type])
+    .slice(0, 40)
+    .map(({ result }) => result);
+  return jsonResponse({ query: rawQuery.toLowerCase(), count: results.length, results });
 }
 
 async function handleApiIngredient(request, slug) {
