@@ -338,7 +338,7 @@ async function handleRequest(request) {
   if (response.status === 200 && url.pathname !== path && !path.startsWith('/api/') && path !== '/bingsiteauth.xml') {
     return redirect(url, path + url.search);
   }
-  return applyNewsletterCampaign(request, url, preserveRetiredProductCampaign(url, path, response));
+  return applyNewsletterCampaign(request, url, preserveNewsletterRedirectCampaign(url, path, response));
 }
 
 const NEWSLETTER_SUBSCRIBE_URL = 'https://supplementintel.beehiiv.com/subscribe';
@@ -354,24 +354,54 @@ function newsletterCampaign(url) {
   return tags;
 }
 
-function preserveRetiredProductCampaign(url, path, response) {
-  if (response.status !== 301 ||
-      !/^\/(?:pages\/v-daily-all-in-one-nutrition-adults|articles\/genius-shake-kids-benefits)(?:\.html)?$/.test(path)) {
-    return response;
+// Propagate only along first-party content paths that lead to the newsletter.
+function isNewsletterJourneyPath(path) {
+  return path === '/' || path === '/newsletter' || path === '/formulary' ||
+    /^\/(?:ingredients|products|glp-1|peptides)(?:\/[a-z0-9-]+)?\/?$/.test(path);
+}
+
+function appendNewsletterCampaign(target, tags) {
+  let changed = false;
+  for (const [key, value] of tags) {
+    if (!target.searchParams.has(key)) {
+      target.searchParams.set(key, value);
+      changed = true;
+    }
   }
+  return changed;
+}
+
+function preserveNewsletterRedirectCampaign(url, path, response) {
+  const isTrackedAlias = path === '/formulary' || path === '/newsletter.html' ||
+    /^\/(?:pages\/v-daily-all-in-one-nutrition-adults|articles\/genius-shake-kids-benefits)(?:\.html)?$/.test(path);
+  if (response.status !== 301 || !isTrackedAlias) return response;
+
   const location = response.headers.get('Location');
   if (!location) return response;
   const target = new URL(location);
-  if (target.origin !== url.origin) return response;
-  const additions = newsletterCampaign(url);
-  for (const key of NEWSLETTER_UTM_KEYS) {
-    if (target.searchParams.has(key)) additions.delete(key);
-  }
-  if (!additions.size) return response;
+  if (target.origin !== url.origin || !isNewsletterJourneyPath(target.pathname)) return response;
+  const tags = newsletterCampaign(url);
+  if (!tags.size) return response;
+
+  appendNewsletterCampaign(target, tags);
   const rewritten = new Response(null, response);
-  rewritten.headers.set('Location', location + (target.search ? '&' : location.endsWith('?') ? '' : '?') + additions);
+  rewritten.headers.set('Location', target.href);
   rewritten.headers.set('Cache-Control', 'private, no-store');
   return rewritten;
+}
+
+function taggedNewsletterJourneyHref(href, url, tags, signup) {
+  if (href === NEWSLETTER_SUBSCRIBE_URL || href.startsWith(NEWSLETTER_SUBSCRIBE_URL + '?')) {
+    return signup.href;
+  }
+  // Do not tag external/referral links, fragment-only links or document assets.
+  const rooted = href.startsWith('/') && !href.startsWith('//');
+  if (!rooted && !href.startsWith(url.origin + '/')) return null;
+  let target;
+  try { target = new URL(decodeEntities(href), url); } catch (_) { return null; }
+  if (target.origin !== url.origin || !isNewsletterJourneyPath(target.pathname) ||
+      !appendNewsletterCampaign(target, tags)) return null;
+  return rooted ? target.pathname + target.search + target.hash : target.href;
 }
 
 async function applyNewsletterCampaign(request, url, response) {
@@ -387,14 +417,12 @@ async function applyNewsletterCampaign(request, url, response) {
     .replace('id="si-results" aria-live="polite" data-newsletter-campaign=""',
       () => 'id="si-results" aria-live="polite" data-newsletter-campaign="' + escapeHtml(tags.toString()) + '"')
     .replace(
-    /(<a\b[^>]*?\s)href="([^"]+)"/gi,
-    (match, opening, href) => {
-      const target = href === '/newsletter' ? '/newsletter?' + tags.toString()
-        : href === NEWSLETTER_SUBSCRIBE_URL || href.startsWith(NEWSLETTER_SUBSCRIBE_URL + '?')
-          ? signup.href : null;
-      return target ? opening + 'href="' + escapeHtml(target) + '"' : match;
-    }
-  );
+      /(<a\b[^>]*?\s)href=(["'])([^"'<>]+)\2/gi,
+      (match, opening, quote, href) => {
+        const target = taggedNewsletterJourneyHref(href, url, tags, signup);
+        return target ? opening + 'href=' + quote + escapeHtml(target) + quote : match;
+      }
+    );
   const rewritten = new Response(html, response);
   rewritten.headers.set('Cache-Control', 'private, no-store');
   rewritten.headers.delete('Content-Length');
