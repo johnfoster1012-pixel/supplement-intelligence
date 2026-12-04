@@ -8,7 +8,8 @@
 const CONTENT_BRANCH_NAME = (typeof CONTENT_BRANCH !== 'undefined' && CONTENT_BRANCH) ? CONTENT_BRANCH : 'main';
 const IS_PREVIEW = CONTENT_BRANCH_NAME !== 'main';
 const VERSION = 'Supplement Intelligence v11.35';
-const SITE_ORIGIN = 'https://supplement-intelligence.com';
+const SITE_HOST = 'supplement-intelligence.com';
+const SITE_ORIGIN = `https://${SITE_HOST}`;
 // CONTENT_REV is the commit SHA the deploy workflow passes in (--var). Content is
 // read from that exact commit, so a deploy can never pick up an older copy of a
 // file from GitHub's or Cloudflare's caches. Without it (manual deploys) content
@@ -318,14 +319,42 @@ const SITE_FOOTER = '<footer class="si-footer"><nav aria-label="Footer"><a href=
 let cache = { productsData: null, ingredientData: null, ts: 0 };
 const CACHE_TTL = 3600000;
 
+// Use the original Search Console slugs for the two retired product URLs.
+const INLINE_NEWSLETTER_CTAS = new Map([
+  ["/ingredients/dandelion", [
+    "dandelion",
+    "Get weekly evidence grades and label checks that help you tell root from leaf and see whether a listed dose matches the research.",
+  ]],
+  ["/glp-1/glp-1-supplements", [
+    "glp-1-supplements",
+    "Get weekly evidence grades and label checks that show which booster ingredients have human data and whether listed amounts match the trials.",
+  ]],
+  ["/products/v-daily", [
+    "v-daily-all-in-one-nutrition-adults",
+    "Get weekly evidence grades and label checks that show which ingredients disclose amounts and when you can compare them with doses used in studies.",
+  ]],
+  ["/products/genius-shake-kids", [
+    "genius-shake-kids-benefits",
+    "Get weekly evidence grades and label checks for sweeteners, protein and vitamin amounts you can verify before choosing a kids' shake.",
+  ]],
+  ["/ingredients/magnesium-glycinate-vs-citrate", [
+    "magnesium-glycinate-vs-citrate",
+    "Get weekly evidence grades and label checks that show how to compare elemental magnesium, spot buffered blends and check amounts against human studies.",
+  ]],
+]);
+
 addEventListener('fetch', event => event.respondWith(handleRequest(event.request)));
 
 async function handleRequest(request) {
   const url = new URL(request.url);
 
   // One canonical host: www -> apex, same path and query.
-  if (url.hostname === 'www.supplement-intelligence.com') {
-    return permanentRedirect(SITE_ORIGIN + url.pathname + url.search);
+  if (url.hostname === `www.${SITE_HOST}`) {
+    url.protocol = 'https:';
+    url.hostname = SITE_HOST;
+    url.port = '';
+    url.hash = '';
+    return permanentRedirect(url.href);
   }
 
   // Routes are matched on a lower-case path with no trailing slash.
@@ -419,7 +448,9 @@ async function route(request, url, path) {
   // Retired with the old site: the feed and humans.txt described withdrawn
   // articles and an author persona; /pages/* were those articles.
   const legacyPage = path.match(/^\/pages\/([a-z0-9-]+?)(\.html)?$/);
-  if (legacyPage && LEGACY_PAGE_REDIRECTS.has(legacyPage[1])) return redirect(url, LEGACY_PAGE_REDIRECTS.get(legacyPage[1]));
+  if (legacyPage && LEGACY_PAGE_REDIRECTS.has(legacyPage[1])) {
+    return redirect(url, LEGACY_PAGE_REDIRECTS.get(legacyPage[1]) + url.search);
+  }
   if (path === '/feed.xml' || path === '/humans.txt' || path.startsWith('/pages/')) return gone();
 
   if (request.method === 'OPTIONS' && path.startsWith('/api/v1')) return apiOptions();
@@ -482,7 +513,9 @@ async function route(request, url, path) {
 
   const articleMatch = path.match(/^\/articles\/([a-z0-9-]+?)(\.html)?$/);
   if (articleMatch) {
-    const target = ARTICLE_REDIRECTS.get(articleMatch[1]);
+    const slug = articleMatch[1];
+    const target = ARTICLE_REDIRECTS.get(slug);
+    if (slug === 'genius-shake-kids-benefits' && target) return redirect(url, target + url.search);
     return target ? redirect(url, target) : notFound('Article Not Found');
   }
 
@@ -873,6 +906,18 @@ async function handleIngredientPage(slug) {
   return new Response(decorate(body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }
 
+function inlineNewsletterCta(path) {
+  const cta = INLINE_NEWSLETTER_CTAS.get(path);
+  if (!cta) return '';
+  const [slug, copy] = cta;
+  const url = `https://supplementintel.beehiiv.com/subscribe?utm_source=site&utm_medium=inline_cta&utm_campaign=top5_ctr_fix&utm_content=${encodeURIComponent(slug)}`;
+  return `<aside class="si-card" aria-label="Graded Claims newsletter">
+<p><strong>Graded Claims</strong></p>
+<p>${escapeHtml(copy)}</p>
+<a class="si-btn" href="${escapeHtml(url)}" rel="noopener">Get Graded Claims</a>
+</aside>`;
+}
+
 // Adds the shared chrome and head metadata to a complete HTML document.
 // options: path (canonical path), title, description, ogType, wide,
 // breadcrumbs ([[name, path], ...] below Home), jsonLd (array), afterH1, noindex,
@@ -887,6 +932,7 @@ function decorate(html, options = {}) {
   const title = decodeEntities((out.match(/<title>([^<]*)<\/title>/i) || [])[1] || 'Supplement Intelligence');
   const description = decodeEntities((out.match(/<meta name="description" content="([^"]*)">/i) || [])[1] || '');
   const pageUrl = SITE_ORIGIN + (options.path || '/');
+  const canonical = options.path && !options.noindex ? `<link rel="canonical" href="${escapeHtml(pageUrl)}">` : '';
 
   let head = '<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
   if (options.noindex) head += '<meta name="robots" content="noindex">';
@@ -910,7 +956,13 @@ function decorate(html, options = {}) {
   for (const item of jsonLd) head += `<script type="application/ld+json">${safeJson(item)}</script>`;
   head += `<style>${CHROME_CSS}</style>`;
 
-  out = out.replace(/<\/head>/i, () => head + '</head>');
+  out = out.replace(/(<head\b[^>]*>)([\s\S]*?)<\/head>/i, (_, opening, existing) => {
+    if (canonical) {
+      existing = existing.replace(/<link\b[^>]*\srel\s*=\s*(?:"canonical"|'canonical'|canonical(?=[\s/>]))[^>]*>/gi, '');
+    }
+    return opening + existing + canonical + head + '</head>';
+  });
+  out = out.replace('<!-- inline-newsletter -->', () => inlineNewsletterCta(options.path));
   out = out.replace(/<body[^>]*>/i, m => `${m}${SITE_HEADER}<main class="si-main${options.wide ? ' si-wide' : ''}">`);
   out = out.replace(/<\/body>/i, () => `${options.beforeMainEnd || ''}</main>${SITE_FOOTER}</body>`);
   if (options.afterH1) out = out.replace(/<\/h1>/i, m => m + options.afterH1);
@@ -1212,7 +1264,8 @@ function renderProductPage(product, productsData) {
 
   let labelHtml = '';
   if (labelItems.length) {
-    labelHtml = '<h2 id="label">What is in ' + escapeHtml(name) + '</h2><p class="si-small">From the manufacturer\'s published product information, in label order. Linked ingredients have an evidence review on this site.</p><ul class="si-chips">'
+    const auditNote = product.labelAuditNote ? `<p>${escapeHtml(product.labelAuditNote)}</p>` : '';
+    labelHtml = '<h2 id="label">What is in ' + escapeHtml(name) + '</h2>' + auditNote + '<p class="si-small">From the manufacturer\'s published product information, in label order. Linked ingredients have an evidence review on this site.</p><ul class="si-chips">'
       + labelItems.map(item => {
         const e = reviewedFor(item);
         return e
@@ -1265,6 +1318,7 @@ function renderProductPage(product, productsData) {
 <h1>${escapeHtml(name)}</h1>
 <p class="si-meta">Ingredients and evidence summary · label checked ${escapeHtml(checked)}</p>
 <div class="si-p-top">${image}<div class="si-p-lead"><div class="si-verdict">${summary}</div></div>${facts}</div>
+<!-- inline-newsletter -->
 ${labelHtml}
 ${evidenceHtml}
 ${relatedHtml}

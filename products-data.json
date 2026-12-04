@@ -116,8 +116,9 @@
       "shopUrl": "https://vitalhealthglobal.com/products/genius-shake?refID=149983",
       "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
       "formulationSource": "https://vitalhealthglobal.com/products/genius-shake",
-      "pageTitle": "Genius Shake Kids: All 36 Ingredients and the Research",
-      "pageDescription": "Genius Shake Kids lists 36 ingredients, from allulose and whey protein to fruit, vegetable and mushroom powders and added vitamins. See the full label.",
+      "pageTitle": "Genius Shake Kids: Ingredients, Allulose and Evidence",
+      "pageDescription": "A parent-focused look at Genius Shake Kids: whey, vitamins and allulose, plus what the ingredient list can tell you about sugar and nutrition per serving.",
+      "labelAuditNote": "The ingredient list names allulose as a sweetener and whey isolate as a source of milk protein. An ingredient list alone cannot verify grams of sugar or protein or amounts of added vitamins per serving. Check the nutrition panel for those amounts and the allergen statement for milk.",
       "ingredientEvidenceLinks": [
         {
           "slug": "omega-3",
@@ -521,8 +522,9 @@
       "shopUrl": "https://vitalhealthglobal.com/products/v-daily?refID=149983",
       "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
       "formulationSource": "https://vitalhealthglobal.com/products/v-daily",
-      "pageTitle": "V-DAILY All-in-One Multivitamin: Full Label and Research",
-      "pageDescription": "V-DAILY is an all-in-one multivitamin powder with 13 vitamins, 8 minerals, fruit and greens, mushrooms, probiotics and CoQ10. See what the research shows.",
+      "pageTitle": "V-Daily All-in-One Nutrition: Adult Formula Label Audit",
+      "pageDescription": "See what V-Daily's adult multivitamin lists, which ingredients have human evidence, and where missing amounts prevent a comparison with study doses.",
+      "labelAuditNote": "The published ingredient list names vitamins, minerals, probiotics and blends. The list we reviewed does not show amounts for every ingredient, so we cannot compare those ingredients with study doses or tell from the list alone who would benefit.",
       "ingredientEvidenceLinks": [
         {
           "slug": "coenzyme-q10",
