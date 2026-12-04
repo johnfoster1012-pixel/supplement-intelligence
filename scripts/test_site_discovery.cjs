@@ -1,0 +1,190 @@
+const assert = require('node:assert/strict');
+const { readFile } = require('node:fs/promises');
+const { test } = require('node:test');
+const { pathToFileURL } = require('node:url');
+const vm = require('node:vm');
+const root = new URL('../', pathToFileURL(__filename));
+const apex = 'https://supplement-intelligence.com';
+const external = 'https://supplementintel.beehiiv.com/subscribe';
+const origin = 'https://content.example/';
+const worker = readFile(new URL('worker.js', root), 'utf8');
+
+async function openWorker() {
+  let handler;
+  vm.runInNewContext(await worker, {
+    URL, URLSearchParams, Response, CONTENT_BASE: origin,
+    addEventListener(event, fn) { assert.equal(event, 'fetch'); handler = fn; },
+    async fetch(request) {
+      if (typeof request === 'string' && request.startsWith(origin)) {
+        return new Response(await readFile(new URL(new URL(request).pathname.slice(1), root), 'utf8'));
+      }
+      return new Response('<a href="/newsletter">Unchanged origin</a>', {
+        headers: { 'Content-Type': 'text/plain' },
+      });
+    },
+  });
+  return (url, method = 'GET') => new Promise(resolve => handler({
+    request: new Request(new URL(url, apex), { method }), respondWith: resolve,
+  }));
+}
+
+function hrefs(html) {
+  return Array.from(html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi),
+                    ([, href]) => href.replaceAll('&amp;', '&'));
+}
+
+test('the exact comparison finds the live guide above any product mention', async () => {
+  const page = await openWorker();
+  for (const query of ['magnesium glycinate vs citrate', 'Magnesium glycinate vs. citrate', 'citrate vs magnesium glycinate']) {
+    const response = await page('/api/v1/search?q=' + encodeURIComponent(query));
+    assert.equal(response.status, 200);
+    const { results } = await response.json();
+    assert.equal(results[0].type, 'guide');
+    assert.equal(results[0].canonical_url, apex + '/ingredients/magnesium-glycinate-vs-citrate');
+    assert.equal((await page(results[0].canonical_url)).status, 200);
+  }
+});
+
+test('broader terms find evidence, product lookup still works and unknown terms stay empty', async () => {
+  const page = await openWorker();
+  async function results(q) {
+    return (await (await page('/api/v1/search?q=' + encodeURIComponent(q))).json()).results;
+  }
+  assert.equal((await results('magnesium'))[0].slug, 'magnesium');
+  assert.equal((await results('magnesium glycinate'))[0].type, 'guide');
+  assert.ok((await results('better sleep')).some(r => r.type !== 'product'));
+  assert.equal((await results('V-DAILY'))[0].slug, 'v-daily');
+  assert.deepEqual(await results('unmatchedxyz'), []);
+  assert.equal((await page('/api/v1/search?q=..')).status, 400);
+  assert.equal((await page('/api/v1/search?q=' + 'a'.repeat(121))).status, 400);
+});
+
+test('tagged guide passes campaign to the newsletter navigation and every Beehiiv signup link', async () => {
+  const page = await openWorker();
+  const campaign = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check&utm_content=magnesium+guide&utm_term=label';
+  const guide = await page('/ingredients/magnesium-glycinate-vs-citrate' + campaign + '&email=exclude%40example.test');
+  assert.equal(guide.status, 200);
+  assert.equal(guide.headers.get('cache-control'), 'private, no-store');
+  const body = await guide.text();
+  assert.doesNotMatch(body, /exclude/);
+  assert.match(body, /<link rel="canonical" href="https:\/\/supplement-intelligence\.com\/ingredients\/magnesium-glycinate-vs-citrate">/);
+  const next = hrefs(body).find(path => path.startsWith('/newsletter?'));
+  assert.equal(next, '/newsletter' + campaign);
+  const newsletter = await page(next);
+  assert.equal(newsletter.status, 200);
+  assert.equal(newsletter.headers.get('cache-control'), 'private, no-store');
+  const urls = hrefs(await newsletter.text()).filter(href => href.startsWith(external));
+  assert.equal(urls.length, 3);
+  assert.ok(urls.every(href => href === external + campaign));
+});
+
+test('campaigns stay isolated, untagged links stay default, and raw or origin routes stay unchanged', async () => {
+  const page = await openWorker();
+  for (const tag of ['first', 'second']) {
+    const next = await page('/newsletter?utm_source=' + tag);
+    assert.ok(hrefs(await next.text()).filter(href => href.startsWith(external)).every(href => href === external + '?utm_source=' + tag));
+  }
+  const untagged = await page('/newsletter?fbclid=exclude&utm_campaign=unsafe%40example.test');
+  assert.match(untagged.headers.get('cache-control'), /^public/);
+  const noTagUrls = hrefs(await untagged.text()).filter(href => href.startsWith(external));
+  assert.equal(noTagUrls.length, 3);
+  assert.ok(noTagUrls.every(href => href === external));
+  const alias = await page('/newsletter.html?utm_source=facebook&email=exclude%40example.test');
+  assert.equal(alias.status, 301);
+  assert.equal(alias.headers.get('location'), apex + '/newsletter?utm_source=facebook');
+  const api = await page('/api/v1/search?q=magnesium&utm_source=facebook');
+  assert.match(api.headers.get('content-type'), /application\/json/);
+  const fallback = await page('/origin-only-file.txt?utm_source=facebook');
+  assert.equal(await fallback.text(), '<a href="/newsletter">Unchanged origin</a>');
+});
+
+test('partial ingredient searches still return evidence ahead of product mentions', async () => {
+  const page = await openWorker();
+  for (const [query, slug] of [['berb', 'berberine'], ['creat', 'creatine-monohydrate'], ['magnes', 'magnesium']]) {
+    const { results } = await (await page('/api/v1/search?q=' + query)).json();
+    assert.ok(results.some(r => r.type === 'ingredient' && r.slug === slug), query);
+    assert.notEqual(results[0].type, 'product', query);
+  }
+});
+
+function searchElement(tagName, attributes = {}) {
+  const children = [];
+  let text = '';
+  return {
+    tagName, children,
+    appendChild(child) { children.push(child); },
+    get textContent() { return text; },
+    set textContent(value) { text = value; children.length = 0; },
+    get href() { return new URL(attributes.href, apex).href; },
+    set href(value) { attributes.href = value; },
+    getAttribute(name) { return attributes[name] ?? null; },
+  };
+}
+
+async function renderHomepageSearch(page, html, query) {
+  const campaign = html.match(/data-newsletter-campaign="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes("getElementById('si-search')"));
+  assert.ok(script, 'homepage search form script');
+  let submit;
+  let finish;
+  const rendered = new Promise(resolve => { finish = resolve; });
+  const results = searchElement('div', { 'data-newsletter-campaign': campaign });
+  const append = results.appendChild;
+  results.appendChild = child => {
+    append(child);
+    if (child.textContent !== 'Searching...') finish();
+  };
+  const form = { addEventListener(event, handler) { assert.equal(event, 'submit'); submit = handler; } };
+  const field = { value: query };
+  const doc = {
+    getElementById(id) { return { 'si-search': form, 'si-q': field, 'si-results': results }[id]; },
+    createElement: searchElement,
+  };
+  vm.runInNewContext(script[1], {
+    document: doc, window: { fetch: page }, fetch: page, URL, URLSearchParams,
+  });
+  submit({ preventDefault() {} });
+  await rendered;
+  const list = results.children.find(child => child.tagName === 'ul');
+  const links = list?.children.map(item => item.children.find(child => child.tagName === 'a')) ?? [];
+  const notices = results.children.filter(child => child.tagName === 'p').map(child => child.textContent);
+  return { campaign, links, notices };
+}
+
+test('homepage search links carry the tagged campaign on to the guide signup', async () => {
+  const page = await openWorker();
+  const campaign = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check';
+  const html = await (await page('/' + campaign + '&fbclid=exclude')).text();
+  const results = await renderHomepageSearch(page, html, 'magnesium glycinate vs citrate');
+  const guidePath = results.links[0].getAttribute('href');
+  assert.equal(results.campaign, campaign.slice(1));
+  assert.equal(guidePath, '/ingredients/magnesium-glycinate-vs-citrate' + campaign);
+  assert.ok(hrefs(await (await page(guidePath)).text()).includes(external + campaign));
+});
+
+test('tagged and untagged partial homepage searches keep 12 visible results beside the count notice', async () => {
+  const page = await openWorker();
+  for (const campaign of ['', '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check']) {
+    const html = await (await page('/' + campaign)).text();
+    const { links, notices } = await renderHomepageSearch(page, html, 'magnes');
+    assert.deepEqual(notices, ['Showing 12 of 14 matches. Try a more specific term.']);
+    assert.equal(links.length, 12, campaign || 'untagged');
+    const magnesium = links.find(link => link.textContent === 'Magnesium');
+    assert.equal(magnesium?.getAttribute('href'), '/ingredients/magnesium' + campaign);
+  }
+});
+
+test('tagged retired product links keep the campaign without needing PR #196', async () => {
+  const page = await openWorker();
+  const tags = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=legacy';
+  for (const [before, after] of [
+    ['/pages/v-daily-all-in-one-nutrition-adults.html', '/products/v-daily'],
+    ['/articles/genius-shake-kids-benefits', '/products/genius-shake-kids'],
+  ]) {
+    const response = await page(before + tags);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), apex + after + tags);
+    assert.ok(hrefs(await (await page(response.headers.get('location'))).text()).includes(external + tags));
+  }
+});

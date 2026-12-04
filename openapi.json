@@ -25,7 +25,7 @@
     "/api/v1/search": {
       "get": {
         "operationId": "searchSupplementIntelligence",
-        "summary": "Search products and reviewed ingredient evidence",
+        "summary": "Search educational guides, reviewed ingredient evidence, and products",
         "parameters": [
           {
             "name": "q",
@@ -33,14 +33,15 @@
             "required": true,
             "schema": {
               "type": "string",
-              "minLength": 2
+              "minLength": 2,
+              "maxLength": 120
             },
-            "description": "Ingredient, product, or formulation search text"
+            "description": "Guide, topic, ingredient, product, or formulation search text"
           }
         ],
         "responses": {
           "200": {
-            "description": "Search results"
+            "description": "Ranked results with type guide, ingredient, or product"
           },
           "400": {
             "description": "Invalid query"
