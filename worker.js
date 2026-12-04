@@ -634,7 +634,8 @@ async function handleHome() {
   const script = `<script>(function(){
 var f=document.getElementById('si-search'),i=document.getElementById('si-q'),o=document.getElementById('si-results');
 if(!f||!window.fetch)return;
-function add(t){o.textContent='';var p=document.createElement('p');p.className='si-small';p.textContent=t;o.appendChild(p);}
+function notice(t){var p=document.createElement('p');p.className='si-small';p.textContent=t;o.appendChild(p);}
+function add(t){o.textContent='';notice(t);}
 f.addEventListener('submit',function(e){
 e.preventDefault();var q=i.value.trim();
 if(q.length<2){add('Type at least two letters.');return;}
@@ -656,7 +657,7 @@ a.href=target.pathname+target.search+target.hash;
 s.className='si-home-kind';s.textContent=x.type==='product'?'Product':x.type==='guide'?'Guide':'Ingredient review';
 li.appendChild(s);li.appendChild(a);ul.appendChild(li);});
 o.appendChild(ul);
-if(rs.length>12)add('Showing 12 of '+rs.length+' matches. Try a more specific term.');
+if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific term.');
 }).catch(function(){add('Search is unavailable right now. Browse the ingredient list instead.');});
 });})();</script>`;
 

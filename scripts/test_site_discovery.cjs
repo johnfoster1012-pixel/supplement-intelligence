@@ -107,46 +107,72 @@ test('partial ingredient searches still return evidence ahead of product mention
   }
 });
 
+function searchElement(tagName, attributes = {}) {
+  const children = [];
+  let text = '';
+  return {
+    tagName, children,
+    appendChild(child) { children.push(child); },
+    get textContent() { return text; },
+    set textContent(value) { text = value; children.length = 0; },
+    get href() { return new URL(attributes.href, apex).href; },
+    set href(value) { attributes.href = value; },
+    getAttribute(name) { return attributes[name] ?? null; },
+  };
+}
+
+async function renderHomepageSearch(page, html, query) {
+  const campaign = html.match(/data-newsletter-campaign="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes("getElementById('si-search')"));
+  assert.ok(script, 'homepage search form script');
+  let submit;
+  let finish;
+  const rendered = new Promise(resolve => { finish = resolve; });
+  const results = searchElement('div', { 'data-newsletter-campaign': campaign });
+  const append = results.appendChild;
+  results.appendChild = child => {
+    append(child);
+    if (child.textContent !== 'Searching...') finish();
+  };
+  const form = { addEventListener(event, handler) { assert.equal(event, 'submit'); submit = handler; } };
+  const field = { value: query };
+  const doc = {
+    getElementById(id) { return { 'si-search': form, 'si-q': field, 'si-results': results }[id]; },
+    createElement: searchElement,
+  };
+  vm.runInNewContext(script[1], {
+    document: doc, window: { fetch: page }, fetch: page, URL, URLSearchParams,
+  });
+  submit({ preventDefault() {} });
+  await rendered;
+  const list = results.children.find(child => child.tagName === 'ul');
+  const links = list?.children.map(item => item.children.find(child => child.tagName === 'a')) ?? [];
+  const notices = results.children.filter(child => child.tagName === 'p').map(child => child.textContent);
+  return { campaign, links, notices };
+}
+
 test('homepage search links carry the tagged campaign on to the guide signup', async () => {
   const page = await openWorker();
   const campaign = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check';
   const html = await (await page('/' + campaign + '&fbclid=exclude')).text();
-  const tag = html.match(/data-newsletter-campaign="([^"]+)"/)[1].replaceAll('&amp;', '&');
-  assert.equal(tag, campaign.slice(1));
-  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-    .find(([, code]) => code.includes("getElementById('si-search')"))[1];
-  const anchors = [];
-  let submit;
-  const results = { textContent: '', appendChild() {}, getAttribute: () => tag };
-  const form = { addEventListener(event, handler) { assert.equal(event, 'submit'); submit = handler; } };
-  const field = { value: 'magnesium glycinate vs citrate' };
-  const doc = {
-    getElementById(id) { return { 'si-search': form, 'si-q': field, 'si-results': results }[id]; },
-    createElement(el) {
-      if (el !== 'a') return { appendChild() {}, textContent: '', className: '' };
-      const anchor = {
-        value: '', textContent: '',
-        get href() { return new URL(this.value, apex).href; },
-        set href(v) { this.value = v; },
-        getAttribute() { return this.value; },
-      };
-      anchors.push(anchor);
-      return anchor;
-    },
-  };
-  const done = [];
-  vm.runInNewContext(script, {
-    document: doc, window: { fetch: true }, fetch(url) {
-      const request = page(url);
-      done.push(request);
-      return request;
-    }, URL, URLSearchParams,
-  });
-  submit({ preventDefault() {} });
-  await Promise.all(done);
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(anchors[0].value, '/ingredients/magnesium-glycinate-vs-citrate' + campaign);
-  assert.ok(hrefs(await (await page(anchors[0].value)).text()).includes(external + campaign));
+  const results = await renderHomepageSearch(page, html, 'magnesium glycinate vs citrate');
+  const guidePath = results.links[0].getAttribute('href');
+  assert.equal(results.campaign, campaign.slice(1));
+  assert.equal(guidePath, '/ingredients/magnesium-glycinate-vs-citrate' + campaign);
+  assert.ok(hrefs(await (await page(guidePath)).text()).includes(external + campaign));
+});
+
+test('tagged and untagged partial homepage searches keep 12 visible results beside the count notice', async () => {
+  const page = await openWorker();
+  for (const campaign of ['', '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check']) {
+    const html = await (await page('/' + campaign)).text();
+    const { links, notices } = await renderHomepageSearch(page, html, 'magnes');
+    assert.deepEqual(notices, ['Showing 12 of 14 matches. Try a more specific term.']);
+    assert.equal(links.length, 12, campaign || 'untagged');
+    const magnesium = links.find(link => link.textContent === 'Magnesium');
+    assert.equal(magnesium?.getAttribute('href'), '/ingredients/magnesium' + campaign);
+  }
 });
 
 test('tagged retired product links keep the campaign without needing PR #196', async () => {
