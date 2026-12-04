@@ -16,6 +16,7 @@ const expectedTools = [
   "check_supplement_claim",
   "compare_supplement_label",
   "find_educational_guides",
+  "analyze_supplement_label",
 ];
 
 const client = new Client({
@@ -100,6 +101,30 @@ try {
     throw new Error(`Reviewed ingredient library did not report ${expectedIngredientCount} topics.`);
   }
 
+  const analyzer = await callTool("analyze_supplement_label", {
+    source_type: "text",
+    label_text: [
+      "Supplement Facts",
+      "Serving Size: 1 capsule",
+      "Proprietary Herbal Blend 400 mg †",
+      "Ashwagandha root",
+      "Lemon balm leaf",
+      "† Daily Value not established.",
+    ].join("\n"),
+  });
+  const result = analyzer.structuredContent as {
+    analysis?: {
+      ingredients?: Array<{ ingredient_name_raw: string; amount?: { normalized_mg: number | null } }>;
+    };
+    evidence?: { comparable_count?: number };
+  };
+  const rows = result?.analysis?.ingredients ?? [];
+  if (rows.length !== 3 || rows[0].amount?.normalized_mg !== 400 ||
+      !rows.slice(1).every(row => row.amount?.normalized_mg === null) ||
+      result?.evidence?.comparable_count !== 0) {
+    throw new Error("Label analyzer did not preserve the synthetic blend total and undisclosed individual amounts.");
+  }
+
   console.log(
     JSON.stringify(
       {
@@ -108,6 +133,7 @@ try {
         tools: names,
         checks: [
           "creatine-search",
+          "label-analyzer-proprietary-blend",
           "fish-oil-synonym",
           "coq10-synonym",
           "ingredient-freshness",
