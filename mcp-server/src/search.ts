@@ -53,6 +53,13 @@ const stopwords = new Set([
   "black",
   "supplement",
 ]);
+// Only the discovery tool uses prefixes. Evidence and label matching still
+// require identities(), which must not turn a partial string into a trial match.
+function prefixIdentity(value: unknown, q: string) {
+  return /^[a-z0-9]{4,}$/.test(q) &&
+    !stopwords.has(q) &&
+    norm(value).split(" ").some(word => word.startsWith(q));
+}
 function identityName(value: unknown, q: string) {
   if (stopwords.has(q)) return false;
   return phrase(value, q);
@@ -76,13 +83,17 @@ export function identities(query: string, records: Catalog) {
 export function search(query: string, records: Catalog, products: Catalog) {
   const q = norm(query),
     term = topics[q] ?? q,
-    direct = new Set(identities(query, records).map(([s]) => s));
+    direct = new Set(identities(query, records).map(([s]) => s)),
+    prefixes = new Set(Object.entries(records)
+      .filter(([slug, x]) => [slug, x.name].some(v => prefixIdentity(v, q)))
+      .map(([slug]) => slug));
+  const rank = (slug: string) => direct.has(slug) ? 2 : prefixes.has(slug) ? 1 : 0;
   const ingredients = Object.entries(records)
     .filter(
       ([s, x]) =>
-        direct.has(s) || [x.summary, x.posture].some((v) => phrase(v, term)),
+        rank(s) > 0 || [x.summary, x.posture].some((v) => phrase(v, term)),
     )
-    .sort(([a], [b]) => Number(direct.has(b)) - Number(direct.has(a)))
+    .sort(([a], [b]) => rank(b) - rank(a))
     .slice(0, 20)
     .map(([slug, x]) => ({
       type: "ingredient" as const,
@@ -95,7 +106,7 @@ export function search(query: string, records: Catalog, products: Catalog) {
           ? "related_form"
           : direct.has(slug)
             ? "identity"
-            : "topic",
+            : prefixes.has(slug) ? "partial_identity" : "topic",
       ...(forms[q] === slug
         ? {
             requested_form: query,

@@ -84,6 +84,11 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     );
     for (const [q, s] of [
       ["Magnesum", "magnesium"],
+      ["magnes", "magnesium"],
+      ["creat", "creatine-monohydrate"],
+      ["berb", "berberine"],
+      ["vitamin D3", "vitamin-d"],
+      ["d3", "vitamin-d"],
       ["PERFORMANCE PLUS", "performance-plus"],
       ["Co Q10", "coenzyme-q10"],
       ["vitamin D", "vitamin-d"],
@@ -96,6 +101,15 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     );
     assert.deepEqual(await search("unreviewed imaginary compound"), []);
     assert.deepEqual(await search("palatial"), []);
+    assert.equal((await search("magnes"))[0].match_kind, "partial_identity");
+    assert.equal((await search("vitamin D3"))[0].match_kind, "related_form");
+    const partialClaim = await call("check_supplement_claim", {
+      claim: "Lowers HbA1c",
+      ingredient: "berb",
+      outcome: "HbA1c",
+    });
+    assert.equal(partialClaim.grade, null);
+    assert.ok(!(partialClaim.reviewed_studies ?? []).length);
     const c = await call("check_supplement_claim", {
       claim: "Lowers cortisol by 30%",
       ingredient: "ashwagandha",
@@ -359,6 +373,9 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
           x.content_type === "educational_guide",
       ),
     );
+    const limitedGuides = await call("find_educational_guides", { query: "magnesium glycinate vs citrate" });
+    assert.equal(limitedGuides.scope, "published GLP-1 educational guides only");
+    assert.deepEqual(limitedGuides.results, []);
     assert.equal(
       (
         await client.callTool({

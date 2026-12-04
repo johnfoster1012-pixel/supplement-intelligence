@@ -31,10 +31,10 @@ jobs:
         with:
           node-version: '22.23.5'
           cache: 'npm'
-          cache-dependency-path: mcp-server/package.json
+          cache-dependency-path: mcp-server/package-lock.json
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Sync bundled data snapshots
         run: npm run sync-data
@@ -85,6 +85,4 @@ jobs:
           test "$MCP_CODE" != "404"
 
       - name: Run MCP protocol smoke test
-        run: npm run smoke
-        env:
-          MCP_URL: https://mcp.supplement-intelligence.com/mcp
+        run: npm run smoke -- https://mcp.supplement-intelligence.com/mcp
