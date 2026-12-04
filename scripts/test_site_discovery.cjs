@@ -97,3 +97,68 @@ test('campaigns stay isolated, untagged links stay default, and raw or origin ro
   const fallback = await page('/origin-only-file.txt?utm_source=facebook');
   assert.equal(await fallback.text(), '<a href="/newsletter">Unchanged origin</a>');
 });
+
+test('partial ingredient searches still return evidence ahead of product mentions', async () => {
+  const page = await openWorker();
+  for (const [query, slug] of [['berb', 'berberine'], ['creat', 'creatine-monohydrate'], ['magnes', 'magnesium']]) {
+    const { results } = await (await page('/api/v1/search?q=' + query)).json();
+    assert.ok(results.some(r => r.type === 'ingredient' && r.slug === slug), query);
+    assert.notEqual(results[0].type, 'product', query);
+  }
+});
+
+test('homepage search links carry the tagged campaign on to the guide signup', async () => {
+  const page = await openWorker();
+  const campaign = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check';
+  const html = await (await page('/' + campaign + '&fbclid=exclude')).text();
+  const tag = html.match(/data-newsletter-campaign="([^"]+)"/)[1].replaceAll('&amp;', '&');
+  assert.equal(tag, campaign.slice(1));
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, code]) => code.includes("getElementById('si-search')"))[1];
+  const anchors = [];
+  let submit;
+  const results = { textContent: '', appendChild() {}, getAttribute: () => tag };
+  const form = { addEventListener(event, handler) { assert.equal(event, 'submit'); submit = handler; } };
+  const field = { value: 'magnesium glycinate vs citrate' };
+  const doc = {
+    getElementById(id) { return { 'si-search': form, 'si-q': field, 'si-results': results }[id]; },
+    createElement(el) {
+      if (el !== 'a') return { appendChild() {}, textContent: '', className: '' };
+      const anchor = {
+        value: '', textContent: '',
+        get href() { return new URL(this.value, apex).href; },
+        set href(v) { this.value = v; },
+        getAttribute() { return this.value; },
+      };
+      anchors.push(anchor);
+      return anchor;
+    },
+  };
+  const done = [];
+  vm.runInNewContext(script, {
+    document: doc, window: { fetch: true }, fetch(url) {
+      const request = page(url);
+      done.push(request);
+      return request;
+    }, URL, URLSearchParams,
+  });
+  submit({ preventDefault() {} });
+  await Promise.all(done);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(anchors[0].value, '/ingredients/magnesium-glycinate-vs-citrate' + campaign);
+  assert.ok(hrefs(await (await page(anchors[0].value)).text()).includes(external + campaign));
+});
+
+test('tagged retired product links keep the campaign without needing PR #196', async () => {
+  const page = await openWorker();
+  const tags = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=legacy';
+  for (const [before, after] of [
+    ['/pages/v-daily-all-in-one-nutrition-adults.html', '/products/v-daily'],
+    ['/articles/genius-shake-kids-benefits', '/products/genius-shake-kids'],
+  ]) {
+    const response = await page(before + tags);
+    assert.equal(response.status, 301);
+    assert.equal(response.headers.get('location'), apex + after + tags);
+    assert.ok(hrefs(await (await page(response.headers.get('location'))).text()).includes(external + tags));
+  }
+});

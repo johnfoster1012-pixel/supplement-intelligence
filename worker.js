@@ -338,7 +338,7 @@ async function handleRequest(request) {
   if (response.status === 200 && url.pathname !== path && !path.startsWith('/api/') && path !== '/bingsiteauth.xml') {
     return redirect(url, path + url.search);
   }
-  return applyNewsletterCampaign(request, url, response);
+  return applyNewsletterCampaign(request, url, preserveRetiredProductCampaign(url, path, response));
 }
 
 const NEWSLETTER_SUBSCRIBE_URL = 'https://supplementintel.beehiiv.com/subscribe';
@@ -354,6 +354,26 @@ function newsletterCampaign(url) {
   return tags;
 }
 
+function preserveRetiredProductCampaign(url, path, response) {
+  if (response.status !== 301 ||
+      !/^\/(?:pages\/v-daily-all-in-one-nutrition-adults|articles\/genius-shake-kids-benefits)(?:\.html)?$/.test(path)) {
+    return response;
+  }
+  const location = response.headers.get('Location');
+  if (!location) return response;
+  const target = new URL(location);
+  if (target.origin !== url.origin) return response;
+  const additions = newsletterCampaign(url);
+  for (const key of NEWSLETTER_UTM_KEYS) {
+    if (target.searchParams.has(key)) additions.delete(key);
+  }
+  if (!additions.size) return response;
+  const rewritten = new Response(null, response);
+  rewritten.headers.set('Location', location + (target.search ? '&' : location.endsWith('?') ? '' : '?') + additions);
+  rewritten.headers.set('Cache-Control', 'private, no-store');
+  return rewritten;
+}
+
 async function applyNewsletterCampaign(request, url, response) {
   if (request.method !== 'GET' || response.status !== 200 ||
       response.headers.get('X-Powered-By') !== VERSION ||
@@ -363,7 +383,10 @@ async function applyNewsletterCampaign(request, url, response) {
 
   const signup = new URL(NEWSLETTER_SUBSCRIBE_URL);
   signup.search = tags.toString();
-  const html = (await response.text()).replace(
+  const html = (await response.text())
+    .replace('id="si-results" aria-live="polite" data-newsletter-campaign=""',
+      () => 'id="si-results" aria-live="polite" data-newsletter-campaign="' + escapeHtml(tags.toString()) + '"')
+    .replace(
     /(<a\b[^>]*?\s)href="([^"]+)"/gi,
     (match, opening, href) => {
       const target = href === '/newsletter' ? '/newsletter?' + tags.toString()
@@ -623,6 +646,13 @@ var ul=document.createElement('ul');ul.className='si-results';
 rs.slice(0,12).forEach(function(x){
 var li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('span');
 var u=String(x.canonical_url||'');a.href=u.replace(/^https:\\/\\/supplement-intelligence\\.com/,'');a.textContent=x.name;
+var campaign=o.getAttribute('data-newsletter-campaign');
+var resultPath=a.getAttribute('href');
+if(campaign&&resultPath.startsWith('/')&&!resultPath.startsWith('//')){
+var target=new URL(a.href);
+new URLSearchParams(campaign).forEach(function(value,key){target.searchParams.set(key,value);});
+a.href=target.pathname+target.search+target.hash;
+}
 s.className='si-home-kind';s.textContent=x.type==='product'?'Product':x.type==='guide'?'Guide':'Ingredient review';
 li.appendChild(s);li.appendChild(a);ul.appendChild(li);});
 o.appendChild(ul);
@@ -648,7 +678,7 @@ if(rs.length>12)add('Showing 12 of '+rs.length+' matches. Try a more specific te
 <label for="si-q" class="si-small">Search an ingredient, product or health topic</label>
 <div><input id="si-q" name="q" class="si-input" type="search" placeholder="e.g. magnesium, sleep, V-DAILY" autocomplete="off"><button type="submit" class="si-btn si-home-go">Search</button></div>
 </form>
-<div id="si-results" aria-live="polite"></div>
+<div id="si-results" aria-live="polite" data-newsletter-campaign=""></div>
 </section>
 
 <h2>Start here</h2>
@@ -1052,7 +1082,8 @@ function siteSearchRank(query, identities, context) {
   if (normalizedNames.some(name => phrase(name, query))) return 3;
   const terms = query.split(' ');
   if (terms.length > 1 && normalizedNames.some(name => terms.every(term => phrase(name, term)))) return 2;
-  return context.some(text => phrase(normalizeSiteSearch(text), query)) ? 1 : 0;
+  if (normalizedNames.some(name => name.includes(query))) return 2;
+  return context.some(text => normalizeSiteSearch(text).includes(query)) ? 1 : 0;
 }
 
 function siteSearchGuides() {
