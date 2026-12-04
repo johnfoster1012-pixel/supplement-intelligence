@@ -17,7 +17,17 @@
         "summary": "Get API metadata and endpoint discovery",
         "responses": {
           "200": {
-            "description": "API metadata"
+            "description": "API metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiIndex"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -41,10 +51,20 @@
         ],
         "responses": {
           "200": {
-            "description": "Ranked results with type guide, ingredient, or product"
+            "description": "Ranked results with type guide, ingredient, or product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResults"
+                }
+              }
+            }
           },
           "400": {
-            "description": "Invalid query"
+            "$ref": "#/components/responses/InvalidQuery"
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -55,7 +75,17 @@
         "summary": "List current tracked product formulation records",
         "responses": {
           "200": {
-            "description": "Product list"
+            "description": "Product list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -76,10 +106,20 @@
         ],
         "responses": {
           "200": {
-            "description": "Product record"
+            "description": "Product record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductDetail"
+                }
+              }
+            }
           },
           "404": {
-            "description": "Product not found"
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -90,7 +130,17 @@
         "summary": "List reviewed ingredient evidence records",
         "responses": {
           "200": {
-            "description": "Ingredient list"
+            "description": "Ingredient list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngredientList"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -121,7 +171,10 @@
             }
           },
           "404": {
-            "description": "Ingredient not found"
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/TemporarilyUnavailable"
           }
         }
       }
@@ -237,6 +290,379 @@
           },
           "interpretation": {
             "type": "string"
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "ApiIndex": {
+        "type": "object",
+        "required": [
+          "name",
+          "version",
+          "status",
+          "products",
+          "ingredients",
+          "endpoints",
+          "interpretation"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "products": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ingredients": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endpoints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "interpretation": {
+            "type": "string"
+          }
+        }
+      },
+      "IngredientEvidenceLink": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "url",
+          "posture"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri-reference"
+          },
+          "posture": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductListEntry": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "canonical_url",
+          "brand",
+          "formulation_status",
+          "formulation_source",
+          "evidence_status",
+          "ingredient_evidence_links"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "formulation_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formulation_source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "ingredient_evidence_links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IngredientEvidenceLink"
+            }
+          }
+        }
+      },
+      "ProductDetail": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "canonical_url",
+          "brand",
+          "formulation_status",
+          "formulation_source",
+          "evidence_status",
+          "ingredient_evidence_links",
+          "ingredients",
+          "evidence_note",
+          "commercial_disclosure"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "formulation_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formulation_source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "evidence_status": {
+            "type": "string"
+          },
+          "ingredient_evidence_links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IngredientEvidenceLink"
+            }
+          },
+          "ingredients": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commercial_disclosure": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductList": {
+        "type": "object",
+        "required": [
+          "count",
+          "products"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductListEntry"
+            }
+          }
+        }
+      },
+      "IngredientListEntry": {
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "canonical_url",
+          "evidence_posture",
+          "related_products"
+        ],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidence_posture": {
+            "type": "string"
+          },
+          "related_products": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "IngredientList": {
+        "type": "object",
+        "required": [
+          "count",
+          "ingredients"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IngredientListEntry"
+            }
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": [
+          "type",
+          "slug",
+          "name",
+          "canonical_url"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "guide",
+              "ingredient",
+              "product"
+            ]
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "canonical_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "evidence_posture": {
+            "type": "string"
+          },
+          "formulation_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchResults": {
+        "type": "object",
+        "required": [
+          "query",
+          "count",
+          "results"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchResult"
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "InvalidQuery": {
+        "description": "Query is invalid after normalization or exceeds the length limit",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "The catalog loaded successfully but contains no such record",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "TemporarilyUnavailable": {
+        "description": "Catalog data needed for a reliable answer could not be loaded",
+        "headers": {
+          "Retry-After": {
+            "description": "Suggested delay in seconds before retrying",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "Cache-Control": {
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
           }
         }
       }

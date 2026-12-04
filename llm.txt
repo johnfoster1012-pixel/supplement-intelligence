@@ -17,7 +17,7 @@ Verification-first supplement formulation and ingredient research.
 - https://supplement-intelligence.com/api/v1/products
 
 ## Current status
-- 31 current product records are tracked.
+- 39 current product records are tracked.
 - 37 reviewed ingredient evidence records are published.
 - Product formulation facts are separated from ingredient-level evidence.
 - Finished-product efficacy remains Under Review unless explicitly adjudicated.
