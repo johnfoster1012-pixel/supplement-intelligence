@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,15 +9,29 @@ const dataDir = path.join(mcpDir, "data");
 
 mkdirSync(dataDir, { recursive: true });
 
-for (const file of ["products-data.json", "ingredient-evidence.json"]) {
-  const source = path.join(repoRoot, file);
-  const destination = path.join(dataDir, file);
-  copyFileSync(source, destination);
-  console.log(`Synced ${file} -> mcp-server/data/${file}`);
+// Publish the current subset only. Hash the filtered snapshots below.
+const read = name => JSON.parse(readFileSync(path.join(repoRoot, name), 'utf8'));
+const catalog = read('products-data.json');
+const json = read('ingredient-evidence.json');
+const PAUSED_PRODUCTS = new Set(Object.keys(catalog.products).filter(slug =>
+  new URL(catalog.products[slug].shopUrl).hostname === 'vitalhealthglobal.com'));
+for (const slug of PAUSED_PRODUCTS) delete catalog.products[slug];
+catalog.totalProducts = Object.keys(catalog.products).length;
+delete catalog.catalogSource;
+for (const row of Object.values(json.ingredients)) {
+  if (!row.products?.some(slug => PAUSED_PRODUCTS.has(slug))) continue;
+  row.products = row.products.filter(slug => !PAUSED_PRODUCTS.has(slug));
+  row.product_directness = 'Ingredient research alone does not establish finished-product efficacy.';
 }
+const dandelion = json.ingredients.dandelion;
+if (dandelion?.studied_context) {
+  dandelion.studied_context = dandelion.studied_context.replace('V-ITAREN lists dandelion root, which', 'Dandelion root');
+}
+writeFileSync(path.join(dataDir, 'products-data.json'), JSON.stringify(catalog));
+writeFileSync(path.join(dataDir, 'ingredient-evidence.json'), JSON.stringify(json));
 
 // Derive educational guide metadata from the canonical pages, never from model output.
-const { readFileSync, readdirSync, writeFileSync } = await import("node:fs");
+
 const guides = readdirSync(path.join(repoRoot, "glp-1"))
   .filter((f) => f.endsWith(".html"))
   .sort()

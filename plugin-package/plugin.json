@@ -52,9 +52,9 @@
             },
             {
               "description": "Retrieve current formulation for a tracked product",
-              "prompt": "Does S-BALANCE contain berberine?",
+              "prompt": "Does ParaCleanse contain black walnut hull?",
               "tools_triggered": "get_product_formulation",
-              "expected_behavior": "Returns the tracked S-BALANCE formulation and formulation status, confirms berberine is listed, and keeps finished-product efficacy separate from ingredient-level evidence."
+              "expected_behavior": "Returns the tracked ParaCleanse formulation and formulation status, confirms black walnut hull is listed, and keeps finished-product efficacy separate from ingredient-level evidence."
             },
             {
               "description": "Browse the reviewed ingredient library",

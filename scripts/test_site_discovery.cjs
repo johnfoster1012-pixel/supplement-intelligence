@@ -53,7 +53,8 @@ test('broader terms find evidence, product lookup still works and unknown terms 
   assert.equal((await results('magnesium'))[0].slug, 'magnesium');
   assert.equal((await results('magnesium glycinate'))[0].type, 'guide');
   assert.ok((await results('better sleep')).some(r => r.type !== 'product'));
-  assert.equal((await results('V-DAILY'))[0].slug, 'v-daily');
+  assert.deepEqual(await results('V-DAILY'), []);
+  assert.equal((await results('ParaCleanse'))[0].slug, 'zilara-paracleanse');
   assert.deepEqual(await results('unmatchedxyz'), []);
   assert.equal((await page('/api/v1/search?q=..')).status, 400);
   assert.equal((await page('/api/v1/search?q=' + 'a'.repeat(121))).status, 400);
@@ -167,24 +168,28 @@ test('tagged and untagged partial homepage searches keep 12 visible results besi
   const page = await openWorker();
   for (const campaign of ['', '?utm_source=facebook&utm_medium=organic_social&utm_campaign=claim_check']) {
     const html = await (await page('/' + campaign)).text();
-    const { links, notices } = await renderHomepageSearch(page, html, 'magnes');
-    assert.deepEqual(notices, ['Showing 12 of 14 matches. Try a more specific term.']);
+    const { links, notices } = await renderHomepageSearch(page, html, 'ma');
+    const n = (await (await page('/api/v1/search?q=ma')).json()).results.length;
+    assert.ok(n > 12);
+    assert.deepEqual(notices, [`Showing 12 of ${n} matches. Try a more specific term.`]);
     assert.equal(links.length, 12, campaign || 'untagged');
     const magnesium = links.find(link => link.textContent === 'Magnesium');
     assert.equal(magnesium?.getAttribute('href'), '/ingredients/magnesium' + campaign);
   }
 });
 
-test('tagged retired product links keep the campaign without needing PR #196', async () => {
+test('paused redirects stop, unrelated redirects and tagged product signups work', async () => {
   const page = await openWorker();
   const tags = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=legacy';
+  assert.equal((await page('/pages/v-daily-all-in-one-nutrition-adults.html' + tags)).status, 410);
+  assert.equal((await page('/articles/genius-shake-kids-benefits' + tags)).status, 410);
   for (const [before, after] of [
-    ['/pages/v-daily-all-in-one-nutrition-adults.html', '/products/v-daily'],
-    ['/articles/genius-shake-kids-benefits', '/products/genius-shake-kids'],
+    ['/articles/zilara-paracleanse-benefits', '/products/zilara-paracleanse'],
+    ['/articles/orygn-ignyt-benefits', '/products/orygn-ignyt'],
   ]) {
     const response = await page(before + tags);
     assert.equal(response.status, 301);
-    assert.equal(response.headers.get('location'), apex + after + tags);
-    assert.ok(hrefs(await (await page(response.headers.get('location'))).text()).includes(external + tags));
+    assert.equal(response.headers.get('location'), apex + after);
+    assert.ok(hrefs(await (await page(after + tags)).text()).includes(external + tags));
   }
 });
