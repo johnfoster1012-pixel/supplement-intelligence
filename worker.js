@@ -556,6 +556,16 @@ async function route(request, url, path) {
   } catch (_) {
     return notFound('Page Not Found');
   }
+  // The private Pages origin now challenges unmatched requests. Do not send
+  // public site visitors to its login page or forward its authentication headers.
+  const location = originResponse.headers.get('Location') || '';
+  if (originResponse.status === 302 &&
+      /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com\/cdn-cgi\/access\/login\//i.test(location)) {
+    if (path === '/index.html') {
+      return new Response(null, { status: 308, headers: { Location: '/' + url.search } });
+    }
+    return notFound('Page Not Found');
+  }
   const originType = originResponse.headers.get('Content-Type') || '';
   if (originResponse.status === 200 && originType.includes('text/html')) return notFound('Page Not Found');
   return originResponse;

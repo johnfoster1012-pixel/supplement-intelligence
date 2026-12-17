@@ -18,6 +18,14 @@ async function openWorker() {
       if (typeof request === 'string' && request.startsWith(origin)) {
         return new Response(await readFile(new URL(new URL(request).pathname.slice(1), root), 'utf8'));
       }
+      const path = new URL(request.url).pathname;
+      if (['/this-page-should-not-exist', '/api/v1/not-a-real-route', '/index.html'].includes(path)) {
+        return new Response(null, { status: 302, headers: {
+          Location: 'https://test.cloudflareaccess.com/cdn-cgi/access/login/site.invalid',
+          'Set-Cookie': 'test=placeholder',
+        } });
+      }
+      if (path === '/other-origin-redirect') return new Response(null, { status: 302, headers: { Location: '/public-file' } });
       return new Response('<a href="/newsletter">Unchanged origin</a>', {
         headers: { 'Content-Type': 'text/plain' },
       });
@@ -27,6 +35,22 @@ async function openWorker() {
     request: new Request(new URL(url, apex), { method }), respondWith: resolve,
   }));
 }
+
+test('private origin sign-in stays off the public site, preserving the index alias', async () => {
+  const page = await openWorker();
+  for (const path of ['/this-page-should-not-exist', '/api/v1/not-a-real-route']) {
+    const missing = await page(path);
+    assert.equal(missing.status, 404);
+    assert.equal(missing.headers.get('location'), null);
+    assert.equal(missing.headers.get('set-cookie'), null);
+  }
+  const index = await page('/index.html?utm_source=test');
+  assert.equal(index.status, 308);
+  assert.equal(index.headers.get('location'), '/?utm_source=test');
+  const unrelated = await page('/other-origin-redirect');
+  assert.equal(unrelated.status, 302);
+  assert.equal(unrelated.headers.get('location'), '/public-file');
+});
 
 function hrefs(html) {
   return Array.from(html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/gi),
