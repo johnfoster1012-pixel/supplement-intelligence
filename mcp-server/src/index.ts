@@ -131,7 +131,7 @@ function createServer(): McpServer {
           .trim()
           .min(2)
           .max(120)
-          .describe("Ingredient or product search text, for example 'creatine', 'magnesium', or 'PERFORMANCE PLUS'."),
+          .describe("Ingredient or product search text, for example 'creatine', 'magnesium', or 'ParaCleanse'."),
       }),
       outputSchema: z.object({
         query: z.string(),
@@ -275,7 +275,7 @@ function createServer(): McpServer {
           .trim()
           .regex(/^[a-z0-9-]+$/)
           .max(100)
-          .describe("Canonical product slug, for example 'performance-plus', 's-balance', or 'v-omega3'."),
+          .describe("Canonical product slug, for example 'zilara-paracleanse'."),
       }),
       outputSchema: z.object({
         slug: z.string(),

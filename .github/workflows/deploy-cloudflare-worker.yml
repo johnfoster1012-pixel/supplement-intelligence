@@ -109,7 +109,7 @@ jobs:
             return 1
           }
 
-          for url in             "/"             "/products"             "/ingredients"             "/ingredients/creatine-monohydrate"             "/ingredients/berberine"             "/ingredients/hibiscus"             "/ingredients/lemon-balm"             "/api/v1/ingredients/uva-ursi"             "/about"             "/references"             "/privacy"             "/terms"             "/support"             "/llms.txt"             "/robots.txt"             "/sitemap.xml"             "/api/v1"             "/api/v1/search?q=creatine"             "/api/v1/ingredients/creatine-monohydrate"             "/api/v1/products/performance-plus"             "/openapi.json"; do
+          for url in             "/"             "/products"             "/ingredients"             "/ingredients/creatine-monohydrate"             "/ingredients/berberine"             "/ingredients/hibiscus"             "/ingredients/lemon-balm"             "/api/v1/ingredients/uva-ursi"             "/about"             "/references"             "/privacy"             "/terms"             "/support"             "/llms.txt"             "/robots.txt"             "/sitemap.xml"             "/api/v1"             "/api/v1/search?q=creatine"             "/api/v1/ingredients/creatine-monohydrate"             "/api/v1/products/zilara-paracleanse"             "/openapi.json"; do
             check_url "$url"
           done
 
@@ -119,7 +119,7 @@ jobs:
 
           API_INDEX=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1")
           echo "$API_INDEX" | grep -q '"name": "Supplement Intelligence API"'
-          echo "$API_INDEX" | grep -q '"products": 39'
+          echo "$API_INDEX" | grep -q '"products": 8'
           echo "$API_INDEX" | grep -q '"ingredients": 37'
 
           SEARCH_JSON=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1/search?q=creatine")
@@ -129,8 +129,9 @@ jobs:
           HIBISCUS_JSON=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1/search?q=hibiscus")
           echo "$HIBISCUS_JSON" | grep -q '"slug": "hibiscus"'
 
-          VITAREN_JSON=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1/products/v-itaren")
-          echo "$VITAREN_JSON" | grep -q '"slug": "uva-ursi"'
+          UVA_JSON=$(curl -fsS --max-time 20 "https://supplement-intelligence.com/api/v1/ingredients/uva-ursi")
+          echo "$UVA_JSON" | grep -q '34111592'
+          if echo "$UVA_JSON" | grep -qi 'v-itaren'; then exit 1; fi
 
           ROOT_HTML=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/")
           echo "$ROOT_HTML" | grep -q "verification, not marketing claims"
@@ -156,6 +157,9 @@ jobs:
           }
 
           expect_status "https://supplement-intelligence.com/this-page-should-not-exist" 404
+          expect_status "https://supplement-intelligence.com/products/vitalpro" 410
+          expect_status "https://supplement-intelligence.com/go/vitalpro" 410
+          expect_status "https://supplement-intelligence.com/api/v1/products/v-itaren" 404
           expect_status "https://supplement-intelligence.com/feed.xml" 410
           expect_status "https://supplement-intelligence.com/humans.txt" 410
           expect_status "https://supplement-intelligence.com/favicon.ico" 200

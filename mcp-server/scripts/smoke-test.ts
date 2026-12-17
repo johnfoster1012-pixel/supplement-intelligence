@@ -73,7 +73,7 @@ try {
     throw new Error("Ingredient evidence response is missing structured review-level evidence.");
   }
 
-  const product = await callTool("get_product_formulation", { slug: "s-balance" });
+  const product = await callTool("get_product_formulation", { slug: "zilara-paracleanse" });
   const productJson = JSON.stringify(product.structuredContent ?? product.content).toLowerCase();
   if (!productJson.includes("catalog_checked_at") || !productJson.includes("formulation_checked_at")) {
     throw new Error("Product formulation response is missing freshness metadata.");
@@ -87,8 +87,8 @@ try {
 
   const uvaUrsi = await callTool("get_ingredient_evidence", { slug: "uva-ursi" });
   const uvaUrsiJson = JSON.stringify(uvaUrsi.structuredContent ?? uvaUrsi.content).toLowerCase();
-  if (!uvaUrsiJson.includes("v-itaren") || !uvaUrsiJson.includes("34111592")) {
-    throw new Error("Uva-ursi evidence response is missing V-ITAREN linkage or reviewed trial evidence.");
+  if (uvaUrsiJson.includes("v-itaren") || !uvaUrsiJson.includes("34111592")) {
+    throw new Error("Uva-ursi evidence response contains a paused product or lacks reviewed trial evidence.");
   }
 
   const library = await callTool("list_reviewed_ingredients", {});
@@ -114,7 +114,7 @@ try {
           "structured-review-evidence",
           "product-freshness",
           "expanded-hibiscus-search",
-          "uva-ursi-v-itaren-linkage",
+          "uva-ursi-evidence-only",
           `${expectedIngredientCount}-topic-library`,
         ],
         protocolEra: client.getProtocolEra(),

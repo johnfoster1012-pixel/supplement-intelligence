@@ -71,20 +71,23 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     );
     const search = async (query: string) =>
       (await call("search_supplement_intelligence", { query })).results;
+    assert.deepEqual(await search("VITALPRO"), []);
+    assert.ok((await client.callTool({name: "get_product_formulation", arguments: {slug: "vitalpro"}})).isError);
+    assert.doesNotMatch(JSON.stringify(await call("get_ingredient_evidence", {slug: "berberine"})), /s-balance|nourish/i);
     const f = await search("Magnesium-Bisglycinate");
     assert.equal(f[0].slug, "magnesium");
     assert.match(f[0].applicability, /separately reviewed/);
     const g = await search("magnesium glycinate");
     assert.equal(g[0].slug, "magnesium");
     assert.ok(
-      g.some(
+      (await search("black walnut hull")).some(
         (x: any) =>
-          x.slug === "performance-plus" && x.match_kind === "product_mention",
+          x.slug === "zilara-paracleanse" && x.match_kind === "product_mention",
       ),
     );
     for (const [q, s] of [
       ["Magnesum", "magnesium"],
-      ["PERFORMANCE PLUS", "performance-plus"],
+      ["ParaCleanse", "zilara-paracleanse"],
       ["Co Q10", "coenzyme-q10"],
       ["vitamin D", "vitamin-d"],
       ["Withania somnifera", "ashwagandha"],
@@ -327,7 +330,7 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     );
     for (const [name, args] of [
       ["get_ingredient_evidence", { slug: "magnesium" }],
-      ["get_product_formulation", { slug: "performance-plus" }],
+      ["get_product_formulation", { slug: "zilara-paracleanse" }],
       ["list_reviewed_ingredients", {}],
     ] as const) {
       assert.match(
@@ -336,14 +339,14 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
       );
     }
     const label = await call("compare_supplement_label", {
-      product: "PERFORMANCE PLUS",
+      product: "ParaCleanse",
       serving_size: "2 capsules",
       ingredients: [
         { name: "magnesium glycinate", blend_total_only: true },
         { name: "unknown", unreadable: true },
       ],
     });
-    assert.equal(label.tracked_product.slug, "performance-plus");
+    assert.equal(label.tracked_product.slug, "zilara-paracleanse");
     assert.equal(label.rows[0].label_mg_per_day, null);
     assert.equal(
       label.rows[0].quantity_status,

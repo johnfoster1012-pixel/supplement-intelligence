@@ -73,6 +73,34 @@ const VALID_PRODUCT_SLUGS = new Set([
   'v-organex','v-tedetox','v-thermokafe','vitalpro','v-glutation-plus','v-daily-sachet','v-harmony','v-prime','zilara-fulvic-minerals','zilara-fulvic-mineral-drops','zilara-paracleanse','zilara-heavy-metal-toxin-binder','zilara-cocoblue','orygn-triglp','orygn-ignyt','zilara-black-seed-oil'
 ]);
 
+// Temporary publication pause. Keep the research records and routing tables intact.
+const PAUSED_DIRECTNESS = 'Ingredient research alone does not establish finished-product efficacy.';
+const PAUSED_PRODUCTS = new Set([
+  'collagen', 'd-fenz-kids', 'genius-shake-kids', 'lattekaffe', 'nourish-plus',
+  'performance-plus', 's-balance', 'smartbiotics-kids', 'v-asculax', 'v-control',
+  'v-curcumax', 'v-daily', 'v-fortyflora', 'v-glutation', 'v-itadol',
+  'v-italay', 'v-italboost', 'v-itaren', 'v-lovkafe', 'v-neurokafe',
+  'v-nitro', 'v-nrgy', 'v-omega3', 'v-organex', 'v-tedetox',
+  'v-thermokafe', 'vitalpro', 'v-glutation-plus', 'v-daily-sachet', 'v-harmony',
+  'v-prime'
+]);
+function pausedTarget(target) {
+  return target && target.startsWith('/products/') && PAUSED_PRODUCTS.has(target.slice(10));
+}
+function isPausedPath(path) {
+  let p;
+  try { p = decodeURIComponent(path).toLowerCase().replace(/\/+/g, '/').replace(/\/$/, ''); }
+  catch { return false; }
+  if (p === '/sitemap_index.xml' || p === '/feed.xml') return true;
+  const map = p.match(/^\/sitemap-([a-z0-9-]+)\.xml$/);
+  if (map) return PAUSED_PRODUCTS.has(map[1]) || map[1] === 'glutathione-plus';
+  const slug = p.replace(/\.html$/, '').split('/').pop();
+  if (p.startsWith('/articles/')) return pausedTarget(ARTICLE_REDIRECTS.get(slug));
+  if (p.startsWith('/pages/')) return pausedTarget(LEGACY_PAGE_REDIRECTS.get(slug));
+  return (PAUSED_PRODUCTS.has(slug) || slug === 'nourish-plus-kids' || slug === 'glutathione-plus') &&
+    /^\/(?:products\/|go\/)?[a-z0-9-]+(?:\.html)?$/.test(p);
+}
+
 // Root hub URLs (/:slug/) 301 to the canonical Worker product page. Known slugs only —
 // everything else passes through to origin untouched.
 const HUB_REDIRECTS = (() => {
@@ -323,6 +351,7 @@ addEventListener('fetch', event => event.respondWith(handleRequest(event.request
 async function handleRequest(request) {
   const url = new URL(request.url);
 
+  if (isPausedPath(url.pathname)) return gone();
   // One canonical host: www -> apex, same path and query.
   if (url.hostname === 'www.supplement-intelligence.com') {
     return permanentRedirect(SITE_ORIGIN + url.pathname + url.search);
@@ -527,6 +556,16 @@ async function route(request, url, path) {
   } catch (_) {
     return notFound('Page Not Found');
   }
+  // The private Pages origin now challenges unmatched requests. Do not send
+  // public site visitors to its login page or forward its authentication headers.
+  const location = originResponse.headers.get('Location') || '';
+  if (originResponse.status === 302 &&
+      /^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com\/cdn-cgi\/access\/login\//i.test(location)) {
+    if (path === '/index.html') {
+      return new Response(null, { status: 308, headers: { Location: '/' + url.search } });
+    }
+    return notFound('Page Not Found');
+  }
   const originType = originResponse.headers.get('Content-Type') || '';
   if (originResponse.status === 200 && originType.includes('text/html')) return notFound('Page Not Found');
   return originResponse;
@@ -677,7 +716,7 @@ if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific
 <p class="si-home-lead">Plain-language reviews of supplement ingredients and GLP-1 questions, checked against published human studies and government sources, with the sources listed on every review.</p>
 <form id="si-search" class="si-home-search" action="/ingredients" method="get" role="search">
 <label for="si-q" class="si-small">Search an ingredient, product or health topic</label>
-<div><input id="si-q" name="q" class="si-input" type="search" placeholder="e.g. magnesium, sleep, V-DAILY" autocomplete="off"><button type="submit" class="si-btn si-home-go">Search</button></div>
+<div><input id="si-q" name="q" class="si-input" type="search" placeholder="e.g. magnesium, sleep, ParaCleanse" autocomplete="off"><button type="submit" class="si-btn si-home-go">Search</button></div>
 </form>
 <div id="si-results" aria-live="polite" data-newsletter-campaign=""></div>
 </section>
@@ -691,7 +730,7 @@ if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific
 
 <div class="si-cards">
 <article class="si-card"><h3><a href="/ingredients">Ingredient evidence</a></h3><p>What human studies show for each ingredient, who should avoid it, and how strong the evidence is.</p><p class="si-card-link"><a href="/ingredients">Browse ${n(ingredientCount, 'reviews')} →</a></p></article>
-<article class="si-card"><h3><a href="/products">Products</a></h3><p>Vital Health Global, Zilara and Orygn products: what is on each label, with links to the research on every reviewed ingredient.</p><p class="si-card-link"><a href="/products">Browse ${n(productCount, 'products')} →</a></p></article>
+<article class="si-card"><h3><a href="/products">Products</a></h3><p>Zilara and Orygn products: what is on each label, with links to the research on every reviewed ingredient.</p><p class="si-card-link"><a href="/products">Browse ${n(productCount, 'products')} →</a></p></article>
 </div>
 
 <section class="si-home-how">
@@ -862,13 +901,12 @@ async function handleIngredientPage(slug) {
     if (aligned.articleId) page.mainEntity = { '@id': aligned.articleId };
     options.jsonLd = [page];
   }
-  // Upgrade the plain product list to the disclosed product module. If the list
-  // markup is not found, or a slug does not resolve, the page is left as written.
-  let body = raw.body;
-  if (x && Array.isArray(x.products) && x.products.length) {
-    const module = productModule(x.products, productsData, '');
-    const listRe = /(<h2>Products that list this ingredient\/category<\/h2>)\s*<ul>[\s\S]*?<\/ul>/i;
-    if (module && listRe.test(body)) body = body.replace(listRe, (_, h2) => h2 + module);
+  // Never fall back to the archived product list, including on data-fetch failure.
+  const module = x?.products?.length ? productModule(x.products, productsData, '') : '';
+  let body = raw.body.replace(/(<h2>Products that list this ingredient\/category<\/h2>)\s*<ul>[\s\S]*?<\/ul>/i,
+    (_, heading) => module ? heading + module : '');
+  if (!x || x.product_directness === PAUSED_DIRECTNESS) {
+    body = body.replace(/<h2>Product directness<\/h2>\s*<p>[\s\S]*?<\/p>/i, '');
   }
   return new Response(decorate(body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }
@@ -946,6 +984,8 @@ async function getProductsData() {
     const res = await fetch(contentUrl('products-data.json'), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 3600 } });
     if (res.ok) {
       const json = await res.json();
+      for (const slug of PAUSED_PRODUCTS) delete json.products[slug];
+      json.totalProducts = Object.keys(json.products).length;
       cache.productsData = deepNormalize(json);
       cache.ts = now;
       return cache.productsData;
@@ -961,6 +1001,15 @@ async function getIngredientData() {
     const res = await fetch(contentUrl('ingredient-evidence.json'), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 3600 } });
     if (res.ok) {
       const json = await res.json();
+      for (const row of Object.values(json.ingredients)) {
+        if (!row.products?.some(slug => PAUSED_PRODUCTS.has(slug))) continue;
+        row.products = row.products.filter(slug => !PAUSED_PRODUCTS.has(slug));
+        row.product_directness = PAUSED_DIRECTNESS;
+      }
+      const dandelion = json.ingredients.dandelion;
+      if (dandelion?.studied_context) {
+        dandelion.studied_context = dandelion.studied_context.replace('V-ITAREN lists dandelion root, which', 'Dandelion root');
+      }
       cache.ingredientData = deepNormalize(json);
       cache.ts = now;
       return cache.ingredientData;
@@ -1312,7 +1361,7 @@ function renderProductsIndex(productsData) {
       + `<p class="si-small">${escapeHtml(stats)}</p></article>`;
   };
   const cards = brands.map(b => `<section class="si-brand"><h2>${escapeHtml(b)}</h2><div class="si-cards">${products.filter(p => brandOf(p) === b).map(card).join('')}</div></section>`).join('');
-  const filter = `<p><label for="si-filter" class="si-small">Filter by product or ingredient</label><br><input id="si-filter" class="si-input" type="search" placeholder="e.g. turmeric, collagen, V-DAILY" autocomplete="off"></p><p id="si-none" class="si-small" hidden>No products match.</p>`;
+  const filter = `<p><label for="si-filter" class="si-small">Filter by product or ingredient</label><br><input id="si-filter" class="si-input" type="search" placeholder="e.g. spirulina, fulvic acid, ParaCleanse" autocomplete="off"></p><p id="si-none" class="si-small" hidden>No products match.</p>`;
   const script = `<script>(function(){var i=document.getElementById('si-filter');if(!i)return;var c=[].slice.call(document.querySelectorAll('.si-cards .si-card'));var n=document.getElementById('si-none');var g=[].slice.call(document.querySelectorAll('.si-brand'));i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),s=0;c.forEach(function(e){var m=!q||e.getAttribute('data-search').indexOf(q)>-1;e.hidden=!m;if(m)s++;});g.forEach(function(x){x.hidden=!x.querySelector('.si-card:not([hidden])');});n.hidden=s>0;});})();</script>`;
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Supplement Products: Ingredients & Evidence Status | Supplement Intelligence</title><meta name="description" content="Ingredient lists for ${products.length} ${brands.join(', ').replace(/, ([^,]*)$/, ' and $1')} products, checked against manufacturer labels, with links to reviewed evidence for each ingredient."><link rel="canonical" href="https://supplement-intelligence.com/products"></head><body><p class="si-crumbs"><a href="/">Home</a> / Products</p><h1>Products we track</h1><p>Ingredient lists for ${products.length} ${brands.join(', ').replace(/, ([^,]*)$/, ' and $1')} products, checked against the manufacturers' labels, with links to what the research says about each reviewed ingredient. Research on single ingredients is not proof that a finished product works.</p>${filter}${cards}<p class="si-small">Supplement Intelligence is run by an affiliate of each of these companies and earns referral credit on purchases made through product links.</p>${script}</body></html>`;
   return decorate(html, { path: '/products', wide: true, breadcrumbs: [['Products', '/products']] });
