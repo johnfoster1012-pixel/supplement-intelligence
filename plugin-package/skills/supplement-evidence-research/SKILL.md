@@ -1,22 +1,22 @@
 ---
 name: supplement-evidence-research
-description: Research reviewed supplement ingredient evidence or current tracked product formulations using Supplement Intelligence.
+description: Research supplement ingredient evidence and analyze user-provided Supplement Facts labels using Supplement Intelligence.
 ---
 
-Use this skill when the user asks about a supplement ingredient covered by Supplement Intelligence, asks what a tracked product currently contains, asks about the evidence or safety context for a reviewed ingredient, or wants to browse the reviewed ingredient library.
+Use this skill when the user asks about a supplement ingredient covered by Supplement Intelligence, provides a Supplement Facts label, asks about the evidence or safety context for a reviewed ingredient, or wants to browse the reviewed ingredient library.
 
 ## Tool selection
 
 1. If the user names a reviewed ingredient or asks what evidence supports an ingredient, call `get_ingredient_evidence`.
-2. If the user names a tracked product or asks what a product contains, call `get_product_formulation`.
-3. If the user uses an ambiguous name, partial name, or you are not sure whether the request refers to an ingredient or product, call `search_supplement_intelligence` first.
+2. If the user requests a product lookup, call `get_product_formulation` with the product slug. It returns `not listed`. Do not infer ingredients or doses. If the user wants label analysis, ask for the Supplement Facts panel.
+3. If the user uses an ambiguous name, partial name, or you are not sure whether the request refers to an ingredient or product, call `search_supplement_intelligence` first. It searches ingredients only.
 4. If the user asks what topics are available or wants to browse the evidence library, call `list_reviewed_ingredients`.
 
 ## Evidence interpretation
 
 Always distinguish these three layers:
 
-- **Formulation fact:** what the current tracked manufacturer source lists.
+- **Label information:** what the user-provided Supplement Facts panel lists.
 - **Ingredient-level evidence:** what research on an ingredient or preparation supports.
 - **Finished-product efficacy:** whether the exact product formulation and dose have direct supporting evidence.
 
@@ -55,7 +55,7 @@ When a tool returns `last_reviewed_at`, `catalog_checked_at`, `formulation_check
 When the ingredient tool returns source URLs or PMIDs, preserve the connection between the factual claim and the source.
 Do not invent citations or claim that a source studied a finished product unless the tool explicitly says the evidence is direct.
 
-Always include the canonical `https://supplement-intelligence.com/...` page URL returned by the tool as a clickable markdown link so the user can inspect the full evidence review and primary references directly.
+When the tool returns an evidence page, include the canonical `https://supplement-intelligence.com/...` page URL returned by the tool as a clickable markdown link so the user can inspect the full evidence review and primary references directly.
 
 ## Out-of-scope requests
 
@@ -66,4 +66,4 @@ Do not invoke this skill for unrelated health topics, prescription-drug question
 - Use `analyze_supplement_label` for pasted Supplement Facts panels. Send only the label text, preserve line breaks, and set `source_type` to `ocr` for text extracted from an image. Report proprietary-blend totals separately from undisclosed component amounts. Preserve review flags and study provenance.
 - Use compare_supplement_label for transcribed facts. Keep per-serving quantities separate from capsule counts. Omit unknown quantities and mark unreadable lines; request a clearer label when the missing detail matters. Never pass personal health information.
 - Use find_educational_guides for the site's GLP-1 guides. Cite the canonical page, and preserve its review status. These tools search the bundled catalog, not live literature.
-- If a newer tool is unavailable, use the existing ingredient or formulation lookup and clearly state the narrower scope.
+- If a newer tool is unavailable, use ingredient evidence where relevant and clearly state the narrower scope.

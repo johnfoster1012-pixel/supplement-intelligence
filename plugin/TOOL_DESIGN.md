@@ -11,10 +11,9 @@ OpenAI's current plugin guidance recommends exposing focused tools that correspo
 ## Recommended MCP tools
 
 ### search_supplement_intelligence
-User goal: Find relevant products or ingredient evidence from natural-language terms.
+User goal: Find ingredient evidence by name or topic.
 
 Backend source:
-- `products-data.json`
 - `ingredient-evidence.json`
 - search is performed inside the MCP Worker
 
@@ -36,18 +35,14 @@ Important response behavior:
 - surface safety context without diagnosing or prescribing
 
 ### get_product_formulation
-User goal: Inspect the current manufacturer-verified formulation status of a tracked product and see which ingredient evidence pages are relevant.
-
-Backend source:
-- `products-data.json`
+User goal: Check a product listing. The tool remains available for existing clients and returns `not listed` for every valid slug. It does not read product records.
 
 Suggested annotation:
 - readOnlyHint: true
 
 Important response behavior:
-- do not imply that presence of an ingredient means the product reproduces trial results
-- explicitly show evidence_status
-- show when a complete manufacturer ingredient panel is unavailable
+- report the listing status without guessing the formulation or supplying seller links
+- offer to analyze a Supplement Facts panel if the user provides one
 
 ### list_reviewed_ingredients
 User goal: Browse the current reviewed evidence library.

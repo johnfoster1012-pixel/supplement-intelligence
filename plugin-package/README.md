@@ -27,7 +27,7 @@ V1.2 adds structured review-level evidence for the enriched ingredient records. 
 
 https://mcp.supplement-intelligence.com/mcp
 
-The production deployment includes an automated MCP client smoke test that initializes the connection, lists the tools, verifies synonym resolution, checks freshness metadata, and exercises ingredient and product calls.
+The production deployment includes an automated MCP client smoke test that initializes the connection, lists the tools, verifies synonym resolution, checks freshness metadata, and checks ingredient evidence and the `not listed` response from `get_product_formulation`. The plugin does not list products.
 
 ## Before public submission
 

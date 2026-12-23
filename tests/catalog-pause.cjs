@@ -44,12 +44,25 @@ async function audit(source=read('worker.js'), file=read) {
   const disclosure = 'John Foster is an affiliate of several companies, including Zilara and Orygn. This site has no affiliate links.';
   for (const path of [...paths, '/ingredients', '/articles', '/disclaimer']) {
     const body = await expect(path, 200);
-    assert.doesNotMatch(body, /href=["'](?:https?:\/\/(?:www\.)?supplement-intelligence\.com)?\/(?:products|go|formulary)(?:[/?#"' ]|$)|rel="sponsored|referral credit|referral links?|si-products-module|affiliate_click/i, path);
+    // Allow only the newsletter's conditional policy, never referral links or credit.
+    let checkedBody = body;
+    if (path === '/newsletter') {
+      const intro = 'Any sponsor or referral link is labeled and never changes a grade.';
+      const answer = 'If an issue ever includes a sponsor or referral link, it will be labeled, and it will not change any grade.';
+      assert.ok(body.includes(intro), path);
+      assert.equal(body.split(answer).length - 1, 2, path); // visible FAQ and FAQPage
+      checkedBody = body.replace(intro, '').replaceAll(answer, '');
+    }
+    assert.doesNotMatch(checkedBody, /href=["'](?:https?:\/\/(?:www\.)?supplement-intelligence\.com)?\/(?:products|go|formulary)(?:[/?#"' ]|$)|rel="sponsored|referral credit|referral links?|si-products-module|affiliate_click/i, path);
     assert.doesNotMatch(body, /(?:[?&](?:refid|affiliate|site|aff|ref)=|\.orygn\.co\/)/i, path);
     if (['/about', '/authors/john-foster'].includes(path)) assert.ok(body.includes(disclosure), path);
-    if (path === '/privacy') assert.doesNotMatch(body, /\/go\/|product link clicks/i);
+    if (path === '/privacy') {
+      assert.doesNotMatch(body, /\/go\/|product link clicks/i);
+      assert.ok(body.includes('Cloudflare, which hosts this site, may keep standard request logs under its own policies.'));
+    }
     if (path === '/glp-1/glp-1-supplements') {
       assert.match(body, /the operator of this site is an affiliate of Orygn/);
+      assert.doesNotMatch(body, /livemomentous\.com/i);
       assert.doesNotMatch(body, /The two products listed|Two Orygn products are listed/);
     }
   }

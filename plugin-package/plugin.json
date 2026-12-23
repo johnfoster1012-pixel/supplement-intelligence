@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "supplement-intelligence",
   "version": "1.4.1",
-  "description": "Verification-first supplement ingredient evidence and current product formulation research.",
+  "description": "Research supplement ingredients and analyze Supplement Facts labels you provide.",
   "author": {
     "name": "Supplement Intelligence",
     "url": "https://supplement-intelligence.com"
@@ -13,19 +13,19 @@
     "supplements",
     "ingredient-research",
     "clinical-evidence",
-    "formulations"
+    "label-analysis"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Supplement Intelligence",
         "shortDescription": "Supplement evidence research",
-        "longDescription": "Research reviewed supplement ingredient evidence, safety context, studied formulations, and current tracked product formulations. The plugin distinguishes ingredient-level evidence from finished-product efficacy and does not provide personalized diagnosis, treatment, or dosage recommendations.",
+        "longDescription": "Explore supplement ingredient evidence and safety information, or analyze a Supplement Facts label you provide. No products are listed. The plugin distinguishes ingredient-level evidence from finished-product efficacy and does not provide personalized diagnosis, treatment, or dosage recommendations.",
         "developerName": "Supplement Intelligence",
         "category": "Healthcare",
         "capabilities": [
           "Research supplement evidence",
-          "Review product formulations"
+          "Analyze a Supplement Facts label"
         ],
         "websiteURL": "https://supplement-intelligence.com",
         "supportURL": "https://supplement-intelligence.com/support",
@@ -51,10 +51,10 @@
               "expected_behavior": "Returns the creatine evidence posture, studied context, safety context, structured review-level evidence with limitations, product-directness limitation, and source links without turning ingredient evidence into a finished-product claim."
             },
             {
-              "description": "Retrieve current formulation for a tracked product",
-              "prompt": "Does ParaCleanse contain black walnut hull?",
+              "description": "Check how a product lookup handles an unlisted product",
+              "prompt": "Is example-supplement listed in your product catalog?",
               "tools_triggered": "get_product_formulation",
-              "expected_behavior": "Returns the tracked ParaCleanse formulation and formulation status, confirms black walnut hull is listed, and keeps finished-product efficacy separate from ingredient-level evidence."
+              "expected_behavior": "Reports that the product is not listed. Does not invent ingredients, formulation details or seller links."
             },
             {
               "description": "Browse the reviewed ingredient library",
