@@ -109,7 +109,11 @@ jobs:
             return 1
           }
 
-          for url in             "/"             "/products"             "/ingredients"             "/ingredients/creatine-monohydrate"             "/ingredients/berberine"             "/ingredients/hibiscus"             "/ingredients/lemon-balm"             "/api/v1/ingredients/uva-ursi"             "/about"             "/references"             "/privacy"             "/terms"             "/support"             "/llms.txt"             "/robots.txt"             "/sitemap.xml"             "/api/v1"             "/api/v1/search?q=creatine"             "/api/v1/ingredients/creatine-monohydrate"             "/api/v1/products/zilara-paracleanse"             "/openapi.json"; do
+          for url in / /api/v1/products /ingredients /ingredients/creatine-monohydrate \
+                     /ingredients/berberine /ingredients/hibiscus /ingredients/lemon-balm \
+                     /api/v1/ingredients/uva-ursi /about /references /privacy /terms /support \
+                     /llms.txt /robots.txt /sitemap.xml /api/v1 "/api/v1/search?q=creatine" \
+                     /api/v1/ingredients/creatine-monohydrate /llm.txt /openapi.json; do
             check_url "$url"
           done
 
@@ -119,7 +123,7 @@ jobs:
 
           API_INDEX=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1")
           echo "$API_INDEX" | grep -q '"name": "Supplement Intelligence API"'
-          echo "$API_INDEX" | grep -q '"products": 8'
+          echo "$API_INDEX" | grep -q '"products": 0'
           echo "$API_INDEX" | grep -q '"ingredients": 37'
 
           SEARCH_JSON=$(curl -L --max-time 20 -s "https://supplement-intelligence.com/api/v1/search?q=creatine")
@@ -155,6 +159,31 @@ jobs:
             echo "Status verification failed for $url"
             return 1
           }
+
+          site=https://supplement-intelligence.com
+          expect_status "$site/products" 410
+          expect_status "$site/go/unknown" 410
+          for slug in zilara-fulvic-minerals zilara-fulvic-mineral-drops zilara-paracleanse \
+                      zilara-heavy-metal-toxin-binder zilara-cocoblue zilara-black-seed-oil orygn-triglp orygn-ignyt; do
+            expect_status "$site/products/$slug" 410
+            expect_status "$site/go/$slug" 410
+            expect_status "$site/articles/$slug-benefits" 410
+            expect_status "$site/api/v1/products/$slug" 404
+          done
+          for path in formulary articles/complete-guide; do
+            expect_status "$site/$path" 301
+            test "$(curl -sS --max-time 20 -o /dev/null -w '%{redirect_url}' "$site/$path")" = "$site/ingredients"
+          done
+          curl -fsS --max-time 20 "$site/api/v1/products" |
+            python3 -c 'import json,sys; assert json.load(sys.stdin) == {"products": [], "count": 0}'
+          curl -fsS --max-time 20 "$site/api/v1/search?q=paracleanse" |
+            python3 -c 'import json,sys; assert json.load(sys.stdin)["results"] == []'
+          curl -fsS --max-time 20 "$site/sitemap.xml" |
+            python3 -c 'import sys,xml.etree.ElementTree as ET; urls=ET.parse(sys.stdin).findall(".//{*}loc"); assert len(urls)==68 and all("/products" not in url.text for url in urls)'
+          for path in / /glp-1/glp-1-supplements /ingredients/black-seed-oil /about /authors/john-foster; do
+            html=$(curl -fsS --max-time 20 "$site$path")
+            if grep -Eiq 'href="/(go/|products)|referral credit|si-products-module' <<< "$html"; then exit 1; fi
+          done
 
           expect_status "https://supplement-intelligence.com/this-page-should-not-exist" 404
           expect_status "https://supplement-intelligence.com/products/vitalpro" 410

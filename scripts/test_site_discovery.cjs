@@ -57,7 +57,7 @@ function hrefs(html) {
                     ([, href]) => href.replaceAll('&amp;', '&'));
 }
 
-test('the exact comparison finds the live guide above any product mention', async () => {
+test('the exact comparison finds the live guide first', async () => {
   const page = await openWorker();
   for (const query of ['magnesium glycinate vs citrate', 'Magnesium glycinate vs. citrate', 'citrate vs magnesium glycinate']) {
     const response = await page('/api/v1/search?q=' + encodeURIComponent(query));
@@ -69,7 +69,7 @@ test('the exact comparison finds the live guide above any product mention', asyn
   }
 });
 
-test('broader terms find evidence, product lookup still works and unknown terms stay empty', async () => {
+test('broader terms find evidence, product lookups stay empty and unknown terms stay empty', async () => {
   const page = await openWorker();
   async function results(q) {
     return (await (await page('/api/v1/search?q=' + encodeURIComponent(q))).json()).results;
@@ -78,7 +78,7 @@ test('broader terms find evidence, product lookup still works and unknown terms 
   assert.equal((await results('magnesium glycinate'))[0].type, 'guide');
   assert.ok((await results('better sleep')).some(r => r.type !== 'product'));
   assert.deepEqual(await results('V-DAILY'), []);
-  assert.equal((await results('ParaCleanse'))[0].slug, 'zilara-paracleanse');
+  assert.deepEqual(await results('ParaCleanse'), []);
   assert.deepEqual(await results('unmatchedxyz'), []);
   assert.equal((await page('/api/v1/search?q=..')).status, 400);
   assert.equal((await page('/api/v1/search?q=' + 'a'.repeat(121))).status, 400);
@@ -123,12 +123,12 @@ test('campaigns stay isolated, untagged links stay default, and raw or origin ro
   assert.equal(await fallback.text(), '<a href="/newsletter">Unchanged origin</a>');
 });
 
-test('partial ingredient searches still return evidence ahead of product mentions', async () => {
+test('partial ingredient searches return evidence without products', async () => {
   const page = await openWorker();
   for (const [query, slug] of [['berb', 'berberine'], ['creat', 'creatine-monohydrate'], ['magnes', 'magnesium']]) {
     const { results } = await (await page('/api/v1/search?q=' + query)).json();
     assert.ok(results.some(r => r.type === 'ingredient' && r.slug === slug), query);
-    assert.notEqual(results[0].type, 'product', query);
+    assert.ok(results.every(r => r.type !== 'product'), query);
   }
 });
 
@@ -202,18 +202,39 @@ test('tagged and untagged partial homepage searches keep 12 visible results besi
   }
 });
 
-test('paused redirects stop, unrelated redirects and tagged product signups work', async () => {
+test('campaigns cannot reopen retired pages or change unrelated redirects', async () => {
   const page = await openWorker();
   const tags = '?utm_source=facebook&utm_medium=organic_social&utm_campaign=legacy';
-  assert.equal((await page('/pages/v-daily-all-in-one-nutrition-adults.html' + tags)).status, 410);
-  assert.equal((await page('/articles/genius-shake-kids-benefits' + tags)).status, 410);
-  for (const [before, after] of [
-    ['/articles/zilara-paracleanse-benefits', '/products/zilara-paracleanse'],
-    ['/articles/orygn-ignyt-benefits', '/products/orygn-ignyt'],
-  ]) {
-    const response = await page(before + tags);
-    assert.equal(response.status, 301);
-    assert.equal(response.headers.get('location'), apex + after);
-    assert.ok(hrefs(await (await page(after + tags)).text()).includes(external + tags));
+  for (const path of ['/pages/v-daily-all-in-one-nutrition-adults.html', '/articles/genius-shake-kids-benefits',
+                      '/articles/zilara-paracleanse-benefits', '/articles/orygn-ignyt-benefits']) {
+    const response = await page(path + tags);
+    assert.equal(response.status, 410);
+    assert.equal(response.headers.get('location'), null);
+  }
+  const response = await page('/database/berberine-studies' + tags);
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), apex + '/ingredients/berberine');
+  assert.ok(hrefs(await (await page('/ingredients/berberine' + tags)).text()).includes(external + tags));
+});
+
+test('the full retired route matrix and all remaining sitemap pages pass', async () => {
+  const { report } = await require('../tests/catalog-pause.cjs').audit();
+  assert.equal(report.blocked, 39 * 6);
+  assert.equal(report.publicProducts, 0);
+});
+
+test('retired routes stop before host redirects and product API methods stay read-only', async () => {
+  const page = await openWorker();
+  for (const method of ['GET', 'HEAD', 'POST']) {
+    for (const path of ['/products', '/go/unknown', '/go/orygn-ignyt', '/articles/zilara-cocoblue-benefits']) {
+      const r = await page('https://www.supplement-intelligence.com' + path + '?utm_source=test', method);
+      assert.equal(r.status, 410);
+      assert.equal(r.headers.get('location'), null);
+    }
+  }
+  for (const path of ['/api/v1/products', '/api/v1/products/orygn-ignyt']) {
+    assert.equal((await page(path, 'OPTIONS')).status, 204);
+    assert.equal((await page(path, 'POST')).status, 405);
+    assert.equal((await page(path, 'HEAD')).status, path.endsWith('/products') ? 200 : 404);
   }
 });

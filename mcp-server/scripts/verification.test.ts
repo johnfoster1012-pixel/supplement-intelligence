@@ -72,22 +72,29 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     const search = async (query: string) =>
       (await call("search_supplement_intelligence", { query })).results;
     assert.deepEqual(await search("VITALPRO"), []);
-    assert.ok((await client.callTool({name: "get_product_formulation", arguments: {slug: "vitalpro"}})).isError);
+    for (const slug of ["vitalpro", "zilara-paracleanse", "orygn-ignyt", "unknown-product"]) {
+      const result = await client.callTool({name: "get_product_formulation", arguments: {slug}});
+      assert.ok(!result.isError);
+      assert.equal((result.structuredContent as Record<string, unknown> | undefined)?.status, "not listed");
+      assert.match(JSON.stringify(result.content), /not listed/i);
+      assert.doesNotMatch(JSON.stringify(result), /https?:|formulation_source|commercial_disclosure/);
+    }
+    assert.ok((await client.callTool({name: "get_product_formulation", arguments: {slug: "../invalid"}})).isError);
     assert.doesNotMatch(JSON.stringify(await call("get_ingredient_evidence", {slug: "berberine"})), /s-balance|nourish/i);
     const f = await search("Magnesium-Bisglycinate");
     assert.equal(f[0].slug, "magnesium");
     assert.match(f[0].applicability, /separately reviewed/);
     const g = await search("magnesium glycinate");
     assert.equal(g[0].slug, "magnesium");
-    assert.ok(
-      (await search("black walnut hull")).some(
-        (x: any) =>
-          x.slug === "zilara-paracleanse" && x.match_kind === "product_mention",
-      ),
-    );
+    const walnut = await search("black walnut hull");
+    assert.equal(walnut[0].slug, "black-walnut-hull");
+    assert.ok(walnut.every((x: any) => x.type === "ingredient"));
+    assert.deepEqual(await search("ParaCleanse"), []);
+    const library = await call("list_reviewed_ingredients", {});
+    for (const row of library.ingredients) assert.deepEqual(row.related_products, []);
+    assert.deepEqual((await call("get_ingredient_evidence", {slug: "fulvic-acid"})).products, []);
     for (const [q, s] of [
       ["Magnesum", "magnesium"],
-      ["ParaCleanse", "zilara-paracleanse"],
       ["Co Q10", "coenzyme-q10"],
       ["vitamin D", "vitamin-d"],
       ["Withania somnifera", "ashwagandha"],
@@ -346,7 +353,7 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
         { name: "unknown", unreadable: true },
       ],
     });
-    assert.equal(label.tracked_product.slug, "zilara-paracleanse");
+    assert.equal(label.tracked_product, null);
     assert.equal(label.rows[0].label_mg_per_day, null);
     assert.equal(
       label.rows[0].quantity_status,
