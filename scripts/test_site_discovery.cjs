@@ -57,6 +57,22 @@ function hrefs(html) {
                     ([, href]) => href.replaceAll('&amp;', '&'));
 }
 
+test('every sitemap page shows the affiliation disclosure once in the footer with a link to About', async () => {
+  const page = await openWorker();
+  const sitemap = await (await page('/sitemap.xml')).text();
+  const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  assert.ok(urls.length > 0);
+  const line = '<p>John Foster, who runs this site, is an <a href="/about">affiliate</a> of several supplement companies, including Zilara and Orygn. This site has no affiliate links.</p>';
+  for (const url of urls) {
+    const response = await page(url);
+    assert.equal(response.status, 200, url);
+    const html = await response.text();
+    const footer = html.match(/<footer class="si-footer">[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer?.includes(line), url);
+    assert.equal(html.split(line).length - 1, 1, url);
+  }
+});
+
 test('the exact comparison finds the live guide first', async () => {
   const page = await openWorker();
   for (const query of ['magnesium glycinate vs citrate', 'Magnesium glycinate vs. citrate', 'citrate vs magnesium glycinate']) {

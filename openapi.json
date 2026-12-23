@@ -3,7 +3,7 @@
   "info": {
     "title": "Supplement Intelligence API",
     "version": "1.2.0",
-    "description": "Read-only verification-first product formulation and ingredient evidence API. Ingredient detail can include structured review-level human evidence with findings and limitations. Ingredient-level evidence must not be interpreted as finished-product efficacy."
+    "description": "Read-only API for ingredient evidence and educational guides. No products are listed. Ingredient detail can include structured review-level human evidence with findings and limitations. Ingredient-level evidence must not be interpreted as finished-product efficacy."
   },
   "servers": [
     {
@@ -25,7 +25,7 @@
     "/api/v1/search": {
       "get": {
         "operationId": "searchSupplementIntelligence",
-        "summary": "Search educational guides, reviewed ingredient evidence, and products",
+        "summary": "Search educational guides and reviewed ingredient evidence",
         "parameters": [
           {
             "name": "q",
@@ -36,12 +36,12 @@
               "minLength": 2,
               "maxLength": 120
             },
-            "description": "Guide, topic, ingredient, product, or formulation search text"
+            "description": "Guide, topic or ingredient search text"
           }
         ],
         "responses": {
           "200": {
-            "description": "Ranked results with type guide, ingredient, or product"
+            "description": "Ranked guide and ingredient results"
           },
           "400": {
             "description": "Invalid query"
@@ -52,10 +52,15 @@
     "/api/v1/products": {
       "get": {
         "operationId": "listProducts",
-        "summary": "List current tracked product formulation records",
+        "summary": "Return an empty product list for existing clients",
         "responses": {
           "200": {
-            "description": "Product list"
+            "description": "No products are listed.",
+            "content": {
+              "application/json": {
+                "example": { "count": 0, "products": [] }
+              }
+            }
           }
         }
       }
@@ -63,7 +68,7 @@
     "/api/v1/products/{slug}": {
       "get": {
         "operationId": "getProduct",
-        "summary": "Get one product formulation and its linked ingredient evidence",
+        "summary": "Return the not listed response for any product slug",
         "parameters": [
           {
             "name": "slug",
@@ -75,11 +80,13 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Product record"
-          },
           "404": {
-            "description": "Product not found"
+            "description": "Product not listed",
+            "content": {
+              "application/json": {
+                "example": { "error": "Product not listed" }
+              }
+            }
           }
         }
       }
@@ -214,7 +221,9 @@
             "type": "string"
           },
           "products": {
+            "description": "Always empty. No products are listed.",
             "type": "array",
+            "maxItems": 0,
             "items": {
               "type": "string"
             }

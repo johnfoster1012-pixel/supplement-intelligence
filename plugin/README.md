@@ -1,6 +1,6 @@
 # Supplement Intelligence ChatGPT plugin
 
-Supplement Intelligence now has a dedicated remote MCP Worker backed by the site's verification-first read-only API.
+Supplement Intelligence now has a dedicated remote MCP Worker with a read-only snapshot of ingredient evidence and guide metadata.
 
 ## Remote MCP endpoint
 
@@ -10,7 +10,7 @@ Supplement Intelligence now has a dedicated remote MCP Worker backed by the site
 
 - `search_supplement_intelligence`
 - `get_ingredient_evidence`
-- `get_product_formulation`
+- `get_product_formulation` returns `not listed` for every valid product slug
 - `list_reviewed_ingredients`
 
 ## Intended user value
@@ -18,7 +18,7 @@ Supplement Intelligence now has a dedicated remote MCP Worker backed by the site
 The plugin helps people:
 - find reviewed supplement ingredient evidence
 - inspect study context and safety
-- inspect current tracked product formulations
+- analyze a Supplement Facts label they provide
 - understand whether ingredient evidence directly applies to a finished product
 
 It does not provide diagnosis, personalized dosage, treatment recommendations, supplement rankings, or finished-product efficacy conclusions that the underlying evidence has not established.

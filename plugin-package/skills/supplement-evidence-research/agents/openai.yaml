@@ -13,6 +13,6 @@ dependencies:
   tools:
     - type: "mcp"
       value: "supplement-intelligence"
-      description: "Search reviewed supplement ingredient evidence and current tracked product formulations."
+      description: "Search reviewed ingredient evidence and analyze user-provided Supplement Facts labels."
       transport: "streamable_http"
       url: "https://mcp.supplement-intelligence.com/mcp"
