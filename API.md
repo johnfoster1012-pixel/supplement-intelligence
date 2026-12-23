@@ -1,6 +1,6 @@
 # Supplement Intelligence API
 
-The public API is read-only and exposes the current verification-first product and ingredient evidence model.
+The public API is read-only and exposes the current verification-first ingredient evidence model.
 
 Base URL:
 
@@ -16,16 +16,16 @@ Returns API version, record counts, and endpoint discovery.
 ### Search
 `GET /api/v1/search?q=creatine`
 
-Searches reviewed ingredient evidence and current product formulation records.
+Searches reviewed ingredient evidence and educational guides.
 
 ### Products
 `GET /api/v1/products`
 
-Returns current tracked products with formulation status, formulation source, evidence status, and linked ingredient evidence.
+Returns an empty list with a count of zero.
 
 `GET /api/v1/products/{slug}`
 
-Returns one product's current formulation record.
+Returns HTTP 404 with “Product not listed”.
 
 ### Ingredients
 `GET /api/v1/ingredients`
@@ -34,7 +34,7 @@ Returns the reviewed ingredient evidence index.
 
 `GET /api/v1/ingredients/{slug}`
 
-Returns evidence posture, summary, studied context, safety context, product-directness notes, related products, and sources.
+Returns evidence posture, summary, studied context, safety context, product-directness notes, an empty products list, and sources.
 
 ## OpenAPI
 

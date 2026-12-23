@@ -111,13 +111,12 @@ export function checkClaim(
   input: z.infer<typeof claimInput>,
   cat: Catalog,
   db = studies,
-  products: Catalog = {},
 ) {
   const hits = candidates(input.ingredient ?? "", cat);
   const base = {
     claim: input.claim,
     requested_outcome: input.outcome,
-    tracked_product: productContext(input.product, products),
+    tracked_product: null,
     product: input.product ?? null,
     finished_product_evidence: "not_assessed",
     scope: "reviewed catalog only",
@@ -191,25 +190,6 @@ export function checkClaim(
       "A related review or ingredient study is context, not verification of a specific percentage or finished product.",
   };
 }
-function productContext(name: string | undefined, products: Catalog) {
-  const key = norm(name);
-  const hit =
-    key &&
-    Object.entries(products).find(
-      ([slug, row]) => norm(slug) === key || norm(row.name) === key,
-    );
-  return hit
-    ? {
-        slug: hit[0],
-        catalog_url: "https://supplement-intelligence.com/products/" + hit[0],
-        formulation_source: hit[1].formulationSource ?? null,
-        formulation_status: hit[1].formulationStatus ?? null,
-        catalog_evidence_status: hit[1].evidenceGrade ?? null,
-        notice:
-          "Manufacturer information describes the tracked formulation. Verify that the supplied label is the same version.",
-      }
-    : null;
-}
 function dailyLabelMassMg(
   item: z.infer<typeof labelInput>["ingredients"][number],
   servingsPerDay: number | undefined,
@@ -225,11 +205,10 @@ export function compareLabel(
   input: z.infer<typeof labelInput>,
   cat: Catalog,
   db = studies,
-  products: Catalog = {},
 ) {
   return {
     label: input,
-    tracked_product: productContext(input.product, products),
+    tracked_product: null,
     provenance: "user-supplied label; not independently verified",
     finished_product_evidence: "not_assessed",
     claims_status: "Claims are reproduced as supplied; check each separately.",

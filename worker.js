@@ -1,9 +1,7 @@
 /**
  * Supplement Intelligence Worker v10 — verification-first rebuild.
  *
- * Canonical surfaces are Worker-rendered product pages and verified ingredient
- * evidence pages. Historical study/database routes are redirected away from
- * withdrawn data. The root homepage is price-free and Worker-rendered.
+ * Public pages cover ingredient evidence and educational guides.
  */
 const CONTENT_BRANCH_NAME = (typeof CONTENT_BRANCH !== 'undefined' && CONTENT_BRANCH) ? CONTENT_BRANCH : 'main';
 const IS_PREVIEW = CONTENT_BRANCH_NAME !== 'main';
@@ -66,14 +64,13 @@ const VALID_INGREDIENT_SLUGS = new Set([
   'uva-ursi','fulvic-acid','black-walnut-hull','black-seed-oil'
 ]);
 
-const VALID_PRODUCT_SLUGS = new Set([
-  'collagen','d-fenz-kids','genius-shake-kids','lattekaffe','nourish-plus','performance-plus',
-  's-balance','smartbiotics-kids','v-asculax','v-control','v-curcumax','v-daily','v-fortyflora','v-glutation',
-  'v-itadol','v-italay','v-italboost','v-itaren','v-lovkafe','v-neurokafe','v-nitro','v-nrgy','v-omega3',
-  'v-organex','v-tedetox','v-thermokafe','vitalpro','v-glutation-plus','v-daily-sachet','v-harmony','v-prime','zilara-fulvic-minerals','zilara-fulvic-mineral-drops','zilara-paracleanse','zilara-heavy-metal-toxin-binder','zilara-cocoblue','orygn-triglp','orygn-ignyt','zilara-black-seed-oil'
+const RETIRED_PRODUCTS = new Set([
+  'zilara-fulvic-minerals', 'zilara-fulvic-mineral-drops', 'zilara-paracleanse',
+  'zilara-heavy-metal-toxin-binder', 'zilara-cocoblue', 'zilara-black-seed-oil',
+  'orygn-triglp', 'orygn-ignyt',
 ]);
 
-// Temporary publication pause. Keep the research records and routing tables intact.
+// Keep these archived slugs blocked independently of the current catalog.
 const PAUSED_DIRECTNESS = 'Ingredient research alone does not establish finished-product efficacy.';
 const PAUSED_PRODUCTS = new Set([
   'collagen', 'd-fenz-kids', 'genius-shake-kids', 'lattekaffe', 'nourish-plus',
@@ -84,45 +81,34 @@ const PAUSED_PRODUCTS = new Set([
   'v-thermokafe', 'vitalpro', 'v-glutation-plus', 'v-daily-sachet', 'v-harmony',
   'v-prime'
 ]);
-function pausedTarget(target) {
-  return target && target.startsWith('/products/') && PAUSED_PRODUCTS.has(target.slice(10));
-}
-function isPausedPath(path) {
-  let p;
-  try { p = decodeURIComponent(path).toLowerCase().replace(/\/+/g, '/').replace(/\/$/, ''); }
-  catch { return false; }
+
+const PRODUCT_SLUGS = new Set([...PAUSED_PRODUCTS, ...RETIRED_PRODUCTS, 'nourish-plus-kids', 'glutathione-plus']);
+const PRODUCT_ARTICLES = new Set([
+  ...Array.from(PRODUCT_SLUGS, slug => slug + '-benefits'),
+  'lions-mane-benefits', 'v-neurokafe-vs-coffee',
+]);
+const GENERAL_ARTICLES = new Set([
+  'bacopa-memory', 'best-nootropic-work', 'best-supplement-students', 'complete-guide',
+  'dosage-side-effects', 'l-theanine-focus', 'l-theanine-vs-caffeine', 'top-5-ingredients',
+]);
+
+function isRetiredPath(path) {
+  // Match before origin fallback, hostname and trailing-slash redirects.
+  let p = path;
+  try { p = decodeURIComponent(path); } catch { /* still block /go/ with a malformed suffix */ }
+  p = p.toLowerCase().replace(/\\/g, '/').replace(/\/+/g, '/').replace(/\/$/, '');
+  if (/^\/(?:products|go)(?:\/|\.html$|$)/.test(p)) return true;
+  if (p === '/products-data.json' || p === '/product-template.html') return true;
   if (p === '/sitemap_index.xml' || p === '/feed.xml') return true;
   const map = p.match(/^\/sitemap-([a-z0-9-]+)\.xml$/);
-  if (map) return PAUSED_PRODUCTS.has(map[1]) || map[1] === 'glutathione-plus';
+  if (map) return PRODUCT_SLUGS.has(map[1]);
   const slug = p.replace(/\.html$/, '').split('/').pop();
-  if (p.startsWith('/articles/')) return pausedTarget(ARTICLE_REDIRECTS.get(slug));
-  if (p.startsWith('/pages/')) return pausedTarget(LEGACY_PAGE_REDIRECTS.get(slug));
-  return (PAUSED_PRODUCTS.has(slug) || slug === 'nourish-plus-kids' || slug === 'glutathione-plus') &&
-    /^\/(?:products\/|go\/)?[a-z0-9-]+(?:\.html)?$/.test(p);
-}
-
-// Root hub URLs (/:slug/) 301 to the canonical Worker product page. Known slugs only —
-// everything else passes through to origin untouched.
-const HUB_REDIRECTS = (() => {
-  const m = new Map();
-  for (const slug of VALID_PRODUCT_SLUGS) m.set(slug, `/products/${slug}`);
-  m.set('nourish-plus-kids', '/products/nourish-plus'); // orphan — no matching store product
-  return m;
-})();
-
-// Retired articles (fabricated citations) — server-side 301s matching the Phase 3 stub targets.
-const ARTICLE_REDIRECTS = (() => {
-  const m = new Map();
-  for (const slug of VALID_PRODUCT_SLUGS) m.set(`${slug}-benefits`, `/products/${slug}`);
-  m.set('nourish-plus-kids-benefits', '/products/nourish-plus');
-  m.set('lions-mane-benefits', '/products/lattekaffe');
-  m.set('v-neurokafe-vs-coffee', '/products/v-neurokafe');
-  for (const slug of ['bacopa-memory','best-nootropic-work','best-supplement-students','complete-guide',
-                      'dosage-side-effects','l-theanine-focus','l-theanine-vs-caffeine','top-5-ingredients']) {
-    m.set(slug, '/products');
+  if (p.startsWith('/pages/')) return true;
+  if (p.startsWith('/articles/') || p.startsWith('/formulary/') || p.lastIndexOf('/') === 0) {
+    return PRODUCT_ARTICLES.has(slug) || PRODUCT_SLUGS.has(slug);
   }
-  return m;
-})();
+  return false;
+}
 
 // Retired ingredient hubs — rebuilt with verified citations in batch 2.
 const INGREDIENT_REDIRECTS = new Map([
@@ -194,14 +180,11 @@ function alignArticleSchema(html, author, reviewed) {
 // GLP-1 guides: static HTML in glp-1/, keyed by URL slug ('' is the hub at /glp-1).
 // `reviewed` drives the visible "Last reviewed" line and the structured data.
 // `published` (optional) is the first publication date; `author` names an AUTHORS slug.
-// `products` (product slugs) adds a disclosed product module at the end of the guide.
-// `safety: true` marks a pure safety page: it never shows a product module, even if
-// `products` is set. Peptide guides never show one either (see handleGuide).
 const GLP1_GUIDES = new Map([
   ['', { file: 'glp-1/index.html', name: 'Vitamins on GLP-1 drugs', reviewed: '2026-11-10' }],
-  ['berberine-vs-ozempic', { file: 'glp-1/berberine-vs-ozempic.html', name: 'Berberine vs Ozempic', reviewed: '2026-11-28', products: ['s-balance', 'nourish-plus'], productsHeading: 'Products that list berberine' }],
+  ['berberine-vs-ozempic', { file: 'glp-1/berberine-vs-ozempic.html', name: 'Berberine vs Ozempic', reviewed: '2026-11-28' }],
   ['semaglutide-with-b12', { file: 'glp-1/semaglutide-with-b12.html', name: 'Semaglutide with B12', reviewed: '2026-11-10' }],
-  ['glp-1-supplements', { file: 'glp-1/glp-1-supplements.html', name: 'Do GLP-1 supplements work?', reviewed: '2026-11-28', published: '2026-11-11', author: 'john-foster', products: ['orygn-triglp', 'orygn-ignyt'], productsHeading: 'Related product reviews' }],
+  ['glp-1-supplements', { file: 'glp-1/glp-1-supplements.html', name: 'Do GLP-1 supplements work?', reviewed: '2026-11-28', published: '2026-11-11', author: 'john-foster' }],
   ['glp-1-patches', { file: 'glp-1/glp-1-patches.html', name: 'Do GLP-1 patches work?', reviewed: '2026-11-28' }],
   ['retatrutide', { file: 'glp-1/retatrutide.html', name: 'Retatrutide', reviewed: '2026-11-15' }],
   ['retatrutide-side-effects', { file: 'glp-1/retatrutide-side-effects.html', name: 'Retatrutide side effects', reviewed: '2026-11-26', published: '2026-11-26', author: 'john-foster', safety: true }],
@@ -238,12 +221,6 @@ const INGREDIENT_GUIDE_LINKS = new Map([
   ['berberine', [['Berberine vs Ozempic', '/glp-1/berberine-vs-ozempic']]],
   ['creatine-monohydrate', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Does creatine cause weight gain?', '/ingredients/creatine-weight-gain'], ['Creatine HCl vs monohydrate', '/ingredients/creatine-hcl-vs-monohydrate']]],
   ['magnesium', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Magnesium glycinate vs citrate', '/ingredients/magnesium-glycinate-vs-citrate'], ['Magnesium L-threonate vs glycinate', '/ingredients/magnesium-l-threonate-vs-glycinate']]],
-]);
-
-// Retired /pages/* articles that still earn search impressions: 301 to the
-// closest current page instead of 410, so their rankings carry over.
-const LEGACY_PAGE_REDIRECTS = new Map([
-  ['v-daily-all-in-one-nutrition-adults', '/products/v-daily'],
 ]);
 
 // Retired study-database pages (fabricated topics).
@@ -289,22 +266,13 @@ a{color:#a8532f}
 .si-small{font-size:.9rem;color:#555}
 .si-btn{display:block;text-align:center;background:#c4704a;color:#fff!important;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:10px;margin:14px 0 8px}
 .si-btn:hover{background:#a8532f}
-.si-p-top{display:grid;grid-template-columns:1fr;gap:4px 24px;align-items:start}
-@media(min-width:820px){.si-p-top{grid-template-columns:minmax(0,1fr) 300px}.si-p-top .si-p-image{grid-column:1/-1}}
-.si-p-facts{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:18px 0}
-.si-p-facts dl{margin:0}
-.si-p-facts dl div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f0ece6}
-.si-p-facts dt{color:#555;font-size:.92rem}
-.si-p-facts dd{margin:0;font-weight:700;color:#1a3d2e;text-align:right}
-.si-p-image{margin:18px 0 0;text-align:center}
-.si-p-image img{max-width:100%;height:auto;max-height:360px;object-fit:contain;background:#fff;border-radius:12px}
 .si-chips{list-style:none;padding:0;margin:12px 0 18px;display:flex;flex-wrap:wrap;gap:8px}
 .si-chip{background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:6px 14px;font-size:.95rem}
 .si-chip-on{background:#e8f0ec;border-color:#c9dcd2}
 .si-chip a{text-decoration:none;font-weight:700}
 .si-chip a:hover{text-decoration:underline}
 .si-cards{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0 20px}
-@media(min-width:720px){.si-cards{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){.si-cards{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
 .si-main .si-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin:0}
 .si-card h3{margin:0 0 6px;font-size:1.1rem}
 .si-card h3 a{text-decoration:none}
@@ -339,11 +307,11 @@ a{color:#a8532f}
 .si-footer p{margin:6px auto;max-width:720px}
 `;
 
-const SITE_HEADER = '<header class="si-header"><div class="si-inner"><a class="si-logo" href="/">Supplement<span>Intelligence</span></a><nav aria-label="Main"><a href="/glp-1">GLP-1</a><a href="/ingredients">Ingredient evidence</a><a href="/products">Products</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a></nav></div></header>';
+const SITE_HEADER = '<header class="si-header"><div class="si-inner"><a class="si-logo" href="/">Supplement<span>Intelligence</span></a><nav aria-label="Main"><a href="/glp-1">GLP-1</a><a href="/ingredients">Ingredient evidence</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a></nav></div></header>';
 
-const SITE_FOOTER = '<footer class="si-footer"><nav aria-label="Footer"><a href="/glp-1">GLP-1 guides</a><a href="/peptides">Peptides</a><a href="/ingredients">Ingredient evidence</a><a href="/products">Products</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a><a href="/support">Support</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/api/v1">API</a></nav><p><strong>Graded Claims:</strong> a free weekly email. <a href="https://supplementintel.beehiiv.com/subscribe" rel="noopener">Subscribe</a></p><p><a href="https://x.com/supplementintel" rel="me noopener">Supplement Intelligence on X</a></p><p>Supplement Intelligence may earn referral credit from some product links. Compensation does not determine evidence status.</p><p>For informational purposes only; not individualized medical advice.</p></footer>';
+const SITE_FOOTER = '<footer class="si-footer"><nav aria-label="Footer"><a href="/glp-1">GLP-1 guides</a><a href="/peptides">Peptides</a><a href="/ingredients">Ingredient evidence</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a><a href="/support">Support</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/api/v1">API</a></nav><p><strong>Graded Claims:</strong> a free weekly email. <a href="https://supplementintel.beehiiv.com/subscribe" rel="noopener">Subscribe</a></p><p><a href="https://x.com/supplementintel" rel="me noopener">Supplement Intelligence on X</a></p><p>For informational purposes only; not individualized medical advice.</p></footer>';
 
-let cache = { productsData: null, ingredientData: null, ts: 0 };
+let cache = { ingredientData: null, ts: 0 };
 const CACHE_TTL = 3600000;
 
 addEventListener('fetch', event => event.respondWith(handleRequest(event.request)));
@@ -351,7 +319,7 @@ addEventListener('fetch', event => event.respondWith(handleRequest(event.request
 async function handleRequest(request) {
   const url = new URL(request.url);
 
-  if (isPausedPath(url.pathname)) return gone();
+  if (isRetiredPath(url.pathname)) return gone();
   // One canonical host: www -> apex, same path and query.
   if (url.hostname === 'www.supplement-intelligence.com') {
     return permanentRedirect(SITE_ORIGIN + url.pathname + url.search);
@@ -402,7 +370,7 @@ function taggedNewsletterHref(href, url, tags, signup) {
   if (target.origin !== url.origin) return null;
   const path = target.pathname;
   if (path !== '/' && path !== '/newsletter' && path !== '/formulary' &&
-      !/^\/(?:ingredients|products|glp-1|peptides)(?:\/[a-z0-9-]+)?\/?$/.test(path)) return null;
+      !/^\/(?:ingredients|glp-1|peptides)(?:\/[a-z0-9-]+)?\/?$/.test(path)) return null;
 
   let changed = false;
   for (const [key, value] of tags) {
@@ -453,11 +421,7 @@ async function route(request, url, path) {
   if (path === '/favicon.svg' || path === '/favicon.ico') {
     return new Response(FAVICON_SVG, { status: 200, headers: { ...baseHeaders('image/svg+xml'), 'Cache-Control': 'public, max-age=604800' } });
   }
-  // Retired with the old site: the feed and humans.txt described withdrawn
-  // articles and an author persona; /pages/* were those articles.
-  const legacyPage = path.match(/^\/pages\/([a-z0-9-]+?)(\.html)?$/);
-  if (legacyPage && LEGACY_PAGE_REDIRECTS.has(legacyPage[1])) return redirect(url, LEGACY_PAGE_REDIRECTS.get(legacyPage[1]));
-  if (path === '/feed.xml' || path === '/humans.txt' || path.startsWith('/pages/')) return gone();
+  if (path === '/humans.txt') return gone();
 
   if (request.method === 'OPTIONS' && path.startsWith('/api/v1')) return apiOptions();
   if (path === '/api/v1') return handleApiIndex(request);
@@ -465,15 +429,13 @@ async function route(request, url, path) {
   if (path === '/api/v1/ingredients') return handleApiIngredients(request);
   if (path === '/api/v1/search') return handleApiSearch(request, url);
 
-  const apiProductMatch = path.match(/^\/api\/v1\/products\/([a-z0-9-]+)$/);
-  if (apiProductMatch) return handleApiProduct(request, apiProductMatch[1]);
+  if (path.startsWith('/api/v1/products/')) return handleApiProduct(request);
 
   const apiIngredientMatch = path.match(/^\/api\/v1\/ingredients\/([a-z0-9-]+)$/);
   if (apiIngredientMatch) return handleApiIngredient(request, apiIngredientMatch[1]);
 
   if (path === '/') return handleHome();
-  if (path === '/products') return handleProductsIndex();
-  if (path === '/formulary') return newsletterRedirect(url, '/products');
+  if (path === '/formulary') return newsletterRedirect(url, '/ingredients');
   if (path === '/articles') return proxyHtml('articles/index.html', { path });
   if (path === '/research') return redirect(url, '/articles');
   if (path === '/ingredients') return proxyHtml('ingredients/index.html', { path, breadcrumbs: [['Ingredients', '/ingredients']] });
@@ -508,16 +470,9 @@ async function route(request, url, path) {
     return guide ? handleGuide(path, guide) : notFound('Guide Not Found');
   }
 
-  const productMatch = path.match(/^\/products\/([a-z0-9-]+)$/);
-  if (productMatch) return handleProduct(url, productMatch[1]);
-
-  const goMatch = path.match(/^\/go\/([a-z0-9-]+)$/);
-  if (goMatch) return handleGo(request, goMatch[1]);
-
-  const articleMatch = path.match(/^\/articles\/([a-z0-9-]+?)(\.html)?$/);
+  const articleMatch = path.match(/^\/articles\/([a-z0-9-]+?)(?:\.html)?$/);
   if (articleMatch) {
-    const target = ARTICLE_REDIRECTS.get(articleMatch[1]);
-    return target ? redirect(url, target) : notFound('Article Not Found');
+    return GENERAL_ARTICLES.has(articleMatch[1]) ? redirect(url, '/ingredients') : notFound('Article Not Found');
   }
 
   const peptideMatch = path.match(/^\/peptides(?:\/([a-z0-9-]+))?$/);
@@ -540,13 +495,6 @@ async function route(request, url, path) {
   if (databaseMatch) {
     const target = DATABASE_REDIRECTS.get(databaseMatch[1]);
     return target ? redirect(url, target) : notFound('Study Database Page Not Found');
-  }
-
-  // Root hub slugs: 301 to the canonical product page. Known slugs ONLY.
-  const hubMatch = path.match(/^\/([a-z0-9-]+)$/);
-  if (hubMatch) {
-    const target = HUB_REDIRECTS.get(hubMatch[1]);
-    if (target) return redirect(url, target);
   }
 
   // Anything unmatched is checked against the legacy origin (the old Pages
@@ -594,51 +542,7 @@ function redirect(url, targetPath) {
   });
 }
 
-// Outbound affiliate links: /go/<product-slug> logs the click and forwards to the
-// product's referral URL. The log line holds the product, brand, the site page the
-// click came from and whether the client looks like a bot; no IP address or other
-// personal data. View it in Cloudflare: Workers > supplementintel-products > Logs,
-// searching for "affiliate_click".
-async function handleGo(request, slug) {
-  const productsData = await getProductsData();
-  const product = productsData && productsData.products ? productsData.products[slug] : null;
-  if (!product || !product.shopUrl) return notFound('Product Not Found');
-  let from = null;
-  try {
-    const ref = new URL((request.headers && request.headers.get('Referer')) || '');
-    if (ref.hostname === 'supplement-intelligence.com') from = ref.pathname;
-  } catch (_) {}
-  const ua = (request.headers && request.headers.get('User-Agent')) || '';
-  console.log(JSON.stringify({
-    event: 'affiliate_click', product: slug, brand: product.brand || 'Vital Health Global', from,
-    bot: /bot|crawl|spider|slurp|preview|fetch|monitor|curl|python|wget/i.test(ua)
-  }));
-  return new Response(null, {
-    status: 302,
-    headers: { Location: product.shopUrl, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
-  });
-}
-
-async function handleProduct(url, slug) {
-  if (slug === 'nourish-plus-kids') return redirect(url, '/products/nourish-plus');
-  if (!VALID_PRODUCT_SLUGS.has(slug)) return notFound('Product Not Found');
-
-  const productsData = await getProductsData();
-  if (!productsData) {
-    return new Response('Unable to load product page resources', { status: 503, headers: textHeaders() });
-  }
-  const product = productsData.products[slug];
-  if (!product) return notFound('Product data not found');
-
-  const html = renderProductPage(product, productsData);
-  return new Response(html, {
-    status: 200,
-    headers: htmlHeaders({ 'X-Product': slug, 'X-Powered-By': VERSION })
-  });
-}
-
-// Homepage. Title, description, canonical and structured data are kept stable
-// for search; the deploy check looks for "verification, not marketing claims".
+// The deploy check looks for "verification, not marketing claims".
 const HOME_GUIDES = [
   ['/ingredients/magnesium-glycinate-vs-citrate', 'Ingredient guide', 'Magnesium glycinate vs citrate', 'Which is better for sleep, constipation and absorption? What each study compared, and what no trial has tested.'],
   ['/ingredients/creatine-weight-gain', 'Ingredient guide', 'Does creatine make you gain weight?', 'About 1 kg in the first week in one trial, mostly water. What the studies show about water, muscle and fat.'],
@@ -664,8 +568,7 @@ const HOME_TOPICS = [
 ];
 
 async function handleHome() {
-  const [productsData, ingredientData] = await Promise.all([getProductsData(), getIngredientData()]);
-  const productCount = productsData && productsData.products ? Object.keys(productsData.products).length : 0;
+  const ingredientData = await getIngredientData();
   const ingredientCount = ingredientData && ingredientData.ingredients ? Object.keys(ingredientData.ingredients).length : 0;
   const n = (count, word) => count ? `${count} ${word}` : word;
 
@@ -698,7 +601,7 @@ var target=new URL(a.href);
 new URLSearchParams(campaign).forEach(function(value,key){target.searchParams.set(key,value);});
 a.href=target.pathname+target.search+target.hash;
 }
-s.className='si-home-kind';s.textContent=x.type==='product'?'Product':x.type==='guide'?'Guide':'Ingredient review';
+s.className='si-home-kind';s.textContent=x.type==='guide'?'Guide':'Ingredient review';
 li.appendChild(s);li.appendChild(a);ul.appendChild(li);});
 o.appendChild(ul);
 if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific term.');
@@ -711,7 +614,7 @@ if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supplement Intelligence | Evidence-Based Ingredient & Supplement Research</title>
-<meta name="description" content="Verification-first supplement research with current product formulations, 37 reviewed ingredient evidence pages, safety context, and primary-source citations.">
+<meta name="description" content="Verification-first supplement research with 37 reviewed ingredient evidence pages, safety context, and primary-source citations.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://supplement-intelligence.com/">
 </head>
@@ -720,8 +623,8 @@ if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific
 <h1>What the research really says about supplements</h1>
 <p class="si-home-lead">Plain-language reviews of supplement ingredients and GLP-1 questions, checked against published human studies and government sources, with the sources listed on every review.</p>
 <form id="si-search" class="si-home-search" action="/ingredients" method="get" role="search">
-<label for="si-q" class="si-small">Search an ingredient, product or health topic</label>
-<div><input id="si-q" name="q" class="si-input" type="search" placeholder="e.g. magnesium, sleep, ParaCleanse" autocomplete="off"><button type="submit" class="si-btn si-home-go">Search</button></div>
+<label for="si-q" class="si-small">Search an ingredient or health topic</label>
+<div><input id="si-q" name="q" class="si-input" type="search" placeholder="e.g. magnesium, sleep, creatine" autocomplete="off"><button type="submit" class="si-btn si-home-go">Search</button></div>
 </form>
 <div id="si-results" aria-live="polite" data-newsletter-campaign=""></div>
 </section>
@@ -735,7 +638,6 @@ if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific
 
 <div class="si-cards">
 <article class="si-card"><h3><a href="/ingredients">Ingredient evidence</a></h3><p>What human studies show for each ingredient, who should avoid it, and how strong the evidence is.</p><p class="si-card-link"><a href="/ingredients">Browse ${n(ingredientCount, 'reviews')} →</a></p></article>
-<article class="si-card"><h3><a href="/products">Products</a></h3><p>Zilara and Orygn products: what is on each label, with links to the research on every reviewed ingredient.</p><p class="si-card-link"><a href="/products">Browse ${n(productCount, 'products')} →</a></p></article>
 </div>
 
 <section class="si-home-how">
@@ -751,17 +653,10 @@ ${script}
 </body></html>`;
   const jsonLd = [{
     '@context': 'https://schema.org', '@type': 'WebSite', name: 'Supplement Intelligence', url: SITE_ORIGIN + '/',
-    description: 'Verification-first supplement formulation and ingredient evidence research.',
+    description: 'Supplement ingredient evidence and educational guides.',
     publisher: { ...SITE_ORGANIZATION, logo: SITE_ORIGIN + '/favicon.svg' }
   }];
   return new Response(decorate(html, { path: '/', wide: true, jsonLd }), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
-}
-
-async function handleProductsIndex() {
-  const productsData = await getProductsData();
-  if (!productsData) return new Response('Unable to load products', { status: 503, headers: textHeaders() });
-  const html = renderProductsIndex(productsData);
-  return new Response(html, { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }
 
 // Fetches a repo file as text. Returns { body } on success or { error: Response }.
@@ -785,6 +680,12 @@ async function proxyRawText(path, contentType) {
 async function proxyHtml(path, options) {
   const raw = await fetchRaw(path);
   if (raw.error) return raw.error;
+  // The archived research index still points to the retired catalog.
+  if (path === 'articles/index.html') {
+    raw.body = raw.body
+      .replace(' · <a href="/products">Products</a>', '')
+      .replace('Product formulation records are available under <a href="/products">Products</a>. ', '');
+  }
   return new Response(decorate(raw.body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }
 
@@ -843,33 +744,11 @@ async function handleGuide(path, guide, section = ['GLP-1', '/glp-1']) {
     afterH1: `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(guide.reviewed))} · <a href="/references">How evidence is reviewed</a></p>`,
     jsonLd: [page]
   };
-  // Product modules only on GLP-1 guides that list products and are not safety pages.
-  if (section && section[1] === '/glp-1' && !guide.safety && Array.isArray(guide.products) && guide.products.length) {
-    options.beforeMainEnd = productModule(guide.products, await getProductsData(), guide.productsHeading || 'Related product reviews');
-  }
   return new Response(decorate(raw.body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }
 
-// Disclosed product module for guides and ingredient pages. Each card links to the
-// on-site label review and, through /go/<slug>, to the brand. Returns '' unless every
-// slug resolves to a product with a referral URL, so a bad slug never drops a link.
-function productModule(slugs, productsData, heading) {
-  const all = productsData && productsData.products ? productsData.products : {};
-  const items = (slugs || []).map(slug => [slug, all[slug]]);
-  if (!items.length || items.some(([, p]) => !p || !p.shopUrl)) return '';
-  const cards = items.map(([slug, p]) => {
-    const s = escapeHtml(slug);
-    const brand = escapeHtml(p.brand || 'Vital Health Global');
-    return `<div class="si-card"><h3><a href="/products/${s}">${escapeHtml(p.name || slug)}</a></h3><p class="si-small">${brand}</p>`
-      + `<p class="si-card-link"><a href="/products/${s}">Read the label review</a> · <a href="/go/${s}" target="_blank" rel="sponsored nofollow noopener">View at ${brand}</a></p></div>`;
-  }).join('');
-  return `<section class="si-products-module" aria-label="Product reviews">${heading ? `<h2>${escapeHtml(heading)}</h2>` : ''}`
-    + `<div class="si-cards">${cards}</div>`
-    + '<p class="si-small">We earn referral credit if you buy through a "View at" link. It does not change what we write. An ingredient on a label is not proof that the finished product works.</p></section>';
-}
-
 async function handleIngredientPage(slug) {
-  const [raw, data, productsData] = await Promise.all([fetchRaw(`ingredients/${slug}.html`), getIngredientData(), getProductsData()]);
+  const [raw, data] = await Promise.all([fetchRaw(`ingredients/${slug}.html`), getIngredientData()]);
   if (raw.error) return raw.error;
   const x = data && data.ingredients ? data.ingredients[slug] : null;
   const path = '/ingredients/' + slug;
@@ -906,10 +785,7 @@ async function handleIngredientPage(slug) {
     if (aligned.articleId) page.mainEntity = { '@id': aligned.articleId };
     options.jsonLd = [page];
   }
-  // Never fall back to the archived product list, including on data-fetch failure.
-  const module = x?.products?.length ? productModule(x.products, productsData, '') : '';
-  let body = raw.body.replace(/(<h2>Products that list this ingredient\/category<\/h2>)\s*<ul>[\s\S]*?<\/ul>/i,
-    (_, heading) => module ? heading + module : '');
+  let body = raw.body;
   if (!x || x.product_directness === PAUSED_DIRECTNESS) {
     body = body.replace(/<h2>Product directness<\/h2>\s*<p>[\s\S]*?<\/p>/i, '');
   }
@@ -919,8 +795,7 @@ async function handleIngredientPage(slug) {
 // Adds the shared chrome and head metadata to a complete HTML document.
 // options: path (canonical path), title, description, ogType, wide,
 // breadcrumbs ([[name, path], ...] below Home), jsonLd (array), afterH1, noindex,
-// image ({ url, width, height, alt } for og:image; defaults to DEFAULT_OG_IMAGE),
-// beforeMainEnd (HTML placed at the end of the main content).
+// image ({ url, width, height, alt } for og:image; defaults to DEFAULT_OG_IMAGE).
 function decorate(html, options = {}) {
   let out = html;
   if (options.title) out = out.replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(options.title)}</title>`);
@@ -955,7 +830,7 @@ function decorate(html, options = {}) {
 
   out = out.replace(/<\/head>/i, () => head + '</head>');
   out = out.replace(/<body[^>]*>/i, m => `${m}${SITE_HEADER}<main class="si-main${options.wide ? ' si-wide' : ''}">`);
-  out = out.replace(/<\/body>/i, () => `${options.beforeMainEnd || ''}</main>${SITE_FOOTER}</body>`);
+  out = out.replace(/<\/body>/i, () => '</main>' + SITE_FOOTER + '</body>');
   if (options.afterH1) out = out.replace(/<\/h1>/i, m => m + options.afterH1);
   return out;
 }
@@ -982,23 +857,6 @@ function formatLongDate(dateStr) {
   return isNaN(date.getTime()) ? String(dateStr) : date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-async function getProductsData() {
-  const now = Date.now();
-  if (cache.productsData && (now - cache.ts) < CACHE_TTL) return cache.productsData;
-  try {
-    const res = await fetch(contentUrl('products-data.json'), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 3600 } });
-    if (res.ok) {
-      const json = await res.json();
-      for (const slug of PAUSED_PRODUCTS) delete json.products[slug];
-      json.totalProducts = Object.keys(json.products).length;
-      cache.productsData = deepNormalize(json);
-      cache.ts = now;
-      return cache.productsData;
-    }
-  } catch (_) {}
-  return cache.productsData;
-}
-
 async function getIngredientData() {
   const now = Date.now();
   if (cache.ingredientData && (now - cache.ts) < CACHE_TTL) return cache.ingredientData;
@@ -1007,9 +865,8 @@ async function getIngredientData() {
     if (res.ok) {
       const json = await res.json();
       for (const row of Object.values(json.ingredients)) {
-        if (!row.products?.some(slug => PAUSED_PRODUCTS.has(slug))) continue;
-        row.products = row.products.filter(slug => !PAUSED_PRODUCTS.has(slug));
-        row.product_directness = PAUSED_DIRECTNESS;
+        if (row.products?.some(slug => PAUSED_PRODUCTS.has(slug))) row.product_directness = PAUSED_DIRECTNESS;
+        row.products = [];
       }
       const dandelion = json.ingredients.dandelion;
       if (dandelion?.studied_context) {
@@ -1049,12 +906,12 @@ function apiMethodAllowed(request) {
 
 async function handleApiIndex(request) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
-  const [productsData, ingredientData] = await Promise.all([getProductsData(), getIngredientData()]);
+  const ingredientData = await getIngredientData();
   return jsonResponse({
     name: 'Supplement Intelligence API',
     version: 'v1',
     status: 'verification-first',
-    products: productsData ? Object.keys(productsData.products || {}).length : null,
+    products: 0,
     ingredients: ingredientData ? Object.keys(ingredientData.ingredients || {}).length : null,
     endpoints: {
       products: '/api/v1/products',
@@ -1068,41 +925,14 @@ async function handleApiIndex(request) {
   });
 }
 
-async function handleApiProducts(request) {
+function handleApiProducts(request) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
-  const data = await getProductsData();
-  if (!data) return jsonResponse({ error: 'Product data unavailable' }, 503);
-  const products = Object.values(data.products || {}).map(p => ({
-    slug: p.slug,
-    name: p.name,
-    brand: p.brand || 'Vital Health Global',
-    canonical_url: 'https://supplement-intelligence.com/products/' + p.slug,
-    formulation_status: p.formulationStatus || null,
-    formulation_source: p.formulationSource || null,
-    evidence_status: p.evidenceGrade || 'Under Review',
-    ingredient_evidence_links: p.ingredientEvidenceLinks || []
-  }));
-  return jsonResponse({ count: products.length, products });
+  return jsonResponse({ count: 0, products: [] });
 }
 
-async function handleApiProduct(request, slug) {
+function handleApiProduct(request) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
-  const data = await getProductsData();
-  const p = data && data.products ? data.products[slug] : null;
-  if (!p) return jsonResponse({ error: 'Product not found' }, 404);
-  return jsonResponse({
-    slug: p.slug,
-    name: p.name,
-    brand: p.brand || 'Vital Health Global',
-    canonical_url: 'https://supplement-intelligence.com/products/' + p.slug,
-    ingredients: p.ingredients || null,
-    formulation_status: p.formulationStatus || null,
-    formulation_source: p.formulationSource || null,
-    evidence_status: p.evidenceGrade || 'Under Review',
-    evidence_note: p.evidenceGradeText || null,
-    ingredient_evidence_links: p.ingredientEvidenceLinks || [],
-    commercial_disclosure: 'Supplement Intelligence may earn referral credit from some product links.'
-  });
+  return jsonResponse({ error: 'Product not listed' }, 404);
 }
 
 async function handleApiIngredients(request) {
@@ -1165,15 +995,7 @@ async function handleApiSearch(request, url) {
     return jsonResponse({ error: 'Query must contain 2 to 120 characters' }, 400);
   }
   const q = SITE_SEARCH_QUERY_ALIASES.get(key) || key;
-  const [productsData, ingredientData] = await Promise.all([getProductsData(), getIngredientData()]);
-  const products = Object.values((productsData && productsData.products) || {}).map(p => ({
-    result: {
-      type: 'product', slug: p.slug, name: p.name, canonical_url: SITE_ORIGIN + '/products/' + p.slug,
-      formulation_status: p.formulationStatus || null, evidence_status: p.evidenceGrade || 'Under Review',
-    },
-    identities: [p.name, p.slug],
-    context: [p.ingredients],
-  }));
+  const ingredientData = await getIngredientData();
   const ingredients = Object.entries((ingredientData && ingredientData.ingredients) || {}).map(([slug, x]) => ({
     result: {
       type: 'ingredient', slug, name: x.name, canonical_url: SITE_ORIGIN + '/ingredients/' + slug,
@@ -1183,9 +1005,8 @@ async function handleApiSearch(request, url) {
     context: [x.posture, x.summary],
   }));
 
-  // Prefer evidence over product mentions at equal relevance. Preserve exact product lookup.
-  const byType = { guide: 0, ingredient: 1, product: 2 };
-  const results = [...siteSearchGuides(), ...ingredients, ...products]
+  const byType = { guide: 0, ingredient: 1 };
+  const results = [...siteSearchGuides(), ...ingredients]
     .map(({ result, identities, context }) => ({ result, rank: siteSearchRank(q, identities, context) }))
     .filter(({ rank }) => rank > 0)
     .sort((a, b) => b.rank - a.rank || byType[a.result.type] - byType[b.result.type])
@@ -1203,186 +1024,9 @@ async function handleApiIngredient(request, slug) {
     slug,
     canonical_url: 'https://supplement-intelligence.com/ingredients/' + slug,
     ...x,
+    product_directness: PAUSED_DIRECTNESS,
     interpretation: 'Ingredient-level evidence is not proof that a finished product has the same effect.'
   });
-}
-
-// Product pages share the site header, footer and palette (via decorate).
-// Content order: what the product is, what is on the label, what research says
-// about those ingredients, similar products, and where the information comes from.
-function renderProductPage(product, productsData) {
-  const name = product.name;
-  const formulationVerified = String(product.formulationStatus || '').toLowerCase().startsWith('verified against current manufacturer');
-  const labelItems = formulationVerified ? normalizeText(product.ingredients || '').split(';').map(x => x.trim()).filter(Boolean) : [];
-  const evidence = product.ingredientEvidenceLinks || [];
-  const checked = formatLongDate(product.lastUpdated);
-  const shopUrl = product.shopUrl || 'https://vitalhealthglobal.com/products';
-  const brand = product.brand || 'Vital Health Global';
-  const related = (product.relatedProducts && product.relatedProducts.length) ? product.relatedProducts : findRelatedProducts(product, productsData);
-
-  // Which label items have an evidence review: the label item must contain the
-  // reviewed ingredient's common name (text before any "(" or "/").
-  const reviewedFor = item => {
-    const lower = item.toLowerCase();
-    return evidence.find(e => {
-      const base = String(e.name || '').split(/[(\/]/)[0].trim().toLowerCase();
-      return base && lower.includes(base);
-    });
-  };
-
-  // pageTitle/pageDescription in products-data.json override the generated
-  // search snippet for products where the default title gets cut off or reads poorly.
-  const title = product.pageTitle || `${name} Ingredients & Evidence Status | Supplement Intelligence`;
-  const description = product.pageDescription || (formulationVerified
-    ? truncateText(`${name} ingredients and evidence status. Label lists: ${product.ingredients}`, 160)
-    : truncateText(`${name}: the manufacturer has not published a complete ingredient list, so the ingredients cannot be reviewed yet.`, 160));
-
-  let summary;
-  if (!formulationVerified) {
-    summary = `<p><strong>At a glance.</strong> When we checked the manufacturer's page on ${escapeHtml(checked)}, it did not publish a complete ingredient list for ${escapeHtml(name)}, so there is nothing to review yet. We will add the ingredients once the full label is available.</p>`
-      + ((product.manufacturerDescriptionMentions || []).length ? `<p>The manufacturer's own description mentions: ${product.manufacturerDescriptionMentions.map(escapeHtml).join('; ')}. That is marketing text, not a label.</p>` : '');
-  } else {
-    const reviewedCount = evidence.length;
-    summary = `<p><strong>At a glance.</strong> ${escapeHtml(name)} lists ${labelItems.length} ingredient${labelItems.length === 1 ? '' : 's'}. `
-      + (reviewedCount
-        ? `We have reviewed the human research on ${reviewedCount} of them, summarized below.</p>`
-        : 'None of them has an evidence review on this site yet.</p>')
-      + '<p>Studies of single ingredients cannot show what this product does: the amounts, form and combination in a finished product may differ from what was studied, and we have not reviewed trials of the product itself.</p>';
-  }
-
-  const facts = `<aside class="si-p-facts" aria-label="Product facts">
-<dl>
-<div><dt>Ingredients on label</dt><dd>${formulationVerified ? labelItems.length : 'Not published'}</dd></div>
-<div><dt>With evidence reviews</dt><dd>${evidence.length}</dd></div>
-<div><dt>Label checked</dt><dd>${escapeHtml(checked)}</dd></div>
-</dl>
-<a class="si-btn" href="/go/${escapeHtml(product.slug)}" target="_blank" rel="sponsored nofollow noopener">View ${escapeHtml(name)} at ${escapeHtml(brand)}</a>
-<p class="si-small">We earn referral credit if you buy through this link. It does not change what we write.</p>
-</aside>`;
-
-  const image = product.image && product.image.src
-    ? `<figure class="si-p-image"><img src="${escapeHtml(product.image.src)}" alt="${escapeHtml(product.image.alt || name)}" width="480" height="480" loading="eager"></figure>`
-    : '';
-
-  let labelHtml = '';
-  if (labelItems.length) {
-    labelHtml = '<h2 id="label">What is in ' + escapeHtml(name) + '</h2><p class="si-small">From the manufacturer\'s published product information, in label order. Linked ingredients have an evidence review on this site.</p><ul class="si-chips">'
-      + labelItems.map(item => {
-        const e = reviewedFor(item);
-        return e
-          ? `<li class="si-chip si-chip-on"><a href="${escapeHtml(e.url)}">${escapeHtml(item)}</a></li>`
-          : `<li class="si-chip">${escapeHtml(item)}</li>`;
-      }).join('') + '</ul>';
-  }
-
-  let evidenceHtml = '';
-  if (evidence.length) {
-    evidenceHtml = '<h2 id="evidence">What the research says about its ingredients</h2><div class="si-cards">'
-      + evidence.map(e => `<article class="si-card"><h3><a href="${escapeHtml(e.url)}">${escapeHtml(e.name)}</a></h3><p>${escapeHtml(e.posture || '')}</p><p class="si-card-link"><a href="${escapeHtml(e.url)}">Read the evidence review →</a></p></article>`).join('')
-      + '</div>';
-  }
-
-  const relatedHtml = related.length
-    ? '<h2 id="related">Products with shared ingredients</h2><ul class="si-chips">' + related.map(r => `<li class="si-chip si-chip-on"><a href="${escapeHtml(r.url)}">${escapeHtml(r.name || r.slug)}</a></li>`).join('') + '</ul>'
-    : '';
-
-  const source = product.formulationSource
-    ? `<a href="${escapeHtml(product.formulationSource)}" rel="noopener">manufacturer's published product information</a>`
-    : "manufacturer's product page";
-  const coaHtml = product.coa && product.coa.url
-    ? `<h2 id="testing">Testing</h2><p>${escapeHtml(product.coa.note || '')} <a href="${escapeHtml(product.coa.url)}" rel="noopener">View the certificate of analysis</a>.</p>`
-    : '';
-  const guidesHtml = (product.guides || []).length
-    ? '<h2 id="guides">Related evidence guides</h2><ul class="si-chips">' + product.guides.map(g => `<li class="si-chip si-chip-on"><a href="${escapeHtml(g.url)}">${escapeHtml(g.name)}</a></li>`).join('') + '</ul>'
-    : '';
-  // Common questions, built from the same label and review data shown above,
-  // so the visible answers and the FAQPage schema always match the page.
-  const listNames = arr => arr.length <= 2 ? arr.join(' and ') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
-  const faqs = [];
-  faqs.push([`What is in ${name}?`, labelItems.length
-    ? `The manufacturer's label lists ${labelItems.length} ingredient${labelItems.length === 1 ? '' : 's'}: ${listNames(labelItems)}. The list was checked on ${checked}.`
-    : `When we checked on ${checked}, the manufacturer had not published a complete ingredient list for ${name}, so we can't say everything it contains.`]);
-  faqs.push([`Does ${name} work?`,
-    `We have not reviewed any trials of ${name} itself, so we don't grade the product. Studies of single ingredients can't show what a finished product does, because the amounts, forms and combination may differ from what was studied.`]);
-  if (evidence.length) {
-    const names = evidence.map(e => String(e.name || e.slug));
-    faqs.push([`What does the research say about the ingredients in ${name}?`,
-      `${evidence.length === 1 ? 'One ingredient has' : ((['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][evidence.length - 2]) || evidence.length) + ' ingredients have'} an evidence review on this site: ${listNames(names)}. Each review summarizes the published human research and grades it, and the findings vary by ingredient and outcome.`]);
-  }
-  const faqHtml = '<h2 id="faq">Common questions</h2>' + faqs.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join('');
-  const aboutHtml = `<h2 id="about">About this page</h2>
-<p>The ingredient list comes from the ${source}, checked on ${escapeHtml(checked)}. The ingredient summaries come from our evidence reviews, which use published human studies and government sources; each review lists its sources. See <a href="/references">how we review evidence</a>.</p>
-<p>Supplement Intelligence is run by a ${escapeHtml(brand)} affiliate and earns referral credit on purchases made through links on this page.</p>
-<p class="si-small">For informational purposes only; not individualized medical advice. Talk to a clinician before starting a supplement, especially if you are pregnant, breastfeeding, take medicines or have a health condition. These statements have not been evaluated by the FDA.</p>`;
-
-  const body = `<p class="si-crumbs"><a href="/">Home</a> / <a href="/products">Products</a> / ${escapeHtml(name)}</p>
-<h1>${escapeHtml(name)}</h1>
-<p class="si-meta">Ingredients and evidence summary · label checked ${escapeHtml(checked)}</p>
-<div class="si-p-top">${image}<div class="si-p-lead"><div class="si-verdict">${summary}</div></div>${facts}</div>
-${labelHtml}
-${evidenceHtml}
-${relatedHtml}
-${coaHtml}
-${guidesHtml}
-${faqHtml}
-${aboutHtml}`;
-
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="canonical" href="${SITE_ORIGIN}/products/${product.slug}"></head><body>${body}</body></html>`;
-  return decorate(html, {
-    path: '/products/' + product.slug,
-    ogType: 'product',
-    wide: true,
-    breadcrumbs: [['Products', '/products'], [name, '/products/' + product.slug]],
-    jsonLd: [{
-      '@context': 'https://schema.org', '@type': 'Product', name,
-      description,
-      brand: { '@type': 'Brand', name: brand },
-      category: product.category || 'Dietary supplement',
-      url: `${SITE_ORIGIN}/products/${product.slug}`
-    }, {
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      '@id': `${SITE_ORIGIN}/products/${product.slug}#faq`,
-      url: `${SITE_ORIGIN}/products/${product.slug}`,
-      mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
-    }]
-  });
-}
-
-function renderProductsIndex(productsData) {
-  const products = Object.values(productsData.products || {}).sort((a, b) => a.name.localeCompare(b.name));
-  const brandOf = p => p.brand || 'Vital Health Global';
-  const brands = [...new Set(products.map(brandOf))].sort((a, b) => (a === 'Vital Health Global' ? -1 : b === 'Vital Health Global' ? 1 : a.localeCompare(b)));
-  const card = p => {
-    const verified = String(p.formulationStatus || '').toLowerCase().startsWith('verified against current manufacturer');
-    const items = verified ? normalizeText(p.ingredients || '').split(';').map(x => x.trim()).filter(Boolean) : [];
-    const reviewed = (p.ingredientEvidenceLinks || []).length;
-    const preview = items.slice(0, 4).join(', ') + (items.length > 4 ? ', …' : '');
-    const stats = verified
-      ? `${items.length} ingredient${items.length === 1 ? '' : 's'} · ${reviewed} with evidence review${reviewed === 1 ? '' : 's'}`
-      : 'Full ingredient list not published by the manufacturer';
-    const searchText = [p.name, verified ? p.ingredients : ''].join(' ').toLowerCase();
-    return `<article class="si-card" data-search="${escapeHtml(searchText)}"><h3><a href="${escapeHtml(p.url)}">${escapeHtml(p.name)}</a></h3>`
-      + (preview ? `<p>${escapeHtml(preview)}</p>` : '')
-      + `<p class="si-small">${escapeHtml(stats)}</p></article>`;
-  };
-  const cards = brands.map(b => `<section class="si-brand"><h2>${escapeHtml(b)}</h2><div class="si-cards">${products.filter(p => brandOf(p) === b).map(card).join('')}</div></section>`).join('');
-  const filter = `<p><label for="si-filter" class="si-small">Filter by product or ingredient</label><br><input id="si-filter" class="si-input" type="search" placeholder="e.g. spirulina, fulvic acid, ParaCleanse" autocomplete="off"></p><p id="si-none" class="si-small" hidden>No products match.</p>`;
-  const script = `<script>(function(){var i=document.getElementById('si-filter');if(!i)return;var c=[].slice.call(document.querySelectorAll('.si-cards .si-card'));var n=document.getElementById('si-none');var g=[].slice.call(document.querySelectorAll('.si-brand'));i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),s=0;c.forEach(function(e){var m=!q||e.getAttribute('data-search').indexOf(q)>-1;e.hidden=!m;if(m)s++;});g.forEach(function(x){x.hidden=!x.querySelector('.si-card:not([hidden])');});n.hidden=s>0;});})();</script>`;
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Supplement Products: Ingredients & Evidence Status | Supplement Intelligence</title><meta name="description" content="Ingredient lists for ${products.length} ${brands.join(', ').replace(/, ([^,]*)$/, ' and $1')} products, checked against manufacturer labels, with links to reviewed evidence for each ingredient."><link rel="canonical" href="https://supplement-intelligence.com/products"></head><body><p class="si-crumbs"><a href="/">Home</a> / Products</p><h1>Products we track</h1><p>Ingredient lists for ${products.length} ${brands.join(', ').replace(/, ([^,]*)$/, ' and $1')} products, checked against the manufacturers' labels, with links to what the research says about each reviewed ingredient. Research on single ingredients is not proof that a finished product works.</p>${filter}${cards}<p class="si-small">Supplement Intelligence is run by an affiliate of each of these companies and earns referral credit on purchases made through product links.</p>${script}</body></html>`;
-  return decorate(html, { path: '/products', wide: true, breadcrumbs: [['Products', '/products']] });
-}
-
-// Up to four other products that share the most reviewed ingredients with this one.
-function findRelatedProducts(product, productsData) {
-  const own = new Set((product.ingredientEvidenceLinks || []).map(x => x.url));
-  if (!own.size || !productsData || !productsData.products) return [];
-  return Object.values(productsData.products)
-    .filter(p => p.slug !== product.slug)
-    .map(p => ({ p, shared: (p.ingredientEvidenceLinks || []).filter(x => own.has(x.url)).length }))
-    .filter(x => x.shared > 0)
-    .sort((a, b) => b.shared - a.shared || a.p.name.localeCompare(b.p.name))
-    .slice(0, 4)
-    .map(x => ({ url: '/products/' + x.p.slug, name: x.p.name, slug: x.p.slug }));
 }
 
 // Mojibake repair, behavior-identical to the v8 chain but written with explicit
@@ -1438,7 +1082,7 @@ function baseHeaders(contentType) {
 function htmlHeaders(extra={}) { return { ...baseHeaders('text/html; charset=utf-8'), ...extra }; }
 function textHeaders(extra={}) { return { ...baseHeaders('text/plain; charset=utf-8'), ...extra }; }
 function notFound(msg) {
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(msg)} | Supplement Intelligence</title></head><body><h1>Page not found</h1><p>That page does not exist or has been retired. Older articles and study lists were withdrawn when the site moved to verified sources.</p><p><a href="/ingredients"><strong>Browse ingredient evidence →</strong></a></p><p><a href="/products">Browse product formulations →</a></p><p><a href="/">Go to the homepage →</a></p></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(msg)} | Supplement Intelligence</title></head><body><h1>Page not found</h1><p>That page does not exist or has been retired. Older articles and study lists were withdrawn when the site moved to verified sources.</p><p><a href="/ingredients"><strong>Browse ingredient evidence →</strong></a></p><p><a href="/">Go to the homepage →</a></p></body></html>`;
   return new Response(decorate(html, { noindex: true }), {
     status: 404,
     headers: htmlHeaders({ 'Cache-Control': 'public, max-age=300', 'X-Powered-By': VERSION })

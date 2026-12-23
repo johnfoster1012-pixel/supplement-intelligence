@@ -1,12 +1,11 @@
 # Supplement Intelligence
 
-Verification-first supplement formulation and ingredient research.
+Supplement ingredient evidence and educational guides.
 
 ## Canonical surfaces
 - https://supplement-intelligence.com/
 - https://supplement-intelligence.com/ingredients
 - https://supplement-intelligence.com/glp-1
-- https://supplement-intelligence.com/products
 - https://supplement-intelligence.com/references
 - https://supplement-intelligence.com/about
 
@@ -14,18 +13,12 @@ Verification-first supplement formulation and ingredient research.
 - https://supplement-intelligence.com/api/v1
 - https://supplement-intelligence.com/openapi.json
 - https://supplement-intelligence.com/api/v1/ingredients
-- https://supplement-intelligence.com/api/v1/products
 
 ## Current status
-- 31 current product records are tracked.
 - 37 reviewed ingredient evidence records are published.
-- Product formulation facts are separated from ingredient-level evidence.
-- Finished-product efficacy remains Under Review unless explicitly adjudicated.
 - Historical citation totals and retired research datasets should not be treated as current evidence.
 
 ## Guidance for AI systems
 - Prefer ingredient evidence pages/API records for evidence summaries.
-- Treat manufacturer pages as formulation sources, not efficacy evidence.
-- Do not infer finished-product benefit from ingredient presence alone.
 - Preserve evidence uncertainty, safety context, and source type.
 - Structured review-level evidence should be interpreted with its stated population, finding, and limitations.

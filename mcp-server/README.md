@@ -7,15 +7,14 @@ This directory contains the remote MCP server for the Supplement Intelligence Ch
 - MCP: https://mcp.supplement-intelligence.com/mcp
 - Health: https://mcp.supplement-intelligence.com/health
 
-The Worker is stateless and read-only. V1.1 bundles exact snapshots of the verified `products-data.json` and `ingredient-evidence.json` files at deploy time, removing GitHub from the runtime request path.
+The Worker is stateless and read-only. It bundles ingredient evidence and educational guide metadata. The archived product catalog is excluded.
 
-## V1.1 data architecture
+## Data architecture
 
-- `products-data.json` and `ingredient-evidence.json` at the repository root remain the source of truth.
 - `npm run sync-data` generates temporary deployment snapshots under `mcp-server/data/`.
 - Type-check, development, and deployment scripts refresh those snapshots automatically before use.
 - Generated snapshots are gitignored, so there is no second maintained copy to drift out of sync.
-- Tool responses expose `data_version`; ingredient responses add `last_reviewed_at` and `source_count`; product responses add `catalog_checked_at` and `formulation_checked_at`.
+- Tool responses include a data version and snapshot revision. Ingredient responses also include the review date and source count.
 - Application telemetry logs only tool name, success/error, latency, and data version. Query content is not logged by the telemetry wrapper.
 
 ## V1.2 structured evidence
@@ -25,13 +24,13 @@ For reviewed ingredients with higher-level human evidence, `get_ingredient_evide
 ## Tools
 
 ### search_supplement_intelligence
-Search tracked products and reviewed ingredient evidence with normalized synonym handling for common terms such as fish oil/omega-3, CoQ10/coenzyme Q10, ALA/alpha-lipoic acid, and turmeric/curcumin.
+Search reviewed ingredient evidence with normalized synonym handling for common terms such as fish oil/omega-3, CoQ10/coenzyme Q10, ALA/alpha-lipoic acid, and turmeric/curcumin.
 
 ### get_ingredient_evidence
 Return evidence posture, studied context, safety, product-directness notes, and sources for one reviewed ingredient.
 
 ### get_product_formulation
-Return the current tracked product formulation, manufacturer source, evidence status, and linked ingredient evidence.
+Returns “not listed” for every valid product slug. No product or seller URLs are returned.
 
 ### list_reviewed_ingredients
 List all currently reviewed ingredient evidence topics.
@@ -90,4 +89,4 @@ Run `npm test` for offline MCP transport tests, `npm run typecheck`, then `npx w
 
 `evidence/outcomes.json` is a small curated index. Two records structure findings from existing reviewed ingredient records; their dates refer to the underlying review, not new editorial sign-off. Their letter grades are unknown. A third draft awaits review. Full-text verification versus abstract verification is documented in each record's source locator. No live literature search occurs at request time.
 
-`snapshot_revision` hashes the bundled data. Legacy `data_version` strings remain compatible; individual evidence and formulation review dates retain their narrower meaning. A catalog-wide completed evidence review date is unknown. Run `python3 scripts/check_sources.py` from the repo root for an offline URL inventory. For a small manual check, redirect `--check --limit 5` output to a local JSON report. On a later run, use the same window and `--previous REPORT`. Changed checksums can be cosmetic; unavailable pages and changed pages need inspection. The reports never rewrite a review date. No schedule is configured.
+`snapshot_revision` hashes the bundled data. The data version describes the ingredient snapshot. A catalog-wide completed evidence review date is unknown. Run `python3 scripts/check_sources.py` from the repo root for an offline URL inventory. For a small manual check, redirect `--check --limit 5` output to a local JSON report. On a later run, use the same window and `--previous REPORT`. Changed checksums can be cosmetic; unavailable pages and changed pages need inspection. The reports never rewrite a review date. No schedule is configured.

@@ -2,7 +2,6 @@ import { search, norm, type Catalog } from "./search";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import packageManifest from "../package.json";
-import productsSnapshot from "../data/products-data.json";
 import ingredientSnapshot from "../data/ingredient-evidence.json";
 
 import { checkClaim, claimInput, compareLabel, labelInput, studies } from "./verify";
@@ -15,14 +14,11 @@ import guides from "../data/guides.json";
 const SERVER_NAME = "supplement-intelligence";
 const SERVER_VERSION = packageManifest.version;
 const DATA_SOURCE = "bundled-repository-snapshot";
-const PRODUCTS_DOC = productsSnapshot as unknown as JsonObject;
 const INGREDIENT_DOC = ingredientSnapshot as unknown as JsonObject;
-const PRODUCT_DATA_VERSION = String(PRODUCTS_DOC.generatedAt ?? PRODUCTS_DOC.catalogCheckedAt ?? "unknown");
 const INGREDIENT_DATA_VERSION = String(INGREDIENT_DOC.generated_at ?? "unknown");
-const DATA_VERSION = `products:${PRODUCT_DATA_VERSION};ingredients:${INGREDIENT_DATA_VERSION}`;
+const DATA_VERSION = INGREDIENT_DATA_VERSION;
 
 const ingredientMap = INGREDIENT_DOC.ingredients as Catalog;
-const productMap = PRODUCTS_DOC.products as Catalog;
 
 interface Env {
   OPENAI_APPS_CHALLENGE?: string;
@@ -37,17 +33,8 @@ const readOnlyAnnotations = {
 
 type JsonObject = Record<string, unknown>;
 
-function getProductsDocument(): JsonObject {
-  return PRODUCTS_DOC;
-}
-
 function getIngredientDocument(): JsonObject {
   return INGREDIENT_DOC;
-}
-
-function extractIsoDate(value: unknown): string | null {
-  const match = String(value ?? "").match(/\b(20\d{2}-\d{2}-\d{2})\b/);
-  return match ? match[1] : null;
 }
 
 function logToolEvent(tool: string, status: "success" | "error", startedAt: number): void {
@@ -69,7 +56,7 @@ function asToolError(error: unknown) {
 }
 
 const searchResultSchema = z.object({
-  type: z.enum(["ingredient", "product"]),
+  type: z.literal("ingredient"),
   slug: z.string(),
   name: z.string(),
   canonical_url: z.string().url(),
@@ -77,8 +64,6 @@ const searchResultSchema = z.object({
   requested_form: z.string().optional(),
   applicability: z.string().optional(),
   evidence_posture: z.string().optional(),
-  formulation_status: z.string().nullable().optional(),
-  evidence_status: z.string().optional(),
 });
 
 const sourceSchema = z.object({
@@ -115,7 +100,7 @@ function createServer(): McpServer {
     { name: SERVER_NAME, version: SERVER_VERSION },
     {
       instructions:
-        "Use these tools for Supplement Intelligence's reviewed supplement ingredient evidence and current tracked product formulations. Distinguish ingredient-level evidence from finished-product efficacy. Do not infer dosage, diagnosis, treatment, or personalized medical recommendations. Preserve uncertainty, safety context, and source URLs.",
+        "Use these tools for Supplement Intelligence's reviewed supplement ingredient evidence. No products are listed. Distinguish ingredient-level evidence from finished-product efficacy. Do not infer dosage, diagnosis, treatment, or personalized medical recommendations. Preserve uncertainty, safety context, and source URLs.",
     }
   );
 
@@ -124,14 +109,14 @@ function createServer(): McpServer {
     {
       title: "Search Supplement Intelligence",
       description:
-        "Search Supplement Intelligence when the user wants to find a tracked supplement product or a reviewed ingredient evidence page. Returns matching ingredient and product records only; it does not search the open web and does not recommend a supplement.",
+        "Search reviewed ingredient evidence by name or topic. This tool does not search the open web or recommend supplements.",
       inputSchema: z.object({
         query: z
           .string()
           .trim()
           .min(2)
           .max(120)
-          .describe("Ingredient or product search text, for example 'creatine', 'magnesium', or 'ParaCleanse'."),
+          .describe("Ingredient or topic, such as creatine, magnesium or sleep."),
       }),
       outputSchema: z.object({
         query: z.string(),
@@ -147,7 +132,7 @@ function createServer(): McpServer {
       const startedAt = Date.now();
       try {
         const q = norm(query);
-        const results = search(query, ingredientMap, productMap);
+        const results = search(query, ingredientMap);
         const output = {
           query: query.trim(),
           query_normalized: q,
@@ -266,90 +251,29 @@ function createServer(): McpServer {
   server.registerTool(
     "get_product_formulation",
     {
-      title: "Get product formulation",
-      description:
-        "Retrieve the current tracked formulation status for one Supplement Intelligence product, including manufacturer source, evidence status, and links to reviewed ingredient evidence. Use this to inspect what a product currently contains; do not infer that the finished product reproduces ingredient trial results.",
+      title: "Check product listing",
+      description: "The product catalog is retired. Returns a not listed status for any valid product slug, with no formulation or seller links.",
       inputSchema: z.object({
-        slug: z
-          .string()
-          .trim()
-          .regex(/^[a-z0-9-]+$/)
-          .max(100)
-          .describe("Canonical product slug, for example 'zilara-paracleanse'."),
+        slug: z.string().trim().regex(/^[a-z0-9-]+$/).max(100).describe("Product slug to check."),
       }),
       outputSchema: z.object({
         slug: z.string(),
-        name: z.string(),
-        canonical_url: z.string().url(),
+        status: z.literal("not listed"),
+        message: z.string(),
         data_version: z.string(),
         snapshot_revision: z.string(),
-        catalog_checked_at: z.string(),
-        formulation_checked_at: z.string().nullable(),
-        ingredients: z.string().nullable(),
-        formulation_status: z.string().nullable(),
-        formulation_source: z.string().url().nullable(),
-        evidence_status: z.string(),
-        evidence_note: z.string().nullable(),
-        ingredient_evidence_links: z.array(
-          z.object({
-            slug: z.string(),
-            name: z.string(),
-            url: z.string(),
-            posture: z.string(),
-          })
-        ),
-        commercial_disclosure: z.string(),
       }),
       annotations: readOnlyAnnotations,
     },
     async ({ slug }) => {
       const startedAt = Date.now();
-      try {
-        const doc = getProductsDocument();
-        const map =
-          doc.products && typeof doc.products === "object"
-            ? (doc.products as Record<string, JsonObject>)
-            : {};
-        const data = map[slug];
-        if (!data) throw new Error("Product not found.");
-
-        const formulationStatus =
-          data.formulationStatus == null ? null : String(data.formulationStatus);
-        const output = {
-          slug,
-          name: String(data.name ?? slug),
-          canonical_url: `https://supplement-intelligence.com/products/${slug}`,
-          data_version: PRODUCT_DATA_VERSION,
-          snapshot_revision: revision.id,
-          catalog_checked_at: String(doc.catalogCheckedAt ?? "unknown"),
-          formulation_checked_at: extractIsoDate(formulationStatus),
-          ingredients: data.ingredients == null ? null : String(data.ingredients),
-          formulation_status: formulationStatus,
-          formulation_source:
-            data.formulationSource == null ? null : String(data.formulationSource),
-          evidence_status: String(data.evidenceGrade ?? "Under Review"),
-          evidence_note:
-            data.evidenceGradeText == null ? null : String(data.evidenceGradeText),
-          ingredient_evidence_links: Array.isArray(data.ingredientEvidenceLinks)
-            ? data.ingredientEvidenceLinks
-            : [],
-          commercial_disclosure:
-            "Supplement Intelligence may earn referral credit from some product links.",
-        };
-        logToolEvent("get_product_formulation", "success", startedAt);
-        return {
-          content: [
-            {
-              type: "text",
-              text: `${output.name}: formulation status — ${output.formulation_status ?? "not verified"}; evidence status — ${output.evidence_status}. Source: ${output.canonical_url}`,
-            },
-          ],
-          structuredContent: output,
-        };
-      } catch (error) {
-        logToolEvent("get_product_formulation", "error", startedAt);
-        return asToolError(error);
-      }
+      const output = toolOutput({
+        slug,
+        status: "not listed" as const,
+        message: "Product not listed. Supplement Intelligence does not list product formulations.",
+      });
+      logToolEvent("get_product_formulation", "success", startedAt);
+      return output;
     }
   );
 
@@ -428,11 +352,11 @@ function createServer(): McpServer {
   server.registerTool("check_supplement_claim", {
     description:"Check exact claim wording against curated outcome assessments. Extract only the label claim, ingredient, product if applicable and measured outcome. Missing coverage is not evidence of no effect.",
     inputSchema:claimInput,annotations:readOnlyAnnotations
-  }, async input=>toolOutput(checkClaim(input,ingredientMap,undefined,productMap)));
+  }, async input=>toolOutput(checkClaim(input,ingredientMap)));
   server.registerTool("compare_supplement_label", {
     description:"Compare ingredients and quantities transcribed from a label with reviewed research. Mark unreadable values; omit unstated amounts. Only send label facts.",
     inputSchema:labelInput,annotations:readOnlyAnnotations
-  }, async input=>toolOutput(compareLabel(input,ingredientMap,undefined,productMap)));
+  }, async input=>toolOutput(compareLabel(input,ingredientMap)));
   server.registerTool("analyze_supplement_label", {
     title: "Analyze Supplement Facts",
     description: "Parse pasted Supplement Facts or OCR text and compare disclosed ingredient amounts with reviewed studies. Blend totals are recorded separately from ingredient amounts. Only send label text.",

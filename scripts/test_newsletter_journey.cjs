@@ -69,23 +69,27 @@ test('featured homepage link carries the campaign through guide and newsletter t
   }
 });
 
-test('the products index and product cards pass the same tags without tagging referrals', async () => {
+test('ingredient navigation retains campaign labels without exposing the retired catalog', async () => {
   const page = await openWorker();
   const home = await verifyHtml(await page('/' + campaign), '/', true);
-  assert.ok(home.includes('/products' + campaign));
-  const index = await verifyHtml(await page('/products' + campaign), '/products', true);
-  assert.ok(index.includes('/products/zilara-paracleanse' + campaign));
-  const product = await verifyHtml(await page('/products/zilara-paracleanse' + campaign), '/products/zilara-paracleanse', true);
-  assert.ok(product.includes('/newsletter' + campaign));
-  const outbound = product.filter(href => href.startsWith('/go/'));
-  assert.ok(outbound.length > 0);
-  assert.ok(outbound.every(href => !href.includes('utm_')));
+  assert.ok(home.includes('/ingredients' + campaign));
+  const index = await verifyHtml(await page('/ingredients' + campaign), '/ingredients', true);
+  assert.ok(index.includes('/ingredients/black-seed-oil' + campaign));
+  const path = '/ingredients/black-seed-oil';
+  const detail = await verifyHtml(await page(path + campaign), path, true);
+  assert.ok(detail.includes('/newsletter' + campaign));
+  for (const href of [...home, ...index, ...detail]) {
+    assert.doesNotMatch(href, /^\/(?:products|go)(?:[/?]|$)/);
+  }
+  const retired = await page('/go/zilara-paracleanse' + campaign);
+  assert.equal(retired.status, 410);
+  assert.equal(retired.headers.get('location'), null);
 });
 
 test('verified aliases preserve only valid campaign labels, and tagged redirects are not cached', async () => {
   const page = await openWorker();
   for (const [alias, target] of [
-    ['/formulary', '/products'],
+    ['/formulary', '/ingredients'],
     ['/newsletter.html', '/newsletter'],
   ]) {
     const redirect = await page(alias + campaign + '&extra=exclude%40');

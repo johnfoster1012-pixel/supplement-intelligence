@@ -73,11 +73,14 @@ try {
     throw new Error("Ingredient evidence response is missing structured review-level evidence.");
   }
 
-  const product = await callTool("get_product_formulation", { slug: "zilara-paracleanse" });
-  const productJson = JSON.stringify(product.structuredContent ?? product.content).toLowerCase();
-  if (!productJson.includes("catalog_checked_at") || !productJson.includes("formulation_checked_at")) {
-    throw new Error("Product formulation response is missing freshness metadata.");
+  const product = await callTool("get_product_formulation", { slug: "example-product" });
+  const listing = product.structuredContent as Record<string, unknown> | undefined;
+  if (listing?.status !== "not listed" || !listing.snapshot_revision || !listing.data_version ||
+      !JSON.stringify(product.content).includes("not listed") || JSON.stringify(product).includes("https://")) {
+    throw new Error("Product lookup must report not listed without links.");
   }
+  const matches = await callTool("search_supplement_intelligence", { query: "ParaCleanse" });
+  if ((matches.structuredContent as Record<string, unknown> | undefined)?.count !== 0) throw new Error("Retired product found in search.");
 
   const hibiscus = await callTool("search_supplement_intelligence", { query: "hibiscus" });
   const hibiscusJson = JSON.stringify(hibiscus.structuredContent ?? hibiscus.content).toLowerCase();
@@ -112,7 +115,7 @@ try {
           "coq10-synonym",
           "ingredient-freshness",
           "structured-review-evidence",
-          "product-freshness",
+          "product-not-listed",
           "expanded-hibiscus-search",
           "uva-ursi-evidence-only",
           `${expectedIngredientCount}-topic-library`,

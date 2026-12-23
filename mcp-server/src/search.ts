@@ -73,11 +73,11 @@ export function identities(query: string, records: Catalog) {
           identityName(x.name, q),
       );
 }
-export function search(query: string, records: Catalog, products: Catalog) {
+export function search(query: string, records: Catalog) {
   const q = norm(query),
     term = topics[q] ?? q,
     direct = new Set(identities(query, records).map(([s]) => s));
-  const ingredients = Object.entries(records)
+  return Object.entries(records)
     .filter(
       ([s, x]) =>
         direct.has(s) || [x.summary, x.posture].some((v) => phrase(v, term)),
@@ -104,26 +104,4 @@ export function search(query: string, records: Catalog, products: Catalog) {
           }
         : {}),
     }));
-  const product = Object.entries(products)
-    .filter(([s, x]) => [s, x.name, x.ingredients].some((v) => phrase(v, q)))
-    .sort(
-      ([a, x], [b, y]) =>
-        Number(norm(b) === q || norm(y.name) === q) -
-        Number(norm(a) === q || norm(x.name) === q),
-    )
-    .slice(0, 20)
-    .map(([slug, x]) => ({
-      type: "product" as const,
-      slug,
-      name: String(x.name),
-      canonical_url: "https://supplement-intelligence.com/products/" + slug,
-      formulation_status:
-        x.formulationStatus == null ? null : String(x.formulationStatus),
-      evidence_status: String(x.evidenceGrade ?? "Under Review"),
-      match_kind:
-        norm(slug) === q || norm(x.name) === q
-          ? "product_identity"
-          : "product_mention",
-    }));
-  return [...ingredients, ...product];
 }
