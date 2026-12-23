@@ -367,7 +367,7 @@ async function handleRequest(request) {
   if (response.status === 200 && url.pathname !== path && !path.startsWith('/api/') && path !== '/bingsiteauth.xml') {
     return redirect(url, path + url.search);
   }
-  return applyNewsletterCampaign(request, url, preserveRetiredProductCampaign(url, path, response));
+  return applyNewsletterCampaign(request, url, response);
 }
 
 const NEWSLETTER_SUBSCRIBE_URL = 'https://supplementintel.beehiiv.com/subscribe';
@@ -383,24 +383,36 @@ function newsletterCampaign(url) {
   return tags;
 }
 
-function preserveRetiredProductCampaign(url, path, response) {
-  if (response.status !== 301 ||
-      !/^\/(?:pages\/v-daily-all-in-one-nutrition-adults|articles\/genius-shake-kids-benefits)(?:\.html)?$/.test(path)) {
-    return response;
+function newsletterRedirect(url, path) {
+  const tags = newsletterCampaign(url);
+  const response = redirect(url, path + (tags.size ? '?' + tags : ''));
+  if (tags.size) response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+}
+
+// Carry approved labels only through first-party pages on the way to signup.
+function taggedNewsletterHref(href, url, tags, signup) {
+  if (href === NEWSLETTER_SUBSCRIBE_URL || href.startsWith(NEWSLETTER_SUBSCRIBE_URL + '?')) {
+    return signup.href;
   }
-  const location = response.headers.get('Location');
-  if (!location) return response;
-  const target = new URL(location);
-  if (target.origin !== url.origin) return response;
-  const additions = newsletterCampaign(url);
-  for (const key of NEWSLETTER_UTM_KEYS) {
-    if (target.searchParams.has(key)) additions.delete(key);
+  const rooted = href.startsWith('/') && !href.startsWith('//');
+  if (!rooted && !href.startsWith(url.origin + '/')) return null;
+  let target;
+  try { target = new URL(decodeEntities(href), url); } catch (_) { return null; }
+  if (target.origin !== url.origin) return null;
+  const path = target.pathname;
+  if (path !== '/' && path !== '/newsletter' && path !== '/formulary' &&
+      !/^\/(?:ingredients|products|glp-1|peptides)(?:\/[a-z0-9-]+)?\/?$/.test(path)) return null;
+
+  let changed = false;
+  for (const [key, value] of tags) {
+    if (!target.searchParams.has(key)) {
+      target.searchParams.set(key, value);
+      changed = true;
+    }
   }
-  if (!additions.size) return response;
-  const rewritten = new Response(null, response);
-  rewritten.headers.set('Location', location + (target.search ? '&' : location.endsWith('?') ? '' : '?') + additions);
-  rewritten.headers.set('Cache-Control', 'private, no-store');
-  return rewritten;
+  if (!changed) return null;
+  return rooted ? path + target.search + target.hash : target.href;
 }
 
 async function applyNewsletterCampaign(request, url, response) {
@@ -415,15 +427,11 @@ async function applyNewsletterCampaign(request, url, response) {
   const html = (await response.text())
     .replace('id="si-results" aria-live="polite" data-newsletter-campaign=""',
       () => 'id="si-results" aria-live="polite" data-newsletter-campaign="' + escapeHtml(tags.toString()) + '"')
-    .replace(
-    /(<a\b[^>]*?\s)href="([^"]+)"/gi,
-    (match, opening, href) => {
-      const target = href === '/newsletter' ? '/newsletter?' + tags.toString()
-        : href === NEWSLETTER_SUBSCRIBE_URL || href.startsWith(NEWSLETTER_SUBSCRIBE_URL + '?')
-          ? signup.href : null;
-      return target ? opening + 'href="' + escapeHtml(target) + '"' : match;
-    }
-  );
+    .replace(/(<a\b[^>]*?\s)href=(["'])([^"'<>]+)\2/gi,
+      (match, opening, quote, href) => {
+        const target = taggedNewsletterHref(href, url, tags, signup);
+        return target ? opening + 'href=' + quote + escapeHtml(target) + quote : match;
+      });
   const rewritten = new Response(html, response);
   rewritten.headers.set('Cache-Control', 'private, no-store');
   rewritten.headers.delete('Content-Length');
@@ -465,7 +473,7 @@ async function route(request, url, path) {
 
   if (path === '/') return handleHome();
   if (path === '/products') return handleProductsIndex();
-  if (path === '/formulary') return redirect(url, '/products');
+  if (path === '/formulary') return newsletterRedirect(url, '/products');
   if (path === '/articles') return proxyHtml('articles/index.html', { path });
   if (path === '/research') return redirect(url, '/articles');
   if (path === '/ingredients') return proxyHtml('ingredients/index.html', { path, breadcrumbs: [['Ingredients', '/ingredients']] });
@@ -477,10 +485,7 @@ async function route(request, url, path) {
     const a = AUTHORS.get(authorMatch[1]);
     return a ? proxyHtml(a.file, { path: a.path, breadcrumbs: [[a.name, a.path]] }) : notFound('Author Not Found');
   }
-  if (path === '/newsletter.html') {
-    const tags = newsletterCampaign(url);
-    return redirect(url, '/newsletter' + (tags.size ? '?' + tags : ''));
-  }
+  if (path === '/newsletter.html') return newsletterRedirect(url, '/newsletter');
   if (path === '/newsletter') return proxyHtml('site/newsletter.html', { path: '/newsletter' });
   if (path === '/references.html') return redirect(url, '/references');
   if (path === '/references') return proxyHtml('site/references.html', { path: '/references' });
