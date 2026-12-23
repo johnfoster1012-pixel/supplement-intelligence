@@ -186,10 +186,10 @@ const GLP1_GUIDES = new Map([
   ['semaglutide-with-b12', { file: 'glp-1/semaglutide-with-b12.html', name: 'Semaglutide with B12', reviewed: '2026-11-10' }],
   ['glp-1-supplements', { file: 'glp-1/glp-1-supplements.html', name: 'Do GLP-1 supplements work?', reviewed: '2026-11-28', published: '2026-11-11', author: 'john-foster' }],
   ['glp-1-patches', { file: 'glp-1/glp-1-patches.html', name: 'Do GLP-1 patches work?', reviewed: '2026-11-28' }],
-  ['retatrutide', { file: 'glp-1/retatrutide.html', name: 'Retatrutide', reviewed: '2026-11-15' }],
-  ['retatrutide-side-effects', { file: 'glp-1/retatrutide-side-effects.html', name: 'Retatrutide side effects', reviewed: '2026-11-26', published: '2026-11-26', author: 'john-foster', safety: true }],
-  ['retatrutide-dosing-schedule', { file: 'glp-1/retatrutide-dosing-schedule.html', name: 'Retatrutide dosing schedule', reviewed: '2026-11-15', image: { url: SITE_ORIGIN + '/images/glp-1/retatrutide-dosing-schedule-banner.png' } }],
-  ['tirzepatide-vs-retatrutide', { file: 'glp-1/tirzepatide-vs-retatrutide.html', name: 'Tirzepatide vs retatrutide', reviewed: '2026-11-15' }],
+  ['retatrutide', { file: 'glp-1/retatrutide.html', name: 'Retatrutide', reviewed: '2026-12-23' }],
+  ['retatrutide-side-effects', { file: 'glp-1/retatrutide-side-effects.html', name: 'Retatrutide side effects', reviewed: '2026-12-23', published: '2026-11-26', author: 'john-foster', safety: true }],
+  ['retatrutide-dosing-schedule', { file: 'glp-1/retatrutide-dosing-schedule.html', name: 'Retatrutide dosing schedule', reviewed: '2026-12-23', image: { url: SITE_ORIGIN + '/images/glp-1/retatrutide-dosing-schedule-banner.png' } }],
+  ['tirzepatide-vs-retatrutide', { file: 'glp-1/tirzepatide-vs-retatrutide.html', name: 'Tirzepatide vs retatrutide', reviewed: '2026-12-23' }],
   ['muscle-loss', { file: 'glp-1/muscle-loss.html', name: 'GLP-1 and muscle loss', reviewed: '2026-11-13', safety: true }],
   ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-11-13' }],
   ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-11-26', published: '2026-11-11', author: 'john-foster', safety: true }],
@@ -209,11 +209,11 @@ const INGREDIENT_TOPIC_GUIDES = new Map([
 // Peptide evidence guides: static HTML in peptides/, keyed by URL slug ('' is the hub at /peptides).
 const PEPTIDE_SECTION = ['Peptides', '/peptides'];
 const PEPTIDE_GUIDES = new Map([
-  ['', { file: 'peptides/index.html', name: 'Peptides', reviewed: '2026-11-20' }],
-  ['bpc-157', { file: 'peptides/bpc-157.html', name: 'BPC-157 side effects', reviewed: '2026-11-20' }],
-  ['tb-500', { file: 'peptides/tb-500.html', name: 'TB-500', reviewed: '2026-11-19' }],
+  ['', { file: 'peptides/index.html', name: 'Peptides', reviewed: '2026-12-23' }],
+  ['bpc-157', { file: 'peptides/bpc-157.html', name: 'BPC-157 side effects', reviewed: '2026-12-23' }],
+  ['tb-500', { file: 'peptides/tb-500.html', name: 'TB-500', reviewed: '2026-12-23' }],
   ['ghk-cu', { file: 'peptides/ghk-cu.html', name: 'GHK-Cu (copper peptide)', reviewed: '2026-11-25' }],
-  ['supplements-vs-drugs', { file: 'peptides/supplements-vs-drugs.html', name: 'Peptide supplements vs drugs', reviewed: '2026-11-20' }],
+  ['supplements-vs-drugs', { file: 'peptides/supplements-vs-drugs.html', name: 'Peptide supplements vs drugs', reviewed: '2026-12-23' }],
 ]);
 
 // Guides to point to from an ingredient page: slug -> [[label, path], ...].
