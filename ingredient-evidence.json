@@ -1526,7 +1526,7 @@
     "dandelion": {
       "name": "Dandelion (Taraxacum officinale)",
       "posture": "Traditional-use support exists for urinary and gastrointestinal indications, but direct human efficacy evidence is sparse and plant-part specific.",
-      "summary": "EU regulators accept dandelion root and leaf as traditional herbal medicines for minor digestive and urinary complaints, based on long-standing use rather than clinical trials. The only human trial of dandelion taken by mouth on its own is a 17-person, one-day pilot of a fresh leaf extract that reported short-term increases in urination. NCCIH states there is no compelling scientific evidence supporting dandelion for any health condition.",
+      "summary": "EU regulators accept dandelion root and leaf as traditional herbal medicines for minor digestive and urinary complaints, based on long-standing use rather than clinical trials. A 17-person, one-day pilot of a fresh leaf extract reported short-term increases in urination. A 2023 report on 37 women with a breast infection found no clear difference in fever or pain between granules made mostly from dandelion extract and an antibiotic, but it was too small to show that they work equally well. NCCIH states there is no compelling scientific evidence supporting dandelion for any health condition.",
       "studied_context": "The human diuretic pilot used a fresh leaf hydroethanolic extract (8 mL three times in one day) with no placebo group. No human trial of dandelion root, dandelion tea or roasted-root 'coffee' was found in a PubMed search on 2026-11-10. V-ITAREN lists dandelion root, which is a different plant part and should not inherit the leaf-extract result.",
       "safety": "Dandelion in food amounts is considered likely safe (NCCIH) and is generally recognized as safe as a food (LactMed). It can rarely cause allergic reactions, diarrhea and gastrointestinal upset. EMA monographs contraindicate use in people allergic to Asteraceae plants, advise against the root in bile duct obstruction, cholangitis, liver disease or gallstones, and advise against the leaf in renal failure, diabetes or heart failure because of possible hyperkalemia. Use is not recommended in pregnancy, breastfeeding or children under 12 for lack of data. NCCIH notes theoretical interactions with antidiabetes, anticoagulant, antiplatelet and diuretic drugs. Memorial Sloan Kettering adds possible effects on drugs processed by CYP1A2, CYP3A4 or UGT (animal and lab data) and a case report of toxic immunosuppressant levels after a herbal tea containing dandelion. The Cerner Multum herb monograph advises medical advice before combining dandelion with lithium, quinolone antibiotics, blood thinners or diuretics. No interaction has been confirmed in a human study.",
       "product_directness": "V-ITAREN lists dandelion root. The direct human diuretic pilot reviewed here studied leaf extract, not root, and V-ITAREN does not disclose dose or extraction details. Product-level efficacy is therefore unverified.",
@@ -1557,6 +1557,12 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/19678785/"
         },
         {
+          "type": "PubMed randomized trial report",
+          "title": "Breastmilk microbiome changes associated with lactational mastitis and treatment with dandelion extract",
+          "pmid": "38029215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38029215/"
+        },
+        {
           "type": "Drugs and Lactation Database (LactMed)",
           "title": "Dandelion",
           "pmid": "30000932",
@@ -1575,7 +1581,7 @@
       ],
       "last_reviewed_at": "2026-11-20",
       "page_title": "Dandelion Side Effects, Benefits and Who Should Avoid It",
-      "page_description": "Dandelion root, leaf and tea: rare side effects, who should avoid them, and what the only human trial found. Checked against NIH and EMA sources."
+      "page_description": "Dandelion root, leaf and tea: rare side effects, who should avoid them, and what two small human trials found. Checked against NIH and EMA sources."
     },
     "horsetail": {
       "name": "Horsetail (Equisetum arvense)",
@@ -1744,7 +1750,7 @@
     "black-walnut-hull": {
       "name": "Black walnut hull (Juglans nigra)",
       "posture": "No human trials of black walnut hull were found for parasites or any other use; support is limited to laboratory studies of juglone and traditional use.",
-      "summary": "Black walnut hull is the green outer husk of the black walnut fruit, sold mainly in parasite-cleanse products. No human trial of the hull was found for parasites or any other use. Laboratory studies show that juglone, a compound in the hull, has antimicrobial activity in cell and microbe tests. The only human trial found tested eating the nut (36 people, 30 days) and gave mixed results for black walnuts.",
+      "summary": "Black walnut hull is the green outer husk of the black walnut fruit, sold mainly in parasite-cleanse products. No human trial of the hull was found for parasites or any other use. Laboratory studies show that juglone, a compound in the hull, has antimicrobial activity in cell and microbe tests. The two human trials found tested eating the nut. One (36 people, 30 days) gave mixed results for black walnuts. In the other (30 people, single meals), people felt fuller after black walnuts.",
       "studied_context": "No clinical study has tested black walnut hull in people, so there is no studied dose, duration or preparation. Laboratory studies used purified juglone or husk extracts on cells and microbes.",
       "safety": "Side effects have not been measured in a trial. Juglone reduced the survival of human skin cells and impaired early mouse embryo development in laboratory studies. Black walnut juice stains skin and dermatitis has been reported. Walnuts are a leading cause of tree-nut allergy and black walnut allergens have been identified. Avoid with walnut or tree-nut allergy, in pregnancy and breastfeeding, and in children.",
       "product_directness": "Zilara ParaCleanse, a loose-leaf tea, lists black walnut hull with wormwood, clove bud, rooibos, green tea and chicory root, without amounts on its product page. No clinical trial has tested the product or the combination.",
@@ -1787,6 +1793,12 @@
           "title": "Cardiovascular effects of consumption of black versus English walnuts",
           "pmid": "21488754",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21488754/"
+        },
+        {
+          "type": "PubMed randomized crossover trial",
+          "title": "Acute consumption of Black walnuts increases fullness and decreases lipid peroxidation in humans",
+          "pmid": "31757635",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31757635/"
         },
         {
           "type": "PubMed laboratory study",
