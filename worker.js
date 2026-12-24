@@ -191,10 +191,10 @@ const GLP1_GUIDES = new Map([
   ['retatrutide-dosing-schedule', { file: 'glp-1/retatrutide-dosing-schedule.html', name: 'Retatrutide dosing schedule', reviewed: '2026-12-23', image: { url: SITE_ORIGIN + '/images/glp-1/retatrutide-dosing-schedule-banner.png' } }],
   ['tirzepatide-vs-retatrutide', { file: 'glp-1/tirzepatide-vs-retatrutide.html', name: 'Tirzepatide vs retatrutide', reviewed: '2026-12-23' }],
   ['muscle-loss', { file: 'glp-1/muscle-loss.html', name: 'GLP-1 and muscle loss', reviewed: '2026-11-13', safety: true }],
-  ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-12-23' }],
-  ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-12-23', published: '2026-11-11', author: 'john-foster', safety: true }],
-  ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-23' }],
-  ['stopping', { file: 'glp-1/stopping.html', name: 'Stopping a GLP-1', reviewed: '2026-12-23', safety: true }],
+  ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-12-24' }],
+  ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster', safety: true }],
+  ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-24' }],
+  ['stopping', { file: 'glp-1/stopping.html', name: 'Stopping a GLP-1', reviewed: '2026-12-24', safety: true }],
 ]);
 
 // Comparison and question guides that live under /ingredients/ but are not
@@ -202,7 +202,7 @@ const GLP1_GUIDES = new Map([
 const INGREDIENT_TOPIC_GUIDES = new Map([
   ['creatine-hcl-vs-monohydrate', { file: 'ingredients/creatine-hcl-vs-monohydrate.html', name: 'Creatine HCl vs monohydrate', reviewed: '2026-11-13' }],
   ['creatine-weight-gain', { file: 'ingredients/creatine-weight-gain.html', name: 'Does creatine cause weight gain?', reviewed: '2026-11-26', published: '2026-11-11', author: 'john-foster' }],
-  ['magnesium-glycinate-vs-citrate', { file: 'ingredients/magnesium-glycinate-vs-citrate.html', name: 'Magnesium glycinate vs citrate', reviewed: '2026-11-26', published: '2026-11-11', author: 'john-foster' }],
+  ['magnesium-glycinate-vs-citrate', { file: 'ingredients/magnesium-glycinate-vs-citrate.html', name: 'Magnesium glycinate vs citrate', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster' }],
   ['magnesium-l-threonate-vs-glycinate', { file: 'ingredients/magnesium-l-threonate-vs-glycinate.html', name: 'Magnesium L-threonate vs glycinate', reviewed: '2026-11-13' }],
 ]);
 

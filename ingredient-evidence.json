@@ -173,7 +173,7 @@
       "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose.",
       "summary": "Magnesium is essential to many physiological processes. NIH ODS reviews evidence across blood pressure, diabetes, bone health, and migraine, but this does not support a single blanket therapeutic claim for all magnesium products.",
       "studied_context": "Absorption differs by magnesium salt; citrate, chloride, lactate, and aspartate generally have higher bioavailability than oxide and sulfate.",
-      "safety": "Supplemental magnesium can cause diarrhea, nausea and cramping, and excessive amounts can be dangerous, especially with impaired kidney function. It can block the absorption of some antibiotics (tetracyclines and quinolones) and of osteoporosis drugs called bisphosphonates, so they need to be taken hours apart. A pharmacist can advise on timing.",
+      "safety": "Supplemental magnesium can cause diarrhea, nausea and cramping, and excessive amounts can be dangerous, especially with impaired kidney function. It can block the absorption of some antibiotics (tetracyclines and quinolones) and of osteoporosis drugs called bisphosphonates, so they need to be taken hours apart. It may also lower how much of the thyroid medicine levothyroxine gets into the blood. In a 15-person trial, magnesium aspartate cut that by about 12%. The drop with magnesium citrate was smaller and could be chance. The authors still say people with low thyroid should take the two separately. A pharmacist can advise on timing.",
       "product_directness": "Several products list magnesium or specific magnesium forms, but dose amounts are often absent. Form-specific cognitive claims, including for magnesium L-threonate, require separate direct evidence.",
       "products": [
         "d-fenz-kids",
@@ -197,9 +197,15 @@
           "title": "Magnesium Supplementation and Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
           "pmid": "41000008",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41000008/"
+        },
+        {
+          "type": "PubMed randomized crossover trial",
+          "title": "Single Center, Open-Label, Randomized Crossover Trial on Drug-Drug Interactions of Levothyroxine/Magnesium-Citrate and Levothyroxine/Magnesium-Aspartate in Healthy Subjects-The ThyroMag Trial",
+          "pmid": "41221788",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41221788/"
         }
       ],
-      "last_reviewed_at": "2026-12-23",
+      "last_reviewed_at": "2026-12-24",
       "review_evidence": [
         {
           "title": "Magnesium Supplementation and Blood Pressure: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
@@ -220,7 +226,7 @@
       "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable.",
       "summary": "NIH ODS emphasizes that probiotic effects can be strain-specific. Some GI endpoints show modest benefits for particular strains or combinations, while other conditions have uncertain or negative evidence.",
       "studied_context": "Species name alone is often insufficient; strain, dose, duration, population, and outcome matter.",
-      "safety": "Usually minor adverse effects in healthy people, but serious infections have been reported in severely ill or immunocompromised people. Special caution is warranted in high-risk populations.",
+      "safety": "Side effects are usually minor in healthy people, but serious infections have been reported in severely ill or immunocompromised people. Premature babies are at special risk. In 2023 the FDA warned that premature babies given probiotics can get severe, sometimes fatal infections, after one baby given a probiotic in the hospital died of sepsis. People who are seriously ill or have a weak immune system should ask their clinician before taking probiotics.",
       "product_directness": "SMARTBIOTICS KIDS lists named strains, which is more useful than a generic 'probiotic blend,' but product efficacy still requires matching those exact strains and doses to human studies. Other products list probiotics without full dose/CFU information.",
       "products": [
         "smartbiotics-kids",
@@ -246,9 +252,14 @@
           "title": "Strain-Specific Systematic Review with Meta-Analysis of Probiotics Efficacy in the Treatment of Irritable Bowel Syndrome",
           "pmid": "41682832",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41682832/"
+        },
+        {
+          "type": "FDA",
+          "title": "Risk of Invasive Disease in Preterm Infants Given Probiotics Formulated to Contain Live Bacteria or Yeast",
+          "url": "https://www.fda.gov/safety/medical-product-safety-information/risk-invasive-disease-preterm-infants-given-probiotics-formulated-contain-live-bacteria-or-yeast"
         }
       ],
-      "last_reviewed_at": "2026-10-02",
+      "last_reviewed_at": "2026-12-24",
       "review_evidence": [
         {
           "title": "Strain-Specificity and Disease-Specificity of Probiotic Efficacy: A Systematic Review and Meta-Analysis",
@@ -269,7 +280,7 @@
       "posture": "Supportive but heterogeneous evidence for glycemic and lipid outcomes in type 2 diabetes; weight-loss evidence is inconclusive.",
       "summary": "NCCIH reports some evidence that berberine may improve blood glucose, insulin resistance, and lipid measures in people with type 2 diabetes, but study quality, populations, formulations, and effects vary. Evidence for weight loss is not conclusive.",
       "studied_context": "Published studies use varied formulations and doses, often in people with diabetes or other metabolic disease. Results should not be generalized to all users or all products.",
-      "safety": "Common adverse effects are gastrointestinal. Berberine can interact with medicines and should not be used during pregnancy or breastfeeding or given to infants.",
+      "safety": "Common adverse effects are gastrointestinal. Berberine can interact with medicines, including cyclosporine, a drug that helps prevent rejection after an organ transplant. It should not be used during pregnancy or breastfeeding or given to infants. NCCIH says it has been linked to a harmful buildup of bilirubin in infants, which can cause brain damage.",
       "product_directness": "S-BALANCE and NOURISH+ list berberine, but current manufacturer pages do not establish a trial-equivalent berberine dose. Product-level glucose or weight-loss claims therefore remain unverified.",
       "products": [
         "s-balance",
@@ -307,7 +318,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/36467075/"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "ashwagandha": {
       "page_title": "Does Ashwagandha Help With Stress and Sleep? | Supplement Intelligence",
@@ -316,7 +327,7 @@
       "posture": "Some evidence for stress and sleep, but preparation heterogeneity and study quality limit broad conclusions.",
       "summary": "NCCIH states that some ashwagandha preparations may help stress and insomnia, while evidence for many other promoted uses remains insufficient. Meta-analyses report benefit for stress/anxiety and sleep but also substantial heterogeneity and limitations.",
       "studied_context": "Trials use different root, leaf, and root/leaf extracts with different standardization and doses, so evidence is not interchangeable across preparations.",
-      "safety": "Short-term use may be tolerated, but long-term safety is unclear. Rare liver injury has been reported. NCCIH advises avoiding use in pregnancy and breastfeeding and notes several potential medication and thyroid/autoimmune concerns.",
+      "safety": "Short-term use may be tolerated, but long-term safety is unclear. Rare liver injury has been reported. NCCIH says to avoid it in pregnancy and while breastfeeding. It also says people with hormone-sensitive prostate cancer should avoid it, because it may raise testosterone. NCCIH doesn't recommend it before surgery or for people with autoimmune or thyroid disorders, and says it may interact with some medicines.",
       "product_directness": "NOURISH+ lists ashwagandha but does not publish the extract type, standardization, or dose on the manufacturer page. Trial results cannot be directly assigned to the finished product.",
       "products": [
         "nourish-plus"
@@ -366,7 +377,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "curcumin": {
       "name": "Turmeric / curcumin",
@@ -1136,7 +1147,7 @@
       "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements.",
       "summary": "Zinc is an essential nutrient. A 2024 Cochrane review found little or no effect on preventing colds but suggested zinc may shorten the duration of an ongoing cold, with more non-serious adverse events and substantial variation across formulations and study methods.",
       "studied_context": "Cold studies generally use zinc acetate or gluconate lozenges/syrups at substantially higher short-term intakes than typical multivitamin doses. Those results should not be generalized to ordinary oral powders or capsules.",
-      "safety": "Too much zinc can cause nausea, vomiting and headaches. Weeks of high doses (50 mg a day or more) can lower copper levels and weaken immune function. The adult upper limit is 40 mg a day from food and supplements together, unless a clinician advises more. Zinc can also block the absorption of some antibiotics (tetracyclines and quinolones) and of penicillamine.",
+      "safety": "Too much zinc can cause nausea, vomiting and headaches. Weeks of high doses (50 mg a day or more) can lower copper levels and weaken immune function. The adult upper limit is 40 mg a day from food and supplements together, unless a clinician advises more. Zinc can also block the absorption of some antibiotics (tetracyclines and quinolones) and of penicillamine. Zinc products used inside the nose, such as gels or swabs, may cause a loss of smell that can be permanent, according to NCCIH.",
       "product_directness": "D-FENZ KIDS, NOURISH+, V-DAILY, and V-DAILY SACHET list zinc, but their use forms and amounts are not equivalent to studied cold lozenges. A cold-treatment claim would be inappropriate.",
       "products": [
         "d-fenz-kids",
@@ -1155,9 +1166,14 @@
           "title": "Zinc for prevention and treatment of the common cold",
           "pmid": "38719213",
           "url": "https://pubmed.ncbi.nlm.nih.gov/38719213/"
+        },
+        {
+          "type": "NCCIH",
+          "title": "Colds, Flu, and Complementary Health Approaches: Usefulness and Safety",
+          "url": "https://www.nccih.nih.gov/health/colds-flu-and-complementary-health-approaches"
         }
       ],
-      "last_reviewed_at": "2026-12-23",
+      "last_reviewed_at": "2026-12-24",
       "review_evidence": [
         {
           "title": "Zinc for prevention and treatment of the common cold",
@@ -1313,7 +1329,7 @@
       "posture": "Some human evidence supports modest blood-pressure lowering in selected adults, but the trial base is limited and generic cardiometabolic claims remain uncertain.",
       "summary": "A GRADE-assessed systematic review and meta-analysis of randomized trials reported modest reductions in systolic and diastolic blood pressure, particularly in several higher-risk subgroups. The authors still noted a low number of studies and participants and an unresolved dose-response relationship.",
       "studied_context": "Randomized trials use different spirulina preparations, doses, populations, and intervention durations. Blood-pressure findings should not be generalized to unrelated outcomes or to products with undisclosed amounts.",
-      "safety": "LiverTox reports that controlled trials generally have not shown liver enzyme elevations or clinically apparent liver injury, but rare possible liver-injury reports exist. Commercial spirulina can also be contaminated with toxin-producing cyanobacteria, making product quality relevant.",
+      "safety": "LiverTox reports that controlled trials generally have not shown liver enzyme elevations or clinically apparent liver injury, but rare possible liver-injury reports exist. Commercial spirulina can also be contaminated with toxin-producing cyanobacteria, making product quality relevant. Published case reports also describe rare but serious problems in people taking spirulina: severe allergic reactions, including one in a 17-year-old after his first tablet, a case of muscle breakdown (rhabdomyolysis), and autoimmune disease that started or got worse. Some of these people took mixed products, and a case report usually can't prove the cause. People with an autoimmune disease should ask their clinician first. Trouble breathing, swelling of the face or throat, severe muscle pain or dark urine needs emergency care.",
       "product_directness": "V-CONTROL lists spirulina algae extract but does not disclose the amount, extract characterization, or contaminant testing on the tracked manufacturer page. Trial results therefore cannot be directly assigned to the product.",
       "products": [
         "v-control",
@@ -1332,6 +1348,24 @@
           "type": "NCBI LiverTox",
           "title": "Spirulina",
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK548312/"
+        },
+        {
+          "type": "PubMed case report",
+          "title": "Anaphylaxis to Spirulina confirmed by skin prick test with ingredients of Spirulina tablets",
+          "pmid": "25445756",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25445756/"
+        },
+        {
+          "type": "PubMed case report",
+          "title": "Acute rhabdomyolysis caused by Spirulina (Arthrospira platensis)",
+          "pmid": "18434120",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18434120/"
+        },
+        {
+          "type": "PubMed case series of 3 patients",
+          "title": "Activation of autoimmunity following use of immunostimulatory herbal supplements",
+          "pmid": "15210464",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15210464/"
         }
       ],
       "review_evidence": [
@@ -1348,7 +1382,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/39529406/"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "nopal": {
       "name": "Nopal / prickly pear cactus (Opuntia ficus-indica)",
@@ -1395,7 +1429,7 @@
       "posture": "Supportive human evidence for modest blood-pressure reduction; lipid and glycemic effects are less consistent and depend on population, preparation, and outcome.",
       "summary": "Systematic reviews and meta-analyses of randomized trials generally report reductions in systolic and diastolic blood pressure, especially in people with elevated baseline blood pressure. Lipid and glycemic findings are more variable, and long-term therapeutic-dose safety and optimal dosing remain incompletely defined.",
       "studied_context": "Trials use Hibiscus sabdariffa beverages, teas, extracts, and varying doses for several weeks or longer. Effects are population- and preparation-dependent.",
-      "safety": "A recent umbrella review did not find an overall increase in adverse-event risk, but it emphasized that long-term and therapeutic-dose safety needs further study. Product preparation and dose remain important.",
+      "safety": "A recent umbrella review did not find an overall increase in side effects, but it said long-term safety at the amounts used in trials needs more study. Hibiscus has not been shown to be safe in pregnancy or while breastfeeding, and the Drugs.com professional monograph says to avoid it then. It can lower blood pressure, so it may add to the effect of blood pressure medicine. It can also change how the body handles some medicines. In a 1994 study in healthy men, taking the malaria drug chloroquine with a hibiscus drink cut the amount that reached the blood by about 70%. If you take any medicine, ask your pharmacist or clinician before using hibiscus.",
       "product_directness": "V-ITAREN lists hibiscus ('Jamaica grass') but does not disclose the plant part, preparation, standardization, or dose. Blood-pressure trial results therefore cannot be assigned directly to the finished product.",
       "products": [
         "v-itaren"
@@ -1412,6 +1446,17 @@
           "title": "A systematic review and meta-analysis of the effects of Hibiscus sabdariffa on blood pressure and cardiometabolic markers",
           "pmid": "34927694",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34927694/"
+        },
+        {
+          "type": "Drugs.com",
+          "title": "Hibiscus: professional monograph",
+          "url": "https://www.drugs.com/npp/hibiscus.html"
+        },
+        {
+          "type": "PubMed study in healthy men",
+          "title": "Significant reduction in chloroquine bioavailability following coadministration with the Sudanese beverages Aradaib, Karkadi and Lemon",
+          "pmid": "8089046",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8089046/"
         }
       ],
       "review_evidence": [
@@ -1428,14 +1473,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/39870328/"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "moringa": {
       "name": "Moringa (Moringa oleifera)",
       "posture": "Human cardiometabolic evidence is inconsistent and very low certainty overall; broad glucose, lipid, weight, or blood-pressure claims are not established.",
       "summary": "A 2025 GRADE-assessed meta-analysis of randomized trials found no significant effect on most cardiometabolic outcomes and rated certainty very low. A modest diastolic blood-pressure signal was not robust in sensitivity analysis. Small individual trials likewise show inconsistent, non-dose-dependent effects.",
       "studied_context": "Trials use different Moringa oleifera leaf powders or preparations, doses, populations, and durations. Many studies are small and heterogeneous.",
-      "safety": "The small and heterogeneous randomized-trial evidence base does not provide strong long-term safety certainty for concentrated or high-dose preparations. Safety conclusions should remain preparation-specific.",
+      "safety": "The small and heterogeneous randomized-trial evidence base does not provide strong long-term safety certainty for concentrated or high-dose preparations. Memorial Sloan Kettering Cancer Center says people who are pregnant or breastfeeding should avoid moringa. Published case reports also describe rare but serious reactions after eating moringa leaves: a severe allergic reaction (anaphylaxis) and a severe skin reaction called Stevens-Johnson syndrome. Trouble breathing, swelling of the face or throat, or a blistering rash needs emergency care.",
       "product_directness": "V-ITAREN lists moringa leaf without a disclosed amount or preparation details. The current low-certainty human evidence cannot establish finished-product cardiometabolic efficacy.",
       "products": [
         "v-itaren",
@@ -1455,6 +1500,11 @@
           "title": "Effects of Moringa oleifera leaves on the blood glucose, blood pressure, and lipid profile of type 2 diabetic subjects: A parallel group randomized clinical trial of efficacy",
           "pmid": "37229639",
           "url": "https://pubmed.ncbi.nlm.nih.gov/37229639/"
+        },
+        {
+          "type": "Memorial Sloan Kettering Cancer Center",
+          "title": "Moringa oleifera",
+          "url": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/moringa-oleifera"
         }
       ],
       "review_evidence": [
@@ -1471,7 +1521,7 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/41305552/"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "dandelion": {
       "name": "Dandelion (Taraxacum officinale)",
@@ -1532,7 +1582,7 @@
       "posture": "Small human trials suggest diuretic and blood-pressure effects for standardized extracts, but the evidence base is limited and does not support broad or finished-product claims.",
       "summary": "A randomized crossover trial in 36 healthy men found an acute diuretic effect with a standardized dried extract. A separate small randomized trial in stage-I hypertension reported blood-pressure reductions similar to hydrochlorothiazide over three months. These findings require replication and should not be generalized across unstandardized horsetail products.",
       "studied_context": "The human trials used a standardized dry Equisetum arvense extract at 900 mg/day. One was a four-day crossover diuretic study in healthy men; the other was a three-month trial in 58 people with stage-I hypertension.",
-      "safety": "The small trials reported few minor adverse events and no major laboratory toxicity over the studied periods. LiverTox notes rare reports in which horsetail was implicated in herb-associated liver injury, but causal detail is limited.",
+      "safety": "The small trials reported few minor adverse events and no major laboratory toxicity over the studied periods. NIH's LiverTox rates horsetail a probable rare cause of liver injury, and discourages high, long-term doses for people who already have liver disease. The European Medicines Agency (EMA) says people who have been told to limit fluids, such as those with severe heart or kidney disease, should not use it to increase urine flow. The EMA says its safety in pregnancy and while breastfeeding has not been established, and neither has its use in children under 12. It also lists allergic reactions, such as a rash or swelling of the face. Horsetail contains an enzyme that breaks down vitamin B1 (thiamine), according to RxList, which also says it might lower potassium and might raise lithium levels. If you take lithium, a diuretic or another medicine, ask your pharmacist or clinician first.",
       "product_directness": "V-ITAREN lists horsetail without dose or extract standardization. The 900 mg/day standardized-extract trial results cannot be assigned directly to this finished product.",
       "products": [
         "v-itaren",
@@ -1560,9 +1610,19 @@
           "type": "NCBI LiverTox",
           "title": "Horsetail",
           "url": "https://www.ncbi.nlm.nih.gov/books/NBK583202/"
+        },
+        {
+          "type": "European Medicines Agency",
+          "title": "European Union herbal monograph on Equisetum arvense L., herba",
+          "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-equisetum-arvense-l-herba_en.pdf"
+        },
+        {
+          "type": "RxList",
+          "title": "Horsetail",
+          "url": "https://www.rxlist.com/horsetail/supplements.htm"
         }
       ],
-      "last_reviewed_at": "2026-10-02"
+      "last_reviewed_at": "2026-12-24"
     },
     "uva-ursi": {
       "name": "Uva ursi / bearberry (Arctostaphylos uva-ursi)",
