@@ -1582,7 +1582,7 @@
       "posture": "Small human trials suggest diuretic and blood-pressure effects for standardized extracts, but the evidence base is limited and does not support broad or finished-product claims.",
       "summary": "A randomized crossover trial in 36 healthy men found an acute diuretic effect with a standardized dried extract. A separate small randomized trial in stage-I hypertension reported blood-pressure reductions similar to hydrochlorothiazide over three months. These findings require replication and should not be generalized across unstandardized horsetail products.",
       "studied_context": "The human trials used a standardized dry Equisetum arvense extract at 900 mg/day. One was a four-day crossover diuretic study in healthy men; the other was a three-month trial in 58 people with stage-I hypertension.",
-      "safety": "The small trials reported few minor adverse events and no major laboratory toxicity over the studied periods. NIH's LiverTox rates horsetail a probable rare cause of liver injury, and discourages high, long-term doses for people who already have liver disease. The European Medicines Agency (EMA) says people who have been told to limit fluids, such as those with severe heart or kidney disease, should not use it to increase urine flow. The EMA says its safety in pregnancy and while breastfeeding has not been established, and neither has its use in children under 12. It also lists allergic reactions, such as a rash or swelling of the face. Horsetail contains an enzyme that breaks down vitamin B1 (thiamine), according to RxList, which also says it might lower potassium and might raise lithium levels. If you take lithium, a diuretic or another medicine, ask your pharmacist or clinician first.",
+      "safety": "The small trials reported few minor adverse events and no major laboratory toxicity over the studied periods. NIH's LiverTox rates horsetail a probable rare cause of liver injury, and discourages high, long-term doses for people who already have liver disease. The European Medicines Agency (EMA) says people who have been told to limit fluids, such as those with severe heart or kidney disease, should not use it to increase urine flow. The EMA says its safety in pregnancy and while breastfeeding has not been established, and neither has its use in children under 12. It also lists allergic reactions, such as a rash or swelling of the face. Horsetail contains an enzyme that breaks down vitamin B1 (thiamine), according to MedlinePlus, which also says it might lower potassium and might raise lithium levels. If you take lithium, a diuretic or another medicine, ask your pharmacist or clinician first.",
       "product_directness": "V-ITAREN lists horsetail without dose or extract standardization. The 900 mg/day standardized-extract trial results cannot be assigned directly to this finished product.",
       "products": [
         "v-itaren",
@@ -1617,9 +1617,9 @@
           "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-european-union-herbal-monograph-equisetum-arvense-l-herba_en.pdf"
         },
         {
-          "type": "RxList",
+          "type": "MedlinePlus (US National Institutes of Health)",
           "title": "Horsetail",
-          "url": "https://www.rxlist.com/horsetail/supplements.htm"
+          "url": "https://medlineplus.gov/druginfo/natural/843.html"
         }
       ],
       "last_reviewed_at": "2026-12-24"
