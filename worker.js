@@ -649,8 +649,8 @@ const HOME_GUIDES = [
   ['/glp-1/stopping', 'GLP-1 guide', 'Stopping a GLP-1 drug', 'What trials show about weight regain after stopping semaglutide or tirzepatide, and how fast it comes back.'],
   ['/peptides', 'Peptide guide', 'Peptides: what the evidence shows', 'BPC-157, TB-500 and retatrutide: which have human trials and which have only lab and animal studies.'],
   ['/peptides/supplements-vs-drugs', 'Peptide guide', 'Peptide supplements vs peptide drugs', 'Collagen, approved drugs like semaglutide, and "research peptides": how they differ in testing and oversight.'],
-  ['/ingredients/lemon-balm', 'Ingredient review', 'Lemon balm', 'Benefits, side effects and what trials found for anxiety, sleep and cold sores.'],
-  ['/ingredients/uva-ursi', 'Ingredient review', 'Uva ursi (bearberry)', 'What two large urinary tract infection trials found, and who should avoid it.'],
+  ['/ingredients/lemon-balm', 'Ingredient review', 'Lemon balm', 'What it is used for, what the trials measured, side effects and who should avoid it.'],
+  ['/ingredients/uva-ursi', 'Ingredient review', 'Uva ursi (bearberry)', 'What two large trials found, side effects and who should avoid it.'],
 ];
 
 const HOME_TOPICS = [

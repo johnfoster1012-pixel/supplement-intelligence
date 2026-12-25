@@ -113,6 +113,21 @@ test('Directory and label reports link only to approved sites and show no prices
   }
 });
 
+test('ingredient titles and descriptions name no disease', async () => {
+  const page = await openWorker();
+  const sitemap = await (await page('/sitemap.xml')).text();
+  const banned = /\b(?:UTIs?|urinary tract|infections?|cold sores?|colds|anxiety|depression|insomnia|diabet(?:es|ic)|neuropathy|heart failure|(?:osteo)?arthritis|liver disease|cancer)\b/i;
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const path = new URL(url).pathname;
+    if (!/^\/ingredients\//.test(path)) continue;
+    const html = await (await page(path)).text();
+    const title = html.match(/<title>([^<]*)<\/title>/)[1];
+    const descriptions = Array.from(html.matchAll(/<meta (?:name|property)="(?:og:|twitter:)?description" content="([^"]*)"/g), m => m[1]);
+    assert.ok(descriptions.length, path);
+    for (const text of [title, ...descriptions]) assert.doesNotMatch(text, banned, path);
+  }
+});
+
 test('each ingredient page and comparison guide has main-content links from two other sitemap pages', async () => {
   const page = await openWorker();
   const sitemap = await (await page('/sitemap.xml')).text();
