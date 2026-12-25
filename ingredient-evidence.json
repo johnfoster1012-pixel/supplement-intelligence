@@ -276,6 +276,7 @@
       ]
     },
     "berberine": {
+      "page_description": "What berberine trials measured for blood sugar, cholesterol and weight, how mixed the results are, and who should avoid it, including in pregnancy.",
       "name": "Berberine",
       "posture": "Supportive but heterogeneous evidence for glycemic and lipid outcomes in type 2 diabetes; weight-loss evidence is inconclusive.",
       "summary": "NCCIH reports some evidence that berberine may improve blood glucose, insulin resistance, and lipid measures in people with type 2 diabetes, but study quality, populations, formulations, and effects vary. Evidence for weight loss is not conclusive.",
@@ -322,7 +323,7 @@
     },
     "ashwagandha": {
       "page_title": "Does Ashwagandha Help With Stress and Sleep? | Supplement Intelligence",
-      "page_description": "NCCIH says some ashwagandha preparations may help stress and insomnia. Rare liver injury has been reported, and NCCIH advises avoiding it in pregnancy.",
+      "page_description": "NCCIH says some ashwagandha preparations may help with stress and sleep. Rare liver injury has been reported, and NCCIH advises avoiding it in pregnancy.",
       "name": "Ashwagandha (Withania somnifera)",
       "posture": "Some evidence for stress and sleep, but preparation heterogeneity and study quality limit broad conclusions.",
       "summary": "NCCIH states that some ashwagandha preparations may help stress and insomnia, while evidence for many other promoted uses remains insufficient. Meta-analyses report benefit for stress/anxiety and sleep but also substantial heterogeneity and limitations.",
@@ -380,6 +381,7 @@
       "last_reviewed_at": "2026-12-24"
     },
     "curcumin": {
+      "page_description": "What turmeric and curcumin trials found, why the formulation matters, and the liver injury warning for some highly absorbed products.",
       "name": "Turmeric / curcumin",
       "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims.",
       "summary": "NCCIH says there is not enough evidence to definitively conclude that turmeric or curcumin is beneficial for any broad health purpose, though research in osteoarthritis and several other areas is active. Meta-analyses of osteoarthritis trials report symptom improvements in some settings.",
@@ -426,6 +428,7 @@
       "last_reviewed_at": "2026-10-02"
     },
     "collagen-peptides": {
+      "page_description": "What trials of oral collagen peptides found for skin and joints, how funding and study quality affect the results, and allergy sources to check.",
       "name": "Oral collagen peptides",
       "posture": "Human evidence is mixed and outcome-specific; skin findings are sensitive to study quality/funding, while knee osteoarthritis meta-analysis suggests symptom benefit.",
       "summary": "Recent reviews of randomized trials report improvements in some skin and osteoarthritis outcomes, but skin evidence becomes much less convincing when analyses focus on higher-quality or non-industry-funded trials. Study products and collagen types vary.",
@@ -757,6 +760,7 @@
       "last_reviewed_at": "2026-10-02"
     },
     "glucosamine": {
+      "page_description": "What glucosamine trials measured, why studies and guidelines disagree, and safety notes on blood sugar and warfarin.",
       "name": "Glucosamine",
       "posture": "Conflicting evidence for knee osteoarthritis symptoms; preparation-specific findings and guideline disagreement make broad claims inappropriate.",
       "summary": "Evidence is formulation-specific. A meta-analysis of oral glucosamine sulfate found a small-to-moderate reduction in osteoarthritis pain with little effect on joint-space narrowing, while authoritative guidance and other evidence remain inconsistent. Prescription crystalline glucosamine sulfate should not be treated as interchangeable with unspecified glucosamine products.",
@@ -796,6 +800,7 @@
       ]
     },
     "msm": {
+      "page_description": "What MSM (methylsulfonylmethane) trials measured, why the evidence is too thin for firm conclusions, and what isn't known about long-term use.",
       "name": "Methylsulfonylmethane (MSM)",
       "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain.",
       "summary": "The evidence base remains small. A meta-analysis including MSM/DMSO trials did not find a clinically meaningful reduction in osteoarthritis pain, and authoritative reviews continue to conclude that reliable efficacy conclusions cannot be drawn.",
@@ -878,8 +883,8 @@
       ]
     },
     "echinacea": {
-      "page_title": "Does Echinacea Prevent Colds? What Trials Found | Supplement Intelligence",
-      "page_description": "The 2014 Cochrane review found no clear treatment benefit for colds. A weak preventive effect from some preparations remains possible.",
+      "page_title": "Echinacea: What Trials Found and Side Effects | Supplement Intelligence",
+      "page_description": "What echinacea trials measured, why results differ between preparations, and safety notes on allergy, pregnancy and drug interactions.",
       "name": "Echinacea",
       "posture": "Possible small effect on cold incidence for some preparations; evidence for shortening or treating colds remains uncertain and product-specific.",
       "summary": "The 2014 Cochrane review found that echinacea products had not been shown to provide clear treatment benefit for colds, though a weak preventive effect from some preparations remained possible. Species, plant parts, and extraction methods vary widely, limiting generalization across products.",
@@ -964,6 +969,7 @@
       ]
     },
     "milk-thistle": {
+      "page_description": "What milk thistle (silymarin) trials measured, why detox claims aren't supported, side effects, and notes on allergy and drug interactions.",
       "name": "Milk thistle (Silybum marianum)",
       "posture": "Insufficient high-quality evidence for liver-disease benefits; broad liver-detox claims are not supported.",
       "summary": "Systematic reviews of randomized trials have not shown reliable improvements in mortality, liver histology, or clinically meaningful liver-function outcomes. Evidence remains insufficient to support broad liver-treatment or detox claims.",
@@ -1011,6 +1017,7 @@
       ]
     },
     "alpha-lipoic-acid": {
+      "page_description": "What trials of alpha-lipoic acid (ALA) measured, where the evidence is thin, side effects, and why to ask first if you take glucose-lowering medicine.",
       "name": "Alpha-lipoic acid (ALA)",
       "posture": "Some evidence for reducing sensory symptoms of diabetic peripheral neuropathy; evidence does not justify generic blood-sugar or weight-management claims.",
       "summary": "NCCIH notes that alpha-lipoic acid may reduce pain associated with diabetic neuropathy but has not been shown to be helpful for blood-sugar control. A 2023 meta-analysis of oral ALA found improvements in symptom scores but not several objective neurologic measures.",
@@ -1058,6 +1065,7 @@
       "last_reviewed_at": "2026-12-23"
     },
     "coenzyme-q10": {
+      "page_description": "What CoQ10 trials measured, why the results are mixed, side effects, and interactions with warfarin, insulin and other medicines.",
       "name": "Coenzyme Q10 (CoQ10)",
       "posture": "Condition-specific evidence is mixed; recent meta-analyses suggest possible benefits in heart failure and statin-associated muscle symptoms, but certainty varies and broad energy or prevention claims are not established.",
       "summary": "Recent meta-analyses report favorable outcomes for some heart-failure endpoints and a possible reduction in statin-associated muscle pain, while other reviews have found inconsistent or null effects. Evidence differs by condition, formulation, dose, and study quality, so CoQ10 should not be presented as a general cardiovascular or energy enhancer.",
@@ -1143,6 +1151,7 @@
       ]
     },
     "zinc": {
+      "page_description": "What zinc supplements have been shown to do, why the form and timing matter, and the side effects of taking too much.",
       "name": "Zinc",
       "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements.",
       "summary": "Zinc is an essential nutrient. A 2024 Cochrane review found little or no effect on preventing colds but suggested zinc may shorten the duration of an ongoing cold, with more non-serious adverse events and substantial variation across formulations and study methods.",
@@ -1190,6 +1199,7 @@
       ]
     },
     "vitamin-c": {
+      "page_description": "What vitamin C supplements have been shown to do and not do, and the side effects of high doses.",
       "name": "Vitamin C",
       "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them.",
       "summary": "Vitamin C is an essential nutrient. Regular supplementation generally does not prevent colds in the general population, but systematic reviews find modest reductions in cold duration and, in some analyses, severity. Starting vitamin C only after symptoms begin has not shown consistent benefit.",
@@ -1322,7 +1332,7 @@
       ],
       "last_reviewed_at": "2026-11-11",
       "page_title": "Lemon Balm Benefits, Side Effects and Evidence | Supplement Intelligence",
-      "page_description": "What lemon balm tea and extracts are used for, what trials found for anxiety, sleep and cold sores, and who should avoid it. Checked against EMA and NIH sources."
+      "page_description": "What lemon balm tea and extracts are used for, what the trials measured, side effects, and who should avoid it. Checked against EMA and NIH sources."
     },
     "spirulina": {
       "name": "Spirulina (Arthrospira/Spirulina)",
@@ -1690,8 +1700,8 @@
         }
       ],
       "last_reviewed_at": "2026-11-11",
-      "page_title": "Uva Ursi (Bearberry) Benefits, Side Effects and UTI Evidence | Supplement Intelligence",
-      "page_description": "What uva ursi (bearberry leaf) is used for, what two large UTI trials found, its side effects, and who should avoid it. Checked against EMA and NIH sources."
+      "page_title": "Uva Ursi (Bearberry) Benefits, Side Effects and Evidence | Supplement Intelligence",
+      "page_description": "What uva ursi (bearberry leaf) is used for, what two large trials found, its side effects, and who should avoid it. Checked against EMA and NIH sources."
     },
     "fulvic-acid": {
       "name": "Fulvic acid / fulvic minerals",
