@@ -543,7 +543,13 @@ async function route(request, url, path) {
   if (path === '/how-we-grade-evidence.html') return redirect(url, '/how-we-grade-evidence');
   if (path === '/how-we-grade-evidence') return proxyHtml('site/how-we-grade-evidence.html', { path, breadcrumbs: [['How we grade evidence', path]] });
   if (path === '/corrections.html') return redirect(url, '/corrections');
-  if (path === '/corrections') return proxyHtml('site/corrections.html', { path, breadcrumbs: [['Corrections', path]] });
+  if (path === '/corrections') {
+    const reviewed = '2026-12-25';
+    return proxyHtml('site/corrections.html', {
+      path, breadcrumbs: [['Corrections', path]],
+      afterH1: `<p class="si-meta">Last reviewed ${formatLongDate(reviewed)}</p>`
+    });
+  }
   if (path === '/disclaimer.html') return redirect(url, '/disclaimer');
   if (path === '/disclaimer') return proxyHtml('site/disclaimer.html', { path: '/disclaimer' });
   if (path === '/privacy.html') return redirect(url, '/privacy');
