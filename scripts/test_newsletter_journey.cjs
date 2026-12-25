@@ -125,20 +125,23 @@ test('existing link parameters and fragments survive; unrelated URLs are left al
   }
 });
 
-test('each guide has one newsletter link immediately after the summary, with or without tags', async () => {
+test('each landing page has one newsletter link immediately after the summary, with or without tags', async () => {
   const page = await openWorker();
-  for (const slug of ['tirzepatide-side-effects', 'oral-glp-1', 'glp-1-supplements', 'berberine-vs-ozempic']) {
+  for (const path of ['/glp-1/tirzepatide-side-effects', '/glp-1/oral-glp-1', '/glp-1/glp-1-supplements',
+                      '/glp-1/berberine-vs-ozempic', '/ingredients/dandelion', guidePath]) {
     for (const tags of ['', campaign]) {
-      const html = await (await page('/glp-1/' + slug + tags)).text();
+      const html = await (await page(path + tags)).text();
       const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
-      assert.ok(main, slug);
+      assert.ok(main, path);
       const summary = main.match(/<div class="si-verdict">[\s\S]*?<\/div>/);
-      assert.ok(summary, slug);
+      assert.ok(summary, path);
       const after = main.slice(summary.index + summary[0].length).trimStart();
       const block = after.match(/^<aside\b[^>]*>[\s\S]*?<\/aside>/)?.[0];
-      assert.ok(block, slug);
-      assert.deepEqual(hrefs(block), ['/newsletter' + tags], slug);
-      assert.deepEqual(hrefs(main).filter(href => href.startsWith('/newsletter')), hrefs(block), slug);
+      assert.ok(block, path);
+      assert.match(block, /Sign up for Graded Claims/, path);
+      assert.deepEqual(hrefs(block), ['/newsletter' + tags], path);
+      assert.deepEqual(hrefs(main).filter(href => href.startsWith('/newsletter')), hrefs(block), path);
+      assert.deepEqual(hrefs(html).filter(href => href.startsWith(beehiiv)), [beehiiv + tags], path);
     }
   }
 });
