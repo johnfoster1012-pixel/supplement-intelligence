@@ -40,6 +40,37 @@ async function openWorker({ catalog, now = Date.now } = {}) {
   }));
 }
 
+test('www redirects to the HTTPS apex without re-encoding paths or dropping an empty query', async () => {
+  const page = await openWorker();
+  for (const scheme of ['http', 'https']) {
+    for (const suffix of ['/Ingredients/%62erberine//?q=a%2Fb&q=a+b&empty=&x=%7e', '/ingredients?', '/ingredients']) {
+      const response = await page(scheme + '://www.supplement-intelligence.com:8080' + suffix);
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('location'), apex + suffix);
+    }
+  }
+  const first = await page('https://www.supplement-intelligence.com/ingredients?utm_source=test');
+  const next = await page(first.headers.get('location'));
+  assert.equal(next.status, 200);
+  assert.equal(next.headers.get('location'), null);
+});
+
+test('each sitemap page has one HTTPS apex canonical with no campaign parameters', async () => {
+  const page = await openWorker();
+  const sitemap = await (await page('/sitemap.xml')).text();
+  const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+  assert.ok(urls.length);
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    const html = await (await page(path + '?utm_source=test')).text();
+    const links = html.match(/<link\b[^>]*\srel=["']?canonical\b[^>]*>/gi) || [];
+    assert.deepEqual(links, ['<link rel="canonical" href="' + apex + path + '">'], path);
+  }
+  const missing = await page('/ingredients/unknown-ingredient');
+  assert.equal(missing.status, 404);
+  assert.doesNotMatch(await missing.text(), /rel="canonical"|aria-label="Newsletter"/);
+});
+
 test('private origin sign-in stays off the public site, preserving the index alias', async () => {
   const page = await openWorker();
   for (const path of ['/this-page-should-not-exist', '/api/v1/not-a-real-route']) {
@@ -298,7 +329,9 @@ test('the full retired route matrix and all remaining sitemap pages pass', async
 test('retired routes stop before host redirects and product API methods stay read-only', async () => {
   const page = await openWorker();
   for (const method of ['GET', 'HEAD', 'POST']) {
-    for (const path of ['/products', '/go/unknown', '/go/orygn-ignyt', '/articles/zilara-cocoblue-benefits']) {
+    for (const path of ['/products', '/go/unknown', '/go/orygn-ignyt', '/articles/zilara-cocoblue-benefits',
+                        '/pages/v-daily-all-in-one-nutrition-adults', '/articles/genius-shake-kids-benefits',
+                        '/products/v-daily', '/products/genius-shake-kids']) {
       const r = await page('https://www.supplement-intelligence.com' + path + '?utm_source=test', method);
       assert.equal(r.status, 410);
       assert.equal(r.headers.get('location'), null);

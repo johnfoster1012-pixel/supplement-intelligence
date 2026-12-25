@@ -6,7 +6,8 @@
 const CONTENT_BRANCH_NAME = (typeof CONTENT_BRANCH !== 'undefined' && CONTENT_BRANCH) ? CONTENT_BRANCH : 'main';
 const IS_PREVIEW = CONTENT_BRANCH_NAME !== 'main';
 const VERSION = 'Supplement Intelligence v11.35';
-const SITE_ORIGIN = 'https://supplement-intelligence.com';
+const SITE_HOST = 'supplement-intelligence.com';
+const SITE_ORIGIN = 'https://' + SITE_HOST;
 // CONTENT_REV is the commit SHA the deploy workflow passes in (--var). Content is
 // read from that exact commit, so a deploy can never pick up an older copy of a
 // file from GitHub's or Cloudflare's caches. Without it (manual deploys) content
@@ -403,8 +404,13 @@ async function handleRequest(request) {
 
   if (isRetiredPath(url.pathname)) return gone();
   // One canonical host: www -> apex, same path and query.
-  if (url.hostname === 'www.supplement-intelligence.com') {
-    return permanentRedirect(SITE_ORIGIN + url.pathname + url.search);
+  if (url.hostname === 'www.' + SITE_HOST) {
+    // Keep the serialized query, including a bare "?" that url.search drops.
+    url.protocol = 'https:';
+    url.hostname = SITE_HOST;
+    url.port = '';
+    url.hash = '';
+    return permanentRedirect(url.href);
   }
 
   // Routes are matched on a lower-case path with no trailing slash.
