@@ -206,6 +206,7 @@ const INGREDIENT_TOPIC_GUIDES = new Map([
   ['creatine-hcl-vs-monohydrate', { file: 'ingredients/creatine-hcl-vs-monohydrate.html', name: 'Creatine HCl vs monohydrate', reviewed: '2026-11-13' }],
   ['creatine-weight-gain', { file: 'ingredients/creatine-weight-gain.html', name: 'Does creatine cause weight gain?', reviewed: '2026-11-26', published: '2026-11-11', author: 'john-foster' }],
   ['magnesium-glycinate-vs-citrate', { file: 'ingredients/magnesium-glycinate-vs-citrate.html', name: 'Magnesium glycinate vs citrate', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster' }],
+  ['magnesium-label-report', { file: 'ingredients/magnesium-label-report.html', name: 'Magnesium supplement label report', reviewed: '2026-12-25', published: '2026-12-25', author: 'john-foster' }],
   ['magnesium-l-threonate-vs-glycinate', { file: 'ingredients/magnesium-l-threonate-vs-glycinate.html', name: 'Magnesium L-threonate vs glycinate', reviewed: '2026-11-13' }],
 ]);
 
@@ -223,7 +224,7 @@ const PEPTIDE_GUIDES = new Map([
 const INGREDIENT_GUIDE_LINKS = new Map([
   ['berberine', [['Berberine vs Ozempic', '/glp-1/berberine-vs-ozempic']]],
   ['creatine-monohydrate', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Does creatine cause weight gain?', '/ingredients/creatine-weight-gain'], ['Creatine HCl vs monohydrate', '/ingredients/creatine-hcl-vs-monohydrate']]],
-  ['magnesium', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Magnesium glycinate vs citrate', '/ingredients/magnesium-glycinate-vs-citrate'], ['Magnesium L-threonate vs glycinate', '/ingredients/magnesium-l-threonate-vs-glycinate']]],
+  ['magnesium', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Magnesium glycinate vs citrate', '/ingredients/magnesium-glycinate-vs-citrate'], ['Magnesium L-threonate vs glycinate', '/ingredients/magnesium-l-threonate-vs-glycinate'], ['Label report: what 60 magnesium supplements disclose', '/ingredients/magnesium-label-report']]],
 ]);
 
 const RELATED_INGREDIENTS = new Map(Object.entries({

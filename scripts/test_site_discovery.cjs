@@ -92,13 +92,13 @@ function hrefs(html) {
                     ([, href]) => href.replaceAll('&amp;', '&'));
 }
 
-test('GLP-1 directory and label report link only to approved sites and show no prices', async () => {
+test('Directory and label reports link only to approved sites and show no prices', async () => {
   const page = await openWorker();
   const allowed = new Set([
-    'supplement-intelligence.com', 'dsld.od.nih.gov', 'nccih.nih.gov',
+    'supplement-intelligence.com', 'dsld.od.nih.gov', 'ods.od.nih.gov', 'nccih.nih.gov',
     'pubmed.ncbi.nlm.nih.gov', 'ijclinicaltrials.com', 'supplementintel.beehiiv.com', 'x.com',
   ]);
-  for (const path of ['/glp-1/supplement-directory', '/glp-1/supplement-label-report']) {
+  for (const path of ['/glp-1/supplement-directory', '/glp-1/supplement-label-report', '/ingredients/magnesium-label-report']) {
     const response = await page(path);
     assert.equal(response.status, 200, path);
     const html = (await response.text()).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
@@ -120,7 +120,7 @@ test('each ingredient page and comparison guide has main-content links from two 
   assert.ok(paths.includes('/') && paths.includes('/ingredients'));
   const inbound = new Map(paths.filter(path => /^\/ingredients\/[^/]+$/.test(path))
     .map(path => [path, new Set()]));
-  assert.equal(inbound.size, 41); // 37 ingredients and four comparison guides
+  assert.equal(inbound.size, 42); // 37 ingredients, four comparison guides and one label report
 
   for (const source of paths) {
     const response = await page(source);
