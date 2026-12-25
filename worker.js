@@ -184,7 +184,7 @@ function alignArticleSchema(html, author, reviewed) {
 const GLP1_GUIDES = new Map([
   ['', { file: 'glp-1/index.html', name: 'Vitamins on GLP-1 drugs', reviewed: '2026-11-10' }],
   ['berberine-vs-ozempic', { file: 'glp-1/berberine-vs-ozempic.html', name: 'Berberine vs Ozempic', reviewed: '2026-11-28' }],
-  ['semaglutide-with-b12', { file: 'glp-1/semaglutide-with-b12.html', name: 'Semaglutide with B12', reviewed: '2026-11-10' }],
+  ['semaglutide-with-b12', { file: 'glp-1/semaglutide-with-b12.html', name: 'Semaglutide with B12', reviewed: '2026-12-25' }],
   ['glp-1-supplements', { file: 'glp-1/glp-1-supplements.html', name: 'Do GLP-1 supplements work?', reviewed: '2026-11-28', published: '2026-11-11', author: 'john-foster' }],
   ['glp-1-patches', { file: 'glp-1/glp-1-patches.html', name: 'Do GLP-1 patches work?', reviewed: '2026-11-28' }],
   ['retatrutide', { file: 'glp-1/retatrutide.html', name: 'Retatrutide', reviewed: '2026-12-25' }],
@@ -194,7 +194,7 @@ const GLP1_GUIDES = new Map([
   ['muscle-loss', { file: 'glp-1/muscle-loss.html', name: 'GLP-1 and muscle loss', reviewed: '2026-11-13', safety: true }],
   ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-12-24' }],
   ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster', safety: true }],
-  ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-24' }],
+  ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-25' }],
   ['supplement-directory', { file: 'glp-1/supplement-directory.html', name: 'GLP-1 supplement directory', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
   ['supplement-label-report', { file: 'glp-1/supplement-label-report.html', name: 'GLP-1 supplement label report', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
   ['stopping', { file: 'glp-1/stopping.html', name: 'Stopping a GLP-1', reviewed: '2026-12-24', safety: true }],
