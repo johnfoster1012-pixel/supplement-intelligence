@@ -25,6 +25,7 @@ For reviewed ingredients with higher-level human evidence, `get_ingredient_evide
 
 ### search_supplement_intelligence
 Search reviewed ingredient evidence with normalized synonym handling for common terms such as fish oil/omega-3, CoQ10/coenzyme Q10, ALA/alpha-lipoic acid, and turmeric/curcumin.
+Single-word prefixes of at least four characters can return a `partial_identity` match. These matches are for discovery only. Claim checks and label comparisons still require a recognized ingredient identity.
 
 ### get_ingredient_evidence
 Return evidence posture, studied context, safety, product-directness notes, and sources for one reviewed ingredient.
@@ -46,9 +47,12 @@ The MCP server:
 
 ## Local validation
 
+Both MCP workflows use Node.js 22.23.5 and the committed lockfile.
+
 ```bash
 cd mcp-server
-npm install
+npm ci
+npm test
 npm run typecheck
 npx wrangler deploy --dry-run
 

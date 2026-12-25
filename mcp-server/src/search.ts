@@ -77,12 +77,23 @@ export function search(query: string, records: Catalog) {
   const q = norm(query),
     term = topics[q] ?? q,
     direct = new Set(identities(query, records).map(([s]) => s));
-  return Object.entries(records)
+  // Keep prefix matches out of identities(), which also drives claims and labels.
+  const prefixes = new Set<string>();
+  const entries = Object.entries(records);
+  if (/^[a-z0-9]{4,}$/.test(q) && !stopwords.has(q)) {
+    for (const [slug, row] of entries) {
+      if (norm(slug + " " + (row.name ?? "")).split(" ").some(word => word.startsWith(q))) {
+        prefixes.add(slug);
+      }
+    }
+  }
+  const rank = (slug: string) => direct.has(slug) ? 2 : prefixes.has(slug) ? 1 : 0;
+  return entries
     .filter(
       ([s, x]) =>
-        direct.has(s) || [x.summary, x.posture].some((v) => phrase(v, term)),
+        rank(s) > 0 || [x.summary, x.posture].some((v) => phrase(v, term)),
     )
-    .sort(([a], [b]) => Number(direct.has(b)) - Number(direct.has(a)))
+    .sort(([a], [b]) => rank(b) - rank(a))
     .slice(0, 20)
     .map(([slug, x]) => ({
       type: "ingredient" as const,
@@ -95,7 +106,7 @@ export function search(query: string, records: Catalog) {
           ? "related_form"
           : direct.has(slug)
             ? "identity"
-            : "topic",
+            : prefixes.has(slug) ? "partial_identity" : "topic",
       ...(forms[q] === slug
         ? {
             requested_form: query,
