@@ -38,8 +38,8 @@ async function audit(source=read('worker.js'), file=read) {
 
   const sitemap = await expect('/sitemap.xml', 200);
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-  assert.equal(paths.length, 73);
-  assert.equal(new Set(paths).size, 73);
+  assert.equal(paths.length, 74);
+  assert.equal(new Set(paths).size, 74);
   assert.ok(!paths.some(path => path.startsWith('/products')));
   const disclosure = 'John Foster is an affiliate of several companies, including Zilara and Orygn. This site has no affiliate links.';
   for (const path of [...paths, '/articles', '/disclaimer']) {
