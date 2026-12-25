@@ -9,12 +9,16 @@ const external = 'https://supplementintel.beehiiv.com/subscribe';
 const origin = 'https://content.example/';
 const worker = readFile(new URL('worker.js', root), 'utf8');
 
-async function openWorker() {
+async function openWorker({ catalog, now = Date.now } = {}) {
   let handler;
   vm.runInNewContext(await worker, {
     URL, URLSearchParams, Response, CONTENT_BASE: origin,
+    Date: class extends Date { static now() { return now(); } },
     addEventListener(event, fn) { assert.equal(event, 'fetch'); handler = fn; },
-    async fetch(request) {
+    async fetch(request, init) {
+      if (catalog && typeof request === 'string' && request.startsWith(origin + 'ingredient-evidence.json')) {
+        return catalog(init);
+      }
       if (typeof request === 'string' && request.startsWith(origin)) {
         return new Response(await readFile(new URL(new URL(request).pathname.slice(1), root), 'utf8'));
       }
@@ -210,22 +214,15 @@ function searchElement(tagName, attributes = {}) {
   };
 }
 
-async function renderHomepageSearch(page, html, query) {
+function homepageSearchClient(page, html) {
   const campaign = html.match(/data-newsletter-campaign="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .find(([, code]) => code.includes("getElementById('si-search')"));
   assert.ok(script, 'homepage search form script');
   let submit;
-  let finish;
-  const rendered = new Promise(resolve => { finish = resolve; });
   const results = searchElement('div', { 'data-newsletter-campaign': campaign });
-  const append = results.appendChild;
-  results.appendChild = child => {
-    append(child);
-    if (child.textContent !== 'Searching...') finish();
-  };
   const form = { addEventListener(event, handler) { assert.equal(event, 'submit'); submit = handler; } };
-  const field = { value: query };
+  const field = { value: '' };
   const doc = {
     getElementById(id) { return { 'si-search': form, 'si-q': field, 'si-results': results }[id]; },
     createElement: searchElement,
@@ -233,12 +230,23 @@ async function renderHomepageSearch(page, html, query) {
   vm.runInNewContext(script[1], {
     document: doc, window: { fetch: page }, fetch: page, URL, URLSearchParams,
   });
-  submit({ preventDefault() {} });
-  await rendered;
-  const list = results.children.find(child => child.tagName === 'ul');
-  const links = list?.children.map(item => item.children.find(child => child.tagName === 'a')) ?? [];
-  const notices = results.children.filter(child => child.tagName === 'p').map(child => child.textContent);
-  return { campaign, links, notices };
+  return {
+    campaign,
+    input(value) { field.value = value; field.oninput?.(); },
+    submit() { return submit({ preventDefault() {} }); },
+    links() {
+      const list = results.children.find(child => child.tagName === 'ul');
+      return list?.children.map(item => item.children.find(child => child.tagName === 'a')) ?? [];
+    },
+    notices() { return results.children.filter(child => child.tagName === 'p').map(child => child.textContent); },
+  };
+}
+
+async function renderHomepageSearch(page, html, query) {
+  const client = homepageSearchClient(page, html);
+  client.input(query);
+  await client.submit();
+  return { campaign: client.campaign, links: client.links(), notices: client.notices() };
 }
 
 test('homepage search links carry the tagged campaign on to the guide signup', async () => {
@@ -301,4 +309,135 @@ test('retired routes stop before host redirects and product API methods stay rea
     assert.equal((await page(path, 'POST')).status, 405);
     assert.equal((await page(path, 'HEAD')).status, path.endsWith('/products') ? 200 : 404);
   }
+});
+
+test('only individual review dates appear in ingredient bylines and structured data', async () => {
+  const page = await openWorker();
+  const data = JSON.parse(await readFile(new URL('ingredient-evidence.json', root), 'utf8'));
+  assert.equal(data.methodology_url, '/how-we-grade-evidence');
+  assert.equal((await page(data.methodology_url)).status, 200);
+  for (const [slug, record] of Object.entries(data.ingredients)) {
+    const html = await (await page('/ingredients/' + slug)).text();
+    const nodes = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+      .map(m => JSON.parse(m[1])).flatMap(x => x['@graph'] || [x]);
+    const metadata = nodes.find(x => x['@type'] === 'MedicalWebPage');
+    assert.equal(metadata.lastReviewed, record.last_reviewed_at, slug);
+    assert.equal(html.includes('Last reviewed '), !!record.last_reviewed_at, slug);
+  }
+});
+
+test('cold catalog failures are retryable and never cached as missing ingredients or partial results', async () => {
+  const paths = ['/api/v1', '/api/v1/ingredients', '/api/v1/ingredients/magnesium', '/api/v1/search?q=magnesium'];
+  for (const catalog of [
+    () => new Response(null, { status: 503 }),
+    () => new Response('invalid JSON'),
+    () => Response.json({ ingredients: { magnesium: { name: 'Magnesium', posture: 'Incomplete' } } }),
+  ]) {
+    const page = await openWorker({ catalog });
+    for (const path of paths) {
+      const response = await page(path);
+      assert.equal(response.status, 503, path);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.equal(response.headers.get('retry-after'), '60');
+      assert.match((await response.json()).error, /unavailable/i);
+    }
+  }
+  const page = await openWorker();
+  assert.equal((await page('/api/v1/ingredients/not-in-catalog')).status, 404);
+  const invalid = await page('/api/v1/search?q=..');
+  assert.equal(invalid.status, 400);
+  assert.equal(invalid.headers.get('cache-control'), 'no-store');
+});
+
+test('a failed refresh preserves the last good snapshot and allows the next request to retry', async () => {
+  const data = await readFile(new URL('ingredient-evidence.json', root), 'utf8');
+  let time = 100;
+  const attempts = [];
+  const page = await openWorker({
+    now: () => time,
+    catalog(init) {
+      attempts.push(init.cf);
+      return attempts.length === 2 ? Response.json({ ingredients: {} }) : new Response(data);
+    },
+  });
+  const load = async () => (await page('/api/v1/ingredients')).json();
+  const first = await load();
+  assert.ok(first.count > 0);
+  assert.deepEqual(await load(), first);
+  assert.equal(attempts.length, 1);
+  time += 3600001;
+  assert.deepEqual(await load(), first);
+  assert.deepEqual(await load(), first);
+  assert.equal(attempts.length, 3);
+  assert.equal(attempts[0].cacheTtlByStatus['300-599'], -1);
+});
+
+test('late results and errors cannot overwrite a new search or cleared input', async () => {
+  const page = await openWorker();
+  const pending = new Map();
+  const client = homepageSearchClient(url => new Promise(resolve => pending.set(url, resolve)), await (await page('/')).text());
+  client.input('magnesium');
+  const earlier = client.submit();
+  client.input('creatine');
+  const later = client.submit();
+  const finish = async q => pending.get('/api/v1/search?q=' + q)(await page('/api/v1/search?q=' + q));
+  await finish('creatine');
+  await later;
+  await finish('magnesium');
+  await earlier;
+  assert.match(client.links()[0].textContent, /creatine/i);
+  client.input('magnesium');
+  const cleared = client.submit();
+  client.input('');
+  pending.get('/api/v1/search?q=magnesium')(new Response(null, { status: 503 }));
+  await cleared;
+  assert.deepEqual(client.notices(), []);
+  assert.deepEqual(client.links(), []);
+});
+
+test('homepage separates invalid, unavailable and valid empty results', async () => {
+  const page = await openWorker();
+  const html = await (await page('/')).text();
+  const client = homepageSearchClient(async url => {
+    if (url.endsWith('offline')) return Response.json({ error: 'Unavailable' }, { status: 503 });
+    if (url.endsWith('malformed')) return Response.json({});
+    if (url.endsWith('network')) throw new Error('Offline');
+    return page(url);
+  }, html);
+  for (const [q, message] of [
+    ['a'.repeat(121), /Enter 2 to 120/], ['..', /Enter 2 to 120/],
+    ['offline', /unavailable/], ['malformed', /unavailable/], ['network', /unavailable/],
+    ['unmatchedxyz', /No matches/],
+  ]) {
+    client.input(q);
+    await client.submit();
+    assert.match(client.notices()[0], message, q);
+  }
+});
+
+test('search resolves D3 and magnesium sleep queries and skips embedded acronyms', async () => {
+  const page = await openWorker();
+  const search = async q => (await (await page('/api/v1/search?q=' + encodeURIComponent(q))).json()).results;
+  for (const alias of ['D3', 'vitamin D3', 'cholecalciferol']) {
+    assert.equal((await search(alias))[0].slug, 'vitamin-d', alias);
+  }
+  for (const alias of ['magnesium sleep', 'magnesium for sleep']) {
+    assert.equal((await search(alias))[0].slug, 'magnesium-glycinate-vs-citrate', alias);
+  }
+  assert.ok(!(await search('NAC')).some(x => x.slug === 'echinacea'));
+  assert.ok((await search('mag')).some(x => x.slug === 'magnesium'));
+});
+
+test('OpenAPI describes success and retry behavior for all four evidence endpoints', async () => {
+  const page = await openWorker();
+  const spec = await (await page('/openapi.json')).json();
+  for (const path of ['/api/v1', '/api/v1/ingredients', '/api/v1/ingredients/{slug}', '/api/v1/search']) {
+    const responses = spec.paths[path].get.responses;
+    const ref = responses['200'].content['application/json'].schema.$ref;
+    assert.ok(spec.components.schemas[ref.split('/').pop()], path);
+    assert.equal(responses['503'].$ref, '#/components/responses/TemporarilyUnavailable', path);
+  }
+  const { headers } = spec.components.responses.TemporarilyUnavailable;
+  assert.equal(headers['Cache-Control'].schema.const, 'no-store');
+  assert.ok(headers['Retry-After']);
 });

@@ -16,7 +16,7 @@ Returns API version, record counts, and endpoint discovery.
 ### Search
 `GET /api/v1/search?q=creatine`
 
-Searches reviewed ingredient evidence and educational guides.
+Searches reviewed ingredient evidence and educational guides. A successful search with no matches returns HTTP 200 with an empty results list. Invalid queries return HTTP 400. Use 2 to 120 characters with at least two letters or digits.
 
 ### Products
 `GET /api/v1/products`
@@ -34,7 +34,7 @@ Returns the reviewed ingredient evidence index.
 
 `GET /api/v1/ingredients/{slug}`
 
-Returns evidence posture, summary, studied context, safety context, product-directness notes, an empty products list, and sources.
+Returns evidence posture, summary, studied context, safety context, product-directness notes, an empty products list, and sources. The optional `last_reviewed_at` field reflects an individual review. A missing ingredient returns HTTP 404 when the catalog is available.
 
 ## OpenAPI
 
@@ -51,7 +51,9 @@ The OpenAPI 3.1 contract is intended for developers and future tool/MCP integrat
 
 ## CORS and caching
 
-The API allows cross-origin read access for GET/HEAD requests and uses short public caching.
+The API allows cross-origin read access for GET/HEAD requests and uses short public caching for successful reads.
+
+If the ingredient catalog cannot load, the API uses its last good copy when available. Without one, the API index, search, ingredient list and ingredient detail return HTTP 503. Wait for the number of seconds in `Retry-After` before retrying. Both HTTP 400 and HTTP 503 responses use `Cache-Control: no-store`.
 
 ## Plugin preparation
 

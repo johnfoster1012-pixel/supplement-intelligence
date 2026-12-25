@@ -670,12 +670,23 @@ var f=document.getElementById('si-search'),i=document.getElementById('si-q'),o=d
 if(!f||!window.fetch)return;
 function notice(t){var p=document.createElement('p');p.className='si-small';p.textContent=t;o.appendChild(p);}
 function add(t){o.textContent='';notice(t);}
-f.addEventListener('submit',function(e){
-e.preventDefault();var q=i.value.trim();
-if(q.length<2){add('Type at least two letters.');return;}
+var latest=0;
+var invalid='Enter 2 to 120 characters, including at least two letters or numbers.';
+var unavailable='Search is unavailable right now. Browse the ingredient list instead.';
+i.oninput=function(){latest++;o.textContent='';};
+f.addEventListener('submit',async function(e){
+e.preventDefault();var q=i.value.trim(),id=++latest;
+if(q.length<2||q.length>120){add(invalid);return;}
 add('Searching...');
-fetch('/api/v1/search?q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(d){
-var rs=(d&&d.results)||[];o.textContent='';
+try {
+var r=await fetch('/api/v1/search?q='+encodeURIComponent(q));
+if(id!==latest)return;
+if(r.status===400){add(invalid);return;}
+if(!r.ok){add(unavailable);return;}
+var d=await r.json();
+if(id!==latest)return;
+if(!d||!Array.isArray(d.results)){add(unavailable);return;}
+var rs=d.results;o.textContent='';
 if(!rs.length){add('No matches for "'+q+'". Try an ingredient name such as magnesium or ashwagandha.');return;}
 var ul=document.createElement('ul');ul.className='si-results';
 rs.slice(0,12).forEach(function(x){
@@ -692,7 +703,7 @@ s.className='si-home-kind';s.textContent=x.type==='guide'?'Guide':'Ingredient re
 li.appendChild(s);li.appendChild(a);ul.appendChild(li);});
 o.appendChild(ul);
 if(rs.length>12)notice('Showing 12 of '+rs.length+' matches. Try a more specific term.');
-}).catch(function(){add('Search is unavailable right now. Browse the ingredient list instead.');});
+} catch(err){if(id===latest)add(unavailable);}
 });})();</script>`;
 
   const html = `<!doctype html>
@@ -847,7 +858,7 @@ async function handleIngredientPage(slug) {
     // Expanded pages can set their own search title and description in the data record.
     options.title = x.page_title || `${x.name} Evidence Review: Uses, Safety & Sources | Supplement Intelligence`;
     options.description = x.page_description || truncateText(`${x.name} evidence review: ${x.posture}`, 158);
-    const reviewed = x.last_reviewed_at || data.generated_at || null;
+    const reviewed = x.last_reviewed_at || null;
     if (reviewed) {
       options.afterH1 = `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(reviewed))} · <a href="/how-we-grade-evidence">How we grade evidence</a></p>`;
     } else if (byline) {
@@ -955,10 +966,19 @@ async function getIngredientData() {
   const now = Date.now();
   if (cache.ingredientData && (now - cache.ts) < CACHE_TTL) return cache.ingredientData;
   try {
-    const res = await fetch(contentUrl('ingredient-evidence.json'), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 3600 } });
+    const res = await fetch(contentUrl('ingredient-evidence.json'), {
+      headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' },
+      cf: { cacheTtlByStatus: { '200-299': 3600, '300-599': -1 } },
+    });
     if (res.ok) {
       const json = await res.json();
-      for (const row of Object.values(json.ingredients)) {
+      // A partial snapshot must not turn known ingredients into 404s or replace a good cache.
+      const records = json?.ingredients;
+      if (!records || Array.isArray(records) || typeof records !== 'object') return cache.ingredientData;
+      for (const slug of VALID_INGREDIENT_SLUGS) {
+        if (!records[slug]?.name || !records[slug].posture) return cache.ingredientData;
+      }
+      for (const row of Object.values(records)) {
         if (row.products?.some(slug => PAUSED_PRODUCTS.has(slug))) row.product_directness = PAUSED_DIRECTNESS;
         row.products = [];
       }
@@ -991,7 +1011,9 @@ function apiOptions() {
 }
 
 function jsonResponse(payload, status = 200) {
-  return new Response(JSON.stringify(payload, null, 2), { status, headers: apiHeaders() });
+  const extra = status === 503 ? { 'Cache-Control': 'no-store', 'Retry-After': '60' }
+    : status === 400 ? { 'Cache-Control': 'no-store' } : {};
+  return new Response(JSON.stringify(payload, null, 2), { status, headers: apiHeaders(extra) });
 }
 
 function apiMethodAllowed(request) {
@@ -1001,12 +1023,13 @@ function apiMethodAllowed(request) {
 async function handleApiIndex(request) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
   const ingredientData = await getIngredientData();
+  if (!ingredientData) return jsonResponse({ error: 'Ingredient evidence unavailable' }, 503);
   return jsonResponse({
     name: 'Supplement Intelligence API',
     version: 'v1',
     status: 'verification-first',
     products: 0,
-    ingredients: ingredientData ? Object.keys(ingredientData.ingredients || {}).length : null,
+    ingredients: Object.keys(ingredientData.ingredients).length,
     endpoints: {
       products: '/api/v1/products',
       product: '/api/v1/products/{slug}',
@@ -1052,6 +1075,11 @@ const SITE_SEARCH_QUERY_ALIASES = new Map([
   ['better sleep', 'sleep'],
   ['trouble sleeping', 'sleep'],
   ['sleep support', 'sleep'],
+  ['vitamin d3', 'vitamin d'],
+  ['d3', 'vitamin d'],
+  ['cholecalciferol', 'vitamin d'],
+  ['magnesium for sleep', 'magnesium glycinate vs citrate'],
+  ['magnesium sleep', 'magnesium glycinate vs citrate'],
 ]);
 
 function siteSearchRank(query, identities, context) {
@@ -1061,8 +1089,10 @@ function siteSearchRank(query, identities, context) {
   if (normalizedNames.some(name => phrase(name, query))) return 3;
   const terms = query.split(' ');
   if (terms.length > 1 && normalizedNames.some(name => terms.every(term => phrase(name, term)))) return 2;
-  if (normalizedNames.some(name => name.includes(query))) return 2;
-  return context.some(text => normalizeSiteSearch(text).includes(query)) ? 1 : 0;
+  // Keep short prefixes such as "mag" without matching "NAC" inside "echinacea".
+  const partial = text => query.length > 3 ? text.includes(query) : (' ' + text).includes(' ' + query);
+  if (normalizedNames.some(partial)) return 2;
+  return context.some(text => partial(normalizeSiteSearch(text))) ? 1 : 0;
 }
 
 function siteSearchGuides() {
@@ -1090,7 +1120,8 @@ async function handleApiSearch(request, url) {
   }
   const q = SITE_SEARCH_QUERY_ALIASES.get(key) || key;
   const ingredientData = await getIngredientData();
-  const ingredients = Object.entries((ingredientData && ingredientData.ingredients) || {}).map(([slug, x]) => ({
+  if (!ingredientData) return jsonResponse({ error: 'Search catalog temporarily unavailable' }, 503);
+  const ingredients = Object.entries(ingredientData.ingredients).map(([slug, x]) => ({
     result: {
       type: 'ingredient', slug, name: x.name, canonical_url: SITE_ORIGIN + '/ingredients/' + slug,
       evidence_posture: x.posture,
@@ -1112,7 +1143,8 @@ async function handleApiSearch(request, url) {
 async function handleApiIngredient(request, slug) {
   if (!apiMethodAllowed(request)) return jsonResponse({ error: 'Method Not Allowed' }, 405);
   const data = await getIngredientData();
-  const x = data && data.ingredients ? data.ingredients[slug] : null;
+  if (!data) return jsonResponse({ error: 'Ingredient evidence unavailable' }, 503);
+  const x = data.ingredients[slug];
   if (!x) return jsonResponse({ error: 'Ingredient not found' }, 404);
   return jsonResponse({
     slug,
