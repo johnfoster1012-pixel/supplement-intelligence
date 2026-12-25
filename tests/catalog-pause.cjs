@@ -38,22 +38,17 @@ async function audit(source=read('worker.js'), file=read) {
 
   const sitemap = await expect('/sitemap.xml', 200);
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-  assert.equal(paths.length, 68);
-  assert.equal(new Set(paths).size, 68);
+  assert.equal(paths.length, 70);
+  assert.equal(new Set(paths).size, 70);
   assert.ok(!paths.some(path => path.startsWith('/products')));
   const disclosure = 'John Foster is an affiliate of several companies, including Zilara and Orygn. This site has no affiliate links.';
   for (const path of [...paths, '/ingredients', '/articles', '/disclaimer']) {
     const body = await expect(path, 200);
-    // Allow only the newsletter's conditional policy, never referral links or credit.
-    let checkedBody = body;
     if (path === '/newsletter') {
-      const intro = 'Any sponsor or referral link is labeled and never changes a grade.';
-      const answer = 'If an issue ever includes a sponsor or referral link, it will be labeled, and it will not change any grade.';
-      assert.ok(body.includes(intro), path);
+      const answer = 'No. Grades come from the studies. Issues carry no store or affiliate links. If an issue ever has a sponsor, it will be labeled, and it will not change any grade.';
       assert.equal(body.split(answer).length - 1, 2, path); // visible FAQ and FAQPage
-      checkedBody = body.replace(intro, '').replaceAll(answer, '');
     }
-    assert.doesNotMatch(checkedBody, /href=["'](?:https?:\/\/(?:www\.)?supplement-intelligence\.com)?\/(?:products|go|formulary)(?:[/?#"' ]|$)|rel="sponsored|referral credit|referral links?|si-products-module|affiliate_click/i, path);
+    assert.doesNotMatch(body, /href=["'](?:https?:\/\/(?:www\.)?supplement-intelligence\.com)?\/(?:products|go|formulary)(?:[/?#"' ]|$)|rel="sponsored|referral credit|referral links?|si-products-module|affiliate_click/i, path);
     assert.doesNotMatch(body, /(?:[?&](?:refid|affiliate|site|aff|ref)=|\.orygn\.co\/)/i, path);
     if (['/about', '/authors/john-foster'].includes(path)) assert.ok(body.includes(disclosure), path);
     if (path === '/privacy') {

@@ -309,7 +309,7 @@ a{color:#a8532f}
 
 const SITE_HEADER = '<header class="si-header"><div class="si-inner"><a class="si-logo" href="/">Supplement<span>Intelligence</span></a><nav aria-label="Main"><a href="/glp-1">GLP-1</a><a href="/ingredients">Ingredient evidence</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a></nav></div></header>';
 
-const SITE_FOOTER = '<footer class="si-footer"><nav aria-label="Footer"><a href="/glp-1">GLP-1 guides</a><a href="/peptides">Peptides</a><a href="/ingredients">Ingredient evidence</a><a href="/references">Research status</a><a href="/newsletter">Newsletter</a><a href="/about">About</a><a href="/support">Support</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/api/v1">API</a></nav><p><strong>Graded Claims:</strong> a free weekly email. <a href="https://supplementintel.beehiiv.com/subscribe" rel="noopener">Subscribe</a></p><p><a href="https://x.com/supplementintel" rel="me noopener">Supplement Intelligence on X</a></p><p>John Foster, who runs this site, is an <a href="/about">affiliate</a> of several supplement companies, including Zilara and Orygn. This site has no affiliate links.</p><p>For informational purposes only; not individualized medical advice.</p></footer>';
+const SITE_FOOTER = '<footer class="si-footer"><nav aria-label="Footer"><a href="/glp-1">GLP-1 guides</a><a href="/peptides">Peptides</a><a href="/ingredients">Ingredient evidence</a><a href="/references">Research status</a><a href="/how-we-grade-evidence">How we grade</a><a href="/corrections">Corrections</a><a href="/newsletter">Newsletter</a><a href="/about">About</a><a href="/support">Support</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/api/v1">API</a></nav><p><strong>Graded Claims:</strong> a free weekly email. <a href="https://supplementintel.beehiiv.com/subscribe" rel="noopener">Subscribe</a></p><p><a href="https://x.com/supplementintel" rel="me noopener">Supplement Intelligence on X</a></p><p>John Foster, who runs this site, is an <a href="/about">affiliate</a> of several supplement companies, including Zilara and Orygn. This site has no affiliate links.</p><p>For informational purposes only; not individualized medical advice.</p></footer>';
 
 let cache = { ingredientData: null, ts: 0 };
 const CACHE_TTL = 3600000;
@@ -451,6 +451,10 @@ async function route(request, url, path) {
   if (path === '/newsletter') return proxyHtml('site/newsletter.html', { path: '/newsletter' });
   if (path === '/references.html') return redirect(url, '/references');
   if (path === '/references') return proxyHtml('site/references.html', { path: '/references' });
+  if (path === '/how-we-grade-evidence.html') return redirect(url, '/how-we-grade-evidence');
+  if (path === '/how-we-grade-evidence') return proxyHtml('site/how-we-grade-evidence.html', { path, breadcrumbs: [['How we grade evidence', path]] });
+  if (path === '/corrections.html') return redirect(url, '/corrections');
+  if (path === '/corrections') return proxyHtml('site/corrections.html', { path, breadcrumbs: [['Corrections', path]] });
   if (path === '/disclaimer.html') return redirect(url, '/disclaimer');
   if (path === '/disclaimer') return proxyHtml('site/disclaimer.html', { path: '/disclaimer' });
   if (path === '/privacy.html') return redirect(url, '/privacy');
@@ -741,7 +745,7 @@ async function handleGuide(path, guide, section = ['GLP-1', '/glp-1']) {
   if (aligned.articleId) page.mainEntity = { '@id': aligned.articleId };
   const options = {
     path, ogType: 'article', breadcrumbs, image: guide.image,
-    afterH1: `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(guide.reviewed))} · <a href="/references">How evidence is reviewed</a></p>`,
+    afterH1: `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(guide.reviewed))} · <a href="/how-we-grade-evidence">How we grade evidence</a></p>`,
     jsonLd: [page]
   };
   return new Response(decorate(raw.body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
@@ -762,9 +766,9 @@ async function handleIngredientPage(slug) {
     options.description = x.page_description || truncateText(`${x.name} evidence review: ${x.posture}`, 158);
     const reviewed = x.last_reviewed_at || data.generated_at || null;
     if (reviewed) {
-      options.afterH1 = `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(reviewed))} · <a href="/references">How evidence is reviewed</a></p>`;
+      options.afterH1 = `<p class="si-meta">${byline}Last reviewed ${escapeHtml(formatLongDate(reviewed))} · <a href="/how-we-grade-evidence">How we grade evidence</a></p>`;
     } else if (byline) {
-      options.afterH1 = `<p class="si-meta">${byline}<a href="/references">How evidence is reviewed</a></p>`;
+      options.afterH1 = `<p class="si-meta">${byline}<a href="/how-we-grade-evidence">How we grade evidence</a></p>`;
     }
     const guideLinks = INGREDIENT_GUIDE_LINKS.get(slug) || [];
     if (guideLinks.length) {
