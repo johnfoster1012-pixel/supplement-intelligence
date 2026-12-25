@@ -225,6 +225,86 @@ const INGREDIENT_GUIDE_LINKS = new Map([
   ['magnesium', [['Vitamins on GLP-1 drugs', '/glp-1'], ['Magnesium glycinate vs citrate', '/ingredients/magnesium-glycinate-vs-citrate'], ['Magnesium L-threonate vs glycinate', '/ingredients/magnesium-l-threonate-vs-glycinate']]],
 ]);
 
+const RELATED_INGREDIENTS = new Map(Object.entries({
+  'creatine-monohydrate': ['caffeine', 'l-citrulline', 'l-arginine'],
+  'caffeine': ['l-theanine', 'creatine-monohydrate', 'panax-ginseng'],
+  'l-theanine': ['caffeine', 'lemon-balm', 'valerian'],
+  'l-arginine': ['l-citrulline', 'creatine-monohydrate', 'caffeine'],
+  'l-citrulline': ['l-arginine', 'creatine-monohydrate', 'caffeine'],
+  'panax-ginseng': ['ashwagandha', 'caffeine', 'coenzyme-q10'],
+  'coenzyme-q10': ['alpha-lipoic-acid', 'omega-3', 'resveratrol'],
+  'glucosamine': ['msm', 'collagen-peptides', 'curcumin'],
+  'msm': ['glucosamine', 'collagen-peptides', 'curcumin'],
+  'collagen-peptides': ['glucosamine', 'vitamin-c', 'msm'],
+  'curcumin': ['glucosamine', 'resveratrol', 'black-seed-oil'],
+  'vitamin-c': ['zinc', 'vitamin-d', 'echinacea'],
+  'vitamin-d': ['magnesium', 'vitamin-c', 'zinc'],
+  'zinc': ['vitamin-c', 'echinacea', 'magnesium'],
+  'magnesium': ['vitamin-d', 'zinc', 'l-theanine'],
+  'omega-3': ['coenzyme-q10', 'vitamin-d', 'spirulina'],
+  'glutathione': ['alpha-lipoic-acid', 'milk-thistle', 'vitamin-c'],
+  'alpha-lipoic-acid': ['glutathione', 'coenzyme-q10', 'berberine'],
+  'resveratrol': ['curcumin', 'coenzyme-q10', 'glutathione'],
+  'echinacea': ['zinc', 'vitamin-c', 'panax-ginseng'],
+  'milk-thistle': ['glutathione', 'curcumin', 'dandelion'],
+  'lemon-balm': ['valerian', 'l-theanine', 'ashwagandha'],
+  'valerian': ['lemon-balm', 'l-theanine', 'magnesium'],
+  'ashwagandha': ['panax-ginseng', 'l-theanine', 'valerian'],
+  'dandelion': ['horsetail', 'uva-ursi', 'milk-thistle'],
+  'uva-ursi': ['horsetail', 'dandelion', 'hibiscus'],
+  'horsetail': ['dandelion', 'uva-ursi', 'hibiscus'],
+  'hibiscus': ['horsetail', 'moringa', 'nopal'],
+  'senna': ['probiotics', 'dandelion', 'black-walnut-hull'],
+  'black-walnut-hull': ['senna', 'fulvic-acid', 'black-seed-oil'],
+  'fulvic-acid': ['spirulina', 'moringa', 'black-walnut-hull'],
+  'spirulina': ['moringa', 'fulvic-acid', 'nopal'],
+  'moringa': ['spirulina', 'nopal', 'berberine'],
+  'nopal': ['moringa', 'berberine', 'hibiscus'],
+  'black-seed-oil': ['berberine', 'curcumin', 'fulvic-acid'],
+  'berberine': ['alpha-lipoic-acid', 'nopal', 'black-seed-oil'],
+  'probiotics': ['senna', 'berberine', 'vitamin-d'],
+}));
+
+const INGREDIENT_LINK_LABELS = new Map(Object.entries({
+  'creatine-monohydrate': 'Creatine monohydrate',
+  'caffeine': 'Caffeine',
+  'l-theanine': 'L-theanine',
+  'l-arginine': 'L-arginine',
+  'l-citrulline': 'L-citrulline',
+  'panax-ginseng': 'Panax ginseng',
+  'coenzyme-q10': 'CoQ10',
+  'glucosamine': 'Glucosamine',
+  'msm': 'MSM',
+  'collagen-peptides': 'Collagen peptides',
+  'curcumin': 'Turmeric and curcumin',
+  'vitamin-c': 'Vitamin C',
+  'vitamin-d': 'Vitamin D',
+  'zinc': 'Zinc',
+  'magnesium': 'Magnesium',
+  'omega-3': 'Omega-3',
+  'glutathione': 'Glutathione',
+  'alpha-lipoic-acid': 'Alpha-lipoic acid',
+  'resveratrol': 'Resveratrol',
+  'echinacea': 'Echinacea',
+  'milk-thistle': 'Milk thistle',
+  'lemon-balm': 'Lemon balm',
+  'valerian': 'Valerian',
+  'ashwagandha': 'Ashwagandha',
+  'dandelion': 'Dandelion',
+  'uva-ursi': 'Uva ursi',
+  'horsetail': 'Horsetail',
+  'hibiscus': 'Hibiscus',
+  'senna': 'Senna',
+  'black-walnut-hull': 'Black walnut hull',
+  'fulvic-acid': 'Fulvic acid',
+  'spirulina': 'Spirulina',
+  'moringa': 'Moringa',
+  'nopal': 'Nopal',
+  'black-seed-oil': 'Black seed oil',
+  'berberine': 'Berberine',
+  'probiotics': 'Probiotics',
+}));
+
 // Retired study-database pages (fabricated topics).
 const DATABASE_REDIRECTS = new Map([
   ['berberine-studies', '/ingredients/berberine'],
@@ -795,6 +875,13 @@ async function handleIngredientPage(slug) {
   let body = raw.body;
   if (!x || x.product_directness === PAUSED_DIRECTNESS) {
     body = body.replace(/<h2>Product directness<\/h2>\s*<p>[\s\S]*?<\/p>/i, '');
+  }
+  const related = RELATED_INGREDIENTS.get(slug);
+  if (related) {
+    const links = related.map(target =>
+      `<a href="/ingredients/${target}">${escapeHtml(INGREDIENT_LINK_LABELS.get(target))}</a>`
+    ).join(' · ');
+    body = body.replace(/<\/body>/i, () => `<p class="si-meta">Related ingredient pages: ${links}</p></body>`);
   }
   return new Response(decorate(body, options), { status: 200, headers: htmlHeaders({ 'X-Powered-By': VERSION }) });
 }

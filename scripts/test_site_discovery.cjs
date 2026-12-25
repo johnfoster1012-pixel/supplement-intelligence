@@ -78,6 +78,33 @@ test('GLP-1 directory and label report link only to approved sites and show no p
   }
 });
 
+test('each ingredient page and comparison guide has main-content links from two other sitemap pages', async () => {
+  const page = await openWorker();
+  const sitemap = await (await page('/sitemap.xml')).text();
+  const paths = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => new URL(m[1]).pathname);
+  assert.ok(paths.includes('/') && paths.includes('/ingredients'));
+  const inbound = new Map(paths.filter(path => /^\/ingredients\/[^/]+$/.test(path))
+    .map(path => [path, new Set()]));
+  assert.equal(inbound.size, 41); // 37 ingredients and four comparison guides
+
+  for (const source of paths) {
+    const response = await page(source);
+    assert.equal(response.status, 200, source);
+    const main = (await response.text()).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    assert.ok(main, source);
+    const content = main[1].replace(/<(script|style|header|footer)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    for (const href of hrefs(content)) {
+      const target = new URL(href, apex + source);
+      if (target.origin === apex && target.pathname !== source) {
+        inbound.get(target.pathname)?.add(source);
+      }
+    }
+  }
+  for (const [target, sources] of inbound) {
+    assert.ok(sources.size >= 2, target + ' linked from: ' + [...sources].join(', '));
+  }
+});
+
 test('every sitemap page shows the affiliation disclosure once in the footer with a link to About', async () => {
   const page = await openWorker();
   const sitemap = await (await page('/sitemap.xml')).text();

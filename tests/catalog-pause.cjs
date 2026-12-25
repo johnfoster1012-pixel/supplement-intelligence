@@ -38,11 +38,11 @@ async function audit(source=read('worker.js'), file=read) {
 
   const sitemap = await expect('/sitemap.xml', 200);
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
-  assert.equal(paths.length, 72);
-  assert.equal(new Set(paths).size, 72);
+  assert.equal(paths.length, 73);
+  assert.equal(new Set(paths).size, 73);
   assert.ok(!paths.some(path => path.startsWith('/products')));
   const disclosure = 'John Foster is an affiliate of several companies, including Zilara and Orygn. This site has no affiliate links.';
-  for (const path of [...paths, '/ingredients', '/articles', '/disclaimer']) {
+  for (const path of [...paths, '/articles', '/disclaimer']) {
     const body = await expect(path, 200);
     if (path === '/newsletter') {
       const answer = 'No. Grades come from the studies. Issues carry no store or affiliate links. If an issue ever has a sponsor, it will be labeled, and it will not change any grade.';
