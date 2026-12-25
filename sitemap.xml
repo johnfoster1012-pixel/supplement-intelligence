@@ -12,13 +12,23 @@
   </url>
   <url>
     <loc>https://supplement-intelligence.com/about</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://supplement-intelligence.com/references</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://supplement-intelligence.com/how-we-grade-evidence</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://supplement-intelligence.com/corrections</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://supplement-intelligence.com/ingredients/creatine-monohydrate</loc>
@@ -337,7 +347,7 @@
   </url>
   <url>
     <loc>https://supplement-intelligence.com/newsletter</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.6</priority>
   </url>
 </urlset>
