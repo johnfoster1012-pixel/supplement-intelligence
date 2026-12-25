@@ -8,6 +8,7 @@ import pluginManifest from "../../plugin-package/plugin.json";
 import registryManifest from "../../server.json";
 import packageManifest from "../package.json";
 import worker from "../src/index";
+import { search as discover } from "../src/search";
 import { checkClaim, compareLabel, labelInput, studies } from "../src/verify";
 
 // Check nested text for withheld study amounts while allowing mg/dL concentrations.
@@ -39,6 +40,22 @@ test("reviewed study records retain endpoint units, populations and unknown mass
       assert.doesNotMatch(JSON.stringify(study), studyDose);
     }
   }
+});
+
+test("discovery ranks identities before prefixes and topics, and rejects short or embedded fragments", () => {
+  const catalog = {
+    topic: { name: "Other", summary: "Example topic" },
+    prefix: { name: "Examplelong" },
+    exact: { name: "Example" },
+  };
+  assert.deepEqual(
+    discover("example", catalog).map(({ slug, match_kind }) => [slug, match_kind]),
+    [["exact", "identity"], ["prefix", "partial_identity"], ["topic", "topic"]],
+  );
+  for (const fragment of ["exa", "ampl", "exam lon"]) {
+    assert.deepEqual(discover(fragment, catalog), [], fragment);
+  }
+  assert.deepEqual(discover("root", { herb: { name: "Rooted" } }), []);
 });
 
 test("worker MCP transport: discovery, retrieval, claim, label and guide responses", async () => {
@@ -106,6 +123,27 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
     );
     assert.deepEqual(await search("unreviewed imaginary compound"), []);
     assert.deepEqual(await search("palatial"), []);
+    for (const [query, slug, kind] of [
+      ["magnes", "magnesium", "partial_identity"],
+      ["creat", "creatine-monohydrate", "partial_identity"],
+      ["berb", "berberine", "partial_identity"],
+      ["vitamin D3", "vitamin-d", "related_form"],
+      ["d3", "vitamin-d", "related_form"],
+    ]) {
+      const [first] = await search(query);
+      assert.equal(first?.slug, slug, query);
+      assert.equal(first.match_kind, kind, query);
+    }
+    const partialClaim = await call("check_supplement_claim", {
+      claim: "Lowers HbA1c", ingredient: "berb", outcome: "HbA1c",
+    });
+    assert.equal(partialClaim.status, "needs_clarification");
+    assert.equal(partialClaim.grade, null);
+    assert.ok(!(partialClaim.reviewed_studies ?? []).length);
+    const partialLabel = await call("compare_supplement_label", {
+      ingredients: [{ name: "berb" }],
+    });
+    assert.equal(partialLabel.rows[0].status, "not_in_catalog");
     const c = await call("check_supplement_claim", {
       claim: "Lowers cortisol by 30%",
       ingredient: "ashwagandha",
@@ -369,6 +407,9 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
           x.content_type === "educational_guide",
       ),
     );
+    const limitedGuides = await call("find_educational_guides", { query: "magnesium glycinate vs citrate" });
+    assert.equal(limitedGuides.scope, "published GLP-1 educational guides only");
+    assert.deepEqual(limitedGuides.results, []);
     assert.equal(
       (
         await client.callTool({
