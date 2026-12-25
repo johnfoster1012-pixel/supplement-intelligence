@@ -194,6 +194,8 @@ const GLP1_GUIDES = new Map([
   ['oral-glp-1', { file: 'glp-1/oral-glp-1.html', name: 'Oral GLP-1 pills', reviewed: '2026-12-24' }],
   ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster', safety: true }],
   ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-24' }],
+  ['supplement-directory', { file: 'glp-1/supplement-directory.html', name: 'GLP-1 supplement directory', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
+  ['supplement-label-report', { file: 'glp-1/supplement-label-report.html', name: 'GLP-1 supplement label report', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
   ['stopping', { file: 'glp-1/stopping.html', name: 'Stopping a GLP-1', reviewed: '2026-12-24', safety: true }],
 ]);
 
@@ -553,6 +555,7 @@ const HOME_GUIDES = [
   ['/glp-1/tirzepatide-side-effects', 'GLP-1 guide', 'Zepbound (tirzepatide) side effects', 'Nausea, hair loss, fatigue and label warnings, with the rates from the trials and how long they last.'],
   ['/glp-1/retatrutide-side-effects', 'GLP-1 guide', 'Retatrutide side effects', 'Nausea, dysesthesia and low blood pressure in the TRIUMPH trials, with rates versus placebo. Not approved.'],
   ['/glp-1/glp-1-supplements', 'GLP-1 guide', 'Do GLP-1 supplements work?', 'Patches, drops and "natural GLP-1" boosters checked against the trials, ingredient by ingredient.'],
+  ['/glp-1/supplement-directory', 'Label directory', 'GLP-1 supplement directory', 'What 32 GLP-1 booster labels list, ingredient by ingredient, and which ones hide amounts.'],
   ['/glp-1', 'GLP-1 guide', 'Vitamins on GLP-1 drugs', 'What the evidence shows for protein, creatine, fiber, magnesium and biotin if you take semaglutide or tirzepatide.'],
   ['/glp-1/semaglutide-with-b12', 'GLP-1 guide', 'Semaglutide with B12', 'It is a compounded product, not an approved drug. Does the added B12 do anything?'],
   ['/glp-1/berberine-vs-ozempic', 'GLP-1 guide', 'Berberine vs Ozempic', 'Is berberine "nature\'s Ozempic"? What separate trials show for weight and blood sugar.'],

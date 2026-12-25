@@ -57,6 +57,27 @@ function hrefs(html) {
                     ([, href]) => href.replaceAll('&amp;', '&'));
 }
 
+test('GLP-1 directory and label report link only to approved sites and show no prices', async () => {
+  const page = await openWorker();
+  const allowed = new Set([
+    'supplement-intelligence.com', 'dsld.od.nih.gov', 'nccih.nih.gov',
+    'pubmed.ncbi.nlm.nih.gov', 'ijclinicaltrials.com', 'supplementintel.beehiiv.com', 'x.com',
+  ]);
+  for (const path of ['/glp-1/supplement-directory', '/glp-1/supplement-label-report']) {
+    const response = await page(path);
+    assert.equal(response.status, 200, path);
+    const html = (await response.text()).replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    const links = html.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi);
+    for (const [, double, single, bare] of links) {
+      const url = new URL(double ?? single ?? bare, apex + path);
+      assert.ok(['https:', 'http:'].includes(url.protocol) && allowed.has(url.hostname.replace(/^www\./, '')),
+        path + ' links to ' + url.href);
+    }
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/&(?:nbsp|#160);/gi, ' ');
+    assert.doesNotMatch(text, /(?:[$€£¥]|&(?:dollar|#0*36|#x0*24);|\bUSD)\s*\d|\d\s*(?:USD|dollars?|cents?)\b/i, path);
+  }
+});
+
 test('every sitemap page shows the affiliation disclosure once in the footer with a link to About', async () => {
   const page = await openWorker();
   const sitemap = await (await page('/sitemap.xml')).text();

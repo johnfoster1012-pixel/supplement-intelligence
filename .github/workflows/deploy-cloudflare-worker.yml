@@ -179,7 +179,7 @@ jobs:
           curl -fsS --max-time 20 "$site/api/v1/search?q=paracleanse" |
             python3 -c 'import json,sys; assert json.load(sys.stdin)["results"] == []'
           curl -fsS --max-time 20 "$site/sitemap.xml" |
-            python3 -c 'import sys,xml.etree.ElementTree as ET; urls=ET.parse(sys.stdin).findall(".//{*}loc"); assert len(urls)==70 and all("/products" not in url.text for url in urls)'
+            python3 -c 'import sys,xml.etree.ElementTree as ET; urls=ET.parse(sys.stdin).findall(".//{*}loc"); assert len(urls)==72 and all("/products" not in url.text for url in urls)'
           for path in / /glp-1/glp-1-supplements /ingredients/black-seed-oil /about /authors/john-foster; do
             html=$(curl -fsS --max-time 20 "$site$path")
             if grep -Eiq 'href="/(go/|products)|referral credit|si-products-module' <<< "$html"; then exit 1; fi
