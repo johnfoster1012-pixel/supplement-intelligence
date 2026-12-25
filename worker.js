@@ -196,7 +196,7 @@ const GLP1_GUIDES = new Map([
   ['tirzepatide-side-effects', { file: 'glp-1/tirzepatide-side-effects.html', name: 'Tirzepatide side effects', reviewed: '2026-12-24', published: '2026-11-11', author: 'john-foster', safety: true }],
   ['tirzepatide-vs-semaglutide', { file: 'glp-1/tirzepatide-vs-semaglutide.html', name: 'Tirzepatide vs semaglutide', reviewed: '2026-12-25' }],
   ['supplement-directory', { file: 'glp-1/supplement-directory.html', name: 'GLP-1 supplement directory', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
-  ['supplement-label-report', { file: 'glp-1/supplement-label-report.html', name: 'GLP-1 supplement label report', reviewed: '2026-12-24', published: '2026-12-24', author: 'john-foster' }],
+  ['supplement-label-report', { file: 'glp-1/supplement-label-report.html', name: 'GLP-1 supplement label report', reviewed: '2026-12-25', published: '2026-12-24', author: 'john-foster' }],
   ['stopping', { file: 'glp-1/stopping.html', name: 'Stopping a GLP-1', reviewed: '2026-12-24', safety: true }],
 ]);
 
