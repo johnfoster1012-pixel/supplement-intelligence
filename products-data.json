@@ -5,1632 +5,198 @@
     "collagen": {
       "slug": "collagen",
       "name": "COLLAGEN COMPLEX",
-      "url": "/products/collagen",
-      "ingredients": "Hydrolyzed bovine collagen peptides (types I, II, III; grass-fed); hydrolyzed marine collagen peptides (fish); natural raspberry flavor; organic dehydrated beet powder; bone and connective-tissue broth powder; vitamin C; vitamin E; resveratrol; stevia; biotin; hyaluronic acid; astaxanthin; black pepper extract (95% piperine); nicotinamide adenine dinucleotide (NAD)",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/vitalage-collagen?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/vitalage-collagen",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "collagen-peptides",
-          "name": "Oral collagen peptides",
-          "url": "/ingredients/collagen-peptides",
-          "posture": "Human evidence is mixed and outcome-specific; skin findings are sensitive to study quality/funding, while knee osteoarthritis meta-analysis suggests symptom benefit."
-        },
-        {
-          "slug": "resveratrol",
-          "name": "Resveratrol",
-          "url": "/ingredients/resveratrol",
-          "posture": "Human evidence is heterogeneous and low-certainty for many cardiometabolic outcomes; anti-aging or longevity claims are not established."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        }
-      ]
+      "first_batch": true
     },
     "d-fenz-kids": {
       "slug": "d-fenz-kids",
       "name": "D-FENZ KIDS",
-      "url": "/products/d-fenz-kids",
-      "ingredients": "Inulin; natural lime flavor; vitamin C (ascorbic acid); stevia; magnesium L-threonate; niacin (niacinamide); zinc (zinc citrate); tetrahydrocurcumin (from Curcuma longa); vitamin D3 (cholecalciferol)",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/dfence-kids?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/dfence-kids",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        },
-        {
-          "slug": "zinc",
-          "name": "Zinc",
-          "url": "/ingredients/zinc",
-          "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements."
-        }
-      ]
+      "first_batch": true
     },
     "genius-shake-kids": {
       "slug": "genius-shake-kids",
       "name": "GENIUS SHAKE KIDS",
-      "url": "/products/genius-shake-kids",
-      "ingredients": "Allulose; whey protein isolate; coconut powder; inulin; cocoa powder; vitamin A; vitamin C; calcium; iron; spinach; carrot; red pitahaya; sweet potato; orange; banana; mango; noni; mangosteen; strawberry; maitake; shiitake; grape; blueberry; kiwi; vitamin E; niacin; pantothenic acid; omega-6; omega-3; vitamin B6; thiamin; folate; vitamin K; vitamin D3; biotin; vitamin B12",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/genius-shake?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/genius-shake",
-      "pageTitle": "Genius Shake Kids: All 36 Ingredients and the Research",
-      "pageDescription": "Genius Shake Kids lists 36 ingredients, from allulose and whey protein to fruit, vegetable and mushroom powders and added vitamins. See the full label.",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "omega-3",
-          "name": "Long-chain omega-3 fatty acids / fish oil",
-          "url": "/ingredients/omega-3",
-          "posture": "Established triglyceride-lowering effect at appropriate EPA/DHA doses; broader cardiovascular outcomes are context-dependent."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        }
-      ]
+      "first_batch": true
     },
     "lattekaffe": {
       "slug": "lattekaffe",
       "name": "LATTEKAFFE",
-      "url": "/products/lattekaffe",
-      "ingredients": "Instant roasted black coffee (Coffea arabica); Lion's Mane; Cordyceps; King Oyster; Reishi; Turkey Tail; Almond Mushroom; Chaga; Maitake; Shiitake; Antrodia; black pepper; biotin (vitamin B7); MCT oil; coconut cream",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/lattekaffe?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/lattekaffe",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        }
-      ]
+      "first_batch": true
     },
     "nourish-plus": {
       "slug": "nourish-plus",
-      "pageTitle": "Does Nourish Plus Work? 75 Ingredients",
-      "pageDescription": "Nourish Plus lists 75 ingredients. We have reviewed the human research on 14 of them. We have not reviewed trials of the product itself.",
       "name": "NOURISH PLUS",
-      "url": "/products/nourish-plus",
-      "ingredients": "Pea protein; rice protein; hemp protein; pumpkin-seed protein; coconut milk; MCT powder; cordyceps; mangosteen; shiitake; maca; ashwagandha; turkey tail; chaga; holy basil; ginger; beetroot; strawberry; mango; green apple; blueberry; noni; dragon fruit; banana; tomato; grape; camu camu; kale; goji berry; cherry; chlorella; moringa; spirulina; alpha-lipoic acid; resveratrol; maqui berry; broccoli; reishi; coenzyme Q10; quercetin; Lactobacillus plantarum; L. rhamnosus; L. casei; Bifidobacterium lactis; B. adolescentis; B. longum; berberine HCl; turmeric; spinach; green tea extract; bitter melon; protease; amylase; AFA algae; omega-3; vitamins A, C, D, E and K; thiamine; riboflavin; niacin; vitamin B6; folate; vitamin B12; biotin; pantothenic acid; calcium; iodine; magnesium; zinc; selenium; copper; manganese; chromium; cacao powder; chia powder; sunflower lecithin; stevia",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/nourish?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/nourish",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "alpha-lipoic-acid",
-          "name": "Alpha-lipoic acid (ALA)",
-          "url": "/ingredients/alpha-lipoic-acid",
-          "posture": "Some evidence for reducing sensory symptoms of diabetic peripheral neuropathy; evidence does not justify generic blood-sugar or weight-management claims."
-        },
-        {
-          "slug": "ashwagandha",
-          "name": "Ashwagandha (Withania somnifera)",
-          "url": "/ingredients/ashwagandha",
-          "posture": "Some evidence for stress and sleep, but preparation heterogeneity and study quality limit broad conclusions."
-        },
-        {
-          "slug": "berberine",
-          "name": "Berberine",
-          "url": "/ingredients/berberine",
-          "posture": "Supportive but heterogeneous evidence for glycemic and lipid outcomes in type 2 diabetes; weight-loss evidence is inconclusive."
-        },
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "coenzyme-q10",
-          "name": "Coenzyme Q10 (CoQ10)",
-          "url": "/ingredients/coenzyme-q10",
-          "posture": "Condition-specific evidence is mixed; recent meta-analyses suggest possible benefits in heart failure and statin-associated muscle symptoms, but certainty varies and broad energy or prevention claims are not established."
-        },
-        {
-          "slug": "omega-3",
-          "name": "Long-chain omega-3 fatty acids / fish oil",
-          "url": "/ingredients/omega-3",
-          "posture": "Established triglyceride-lowering effect at appropriate EPA/DHA doses; broader cardiovascular outcomes are context-dependent."
-        },
-        {
-          "slug": "probiotics",
-          "name": "Probiotics",
-          "url": "/ingredients/probiotics",
-          "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable."
-        },
-        {
-          "slug": "resveratrol",
-          "name": "Resveratrol",
-          "url": "/ingredients/resveratrol",
-          "posture": "Human evidence is heterogeneous and low-certainty for many cardiometabolic outcomes; anti-aging or longevity claims are not established."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        },
-        {
-          "slug": "zinc",
-          "name": "Zinc",
-          "url": "/ingredients/zinc",
-          "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "spirulina",
-          "name": "Spirulina (Arthrospira/Spirulina)",
-          "url": "/ingredients/spirulina",
-          "posture": "Some human evidence supports modest blood-pressure lowering in selected adults, but the trial base is limited and generic cardiometabolic claims remain uncertain."
-        },
-        {
-          "slug": "moringa",
-          "name": "Moringa (Moringa oleifera)",
-          "url": "/ingredients/moringa",
-          "posture": "Human cardiometabolic evidence is inconsistent and very low certainty overall; broad glucose, lipid, weight, or blood-pressure claims are not established."
-        }
-      ]
+      "first_batch": true
     },
     "performance-plus": {
       "slug": "performance-plus",
       "name": "PERFORMANCE PLUS",
-      "url": "/products/performance-plus",
-      "ingredients": "Magnesium glycinate; magnesium L-threonate; magnesium citrate; potassium citrate; sodium chloride; L-leucine; L-phenylalanine; L-lysine; L-threonine; L-valine; L-isoleucine; L-histidine; L-methionine; creatine monohydrate; myo-inositol; cherry pulp; guar gum; stevia",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/performance?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/performance",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "creatine-monohydrate",
-          "name": "Creatine monohydrate",
-          "url": "/ingredients/creatine-monohydrate",
-          "posture": "Strong evidence for specific sports-performance outcomes; product-level directness depends on dose."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        }
-      ]
+      "first_batch": true
     },
     "s-balance": {
       "slug": "s-balance",
       "name": "S-BALANCE",
-      "url": "/products/s-balance",
-      "ingredients": "Berberine (Berberis vulgaris); cranberry; fenugreek; alpha-lipoic acid (ALA); cinnamon bark extract; gelatin capsule; silica",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/s-balance?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/s-balance",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "alpha-lipoic-acid",
-          "name": "Alpha-lipoic acid (ALA)",
-          "url": "/ingredients/alpha-lipoic-acid",
-          "posture": "Some evidence for reducing sensory symptoms of diabetic peripheral neuropathy; evidence does not justify generic blood-sugar or weight-management claims."
-        },
-        {
-          "slug": "berberine",
-          "name": "Berberine",
-          "url": "/ingredients/berberine",
-          "posture": "Supportive but heterogeneous evidence for glycemic and lipid outcomes in type 2 diabetes; weight-loss evidence is inconclusive."
-        }
-      ]
+      "first_batch": true
     },
     "smartbiotics-kids": {
       "slug": "smartbiotics-kids",
       "name": "SMARTBIOTICS KIDS",
-      "url": "/products/smartbiotics-kids",
-      "ingredients": "Mango pulp; inulin; stevia; magnesium L-threonate; choline L-bitartrate; Lactobacillus rhamnosus GG; Bifidobacterium lactis Bl-04; L. gasseri; L. reuteri; L. casei; L. acidophilus; B. breve; B. longum; L. paracasei; B. infantis; Lion's Mane; amylase; lipase; protease; galactooligosaccharides",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/smartbiotics?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/smartbiotics",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "probiotics",
-          "name": "Probiotics",
-          "url": "/ingredients/probiotics",
-          "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable."
-        }
-      ]
+      "first_batch": true
     },
     "v-asculax": {
       "slug": "v-asculax",
       "name": "V-ASCULAX",
-      "url": "/products/v-asculax",
-      "ingredients": "Artichoke; rosemary; MSM (methylsulfonylmethane); horsetail; rue; witch hazel",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-asculax?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-asculax",
-      "pageTitle": "V-Asculax: Does It Work? 6 Ingredients",
-      "pageDescription": "V-Asculax lists 6 ingredients. We have reviewed the human research on 2 of them. We have not reviewed trials of the product itself.",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "msm",
-          "name": "Methylsulfonylmethane (MSM)",
-          "url": "/ingredients/msm",
-          "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain."
-        },
-        {
-          "slug": "horsetail",
-          "name": "Horsetail (Equisetum arvense)",
-          "url": "/ingredients/horsetail",
-          "posture": "Small human trials suggest diuretic and blood-pressure effects for standardized extracts, but the evidence base is limited and does not support broad or finished-product claims."
-        }
-      ]
+      "first_batch": true
     },
     "v-control": {
       "slug": "v-control",
       "name": "V-CONTROL",
-      "url": "/products/v-control",
-      "ingredients": "Lemon balm fruit extract; spirulina algae extract; acerola fruit powder; nopal leaf powder; silica",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "Ingredient-level evidence is now linked for lemon balm, spirulina, and nopal. Acerola and silica are not treated as separate reviewed efficacy topics here. Finished-product efficacy remains Under Review because doses, preparation matching, and direct product trials are not established.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-control?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-control",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "lemon-balm",
-          "name": "Lemon balm (Melissa officinalis)",
-          "url": "/ingredients/lemon-balm",
-          "posture": "Promising but heterogeneous human evidence for anxiety and depressive symptoms; preparation differences and a small trial base limit broad mood or sleep claims."
-        },
-        {
-          "slug": "spirulina",
-          "name": "Spirulina (Arthrospira/Spirulina)",
-          "url": "/ingredients/spirulina",
-          "posture": "Some human evidence supports modest blood-pressure lowering in selected adults, but the trial base is limited and generic cardiometabolic claims remain uncertain."
-        },
-        {
-          "slug": "nopal",
-          "name": "Nopal / prickly pear cactus (Opuntia ficus-indica)",
-          "url": "/ingredients/nopal",
-          "posture": "Limited and heterogeneous human evidence for selected metabolic and body-composition outcomes; a clinically established weight-loss effect has not been shown."
-        }
-      ]
+      "first_batch": true
     },
     "v-curcumax": {
       "slug": "v-curcumax",
       "name": "V-CURCUMAX",
-      "url": "/products/v-curcumax",
-      "ingredients": "Turmeric; MSM (methylsulfonylmethane); chondroitin; vitamin C; selenium",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-curcumax?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-curcumax",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "msm",
-          "name": "Methylsulfonylmethane (MSM)",
-          "url": "/ingredients/msm",
-          "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        }
-      ]
+      "first_batch": true
     },
     "v-daily": {
       "slug": "v-daily",
       "name": "V-DAILY",
-      "url": "/products/v-daily",
-      "ingredients": "Vitamins A, C, D3, E and K; thiamin; riboflavin; niacin; vitamin B6; folate (L-5-methyltetrahydrofolate); vitamin B12 (methylcobalamin); biotin; pantothenic acid; calcium; iron; magnesium; zinc; iodine; copper; chromium; potassium; fruits/greens/mushrooms blend (green apple, cherry, blueberry, broccoli, carrot, acerola, beet, spirulina, cauliflower sprout, chlorella, cordyceps, reishi, nettle, parsley, shiitake, pineapple, grape, tomato); amino acid blend; trace minerals; inositol; MSM; FOS; Lactobacillus acidophilus; Bacillus coagulans; amla bioflavonoids; beet root extract; coenzyme Q10; boron; inulin; lime flavoring; guar gum; citric acid; steviol glycosides; silicon dioxide",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-daily?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-daily",
-      "pageTitle": "V-DAILY All-in-One Multivitamin: Full Label and Research",
-      "pageDescription": "V-DAILY is an all-in-one multivitamin powder with 13 vitamins, 8 minerals, fruit and greens, mushrooms, probiotics and CoQ10. See what the research shows.",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "coenzyme-q10",
-          "name": "Coenzyme Q10 (CoQ10)",
-          "url": "/ingredients/coenzyme-q10",
-          "posture": "Condition-specific evidence is mixed; recent meta-analyses suggest possible benefits in heart failure and statin-associated muscle symptoms, but certainty varies and broad energy or prevention claims are not established."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "msm",
-          "name": "Methylsulfonylmethane (MSM)",
-          "url": "/ingredients/msm",
-          "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain."
-        },
-        {
-          "slug": "probiotics",
-          "name": "Probiotics",
-          "url": "/ingredients/probiotics",
-          "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        },
-        {
-          "slug": "zinc",
-          "name": "Zinc",
-          "url": "/ingredients/zinc",
-          "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements."
-        }
-      ]
+      "first_batch": true
     },
     "v-fortyflora": {
       "slug": "v-fortyflora",
       "name": "V-FORTYFLORA",
-      "url": "/products/v-fortyflora",
-      "ingredients": "Magnesium; lysine; calcium; activated charcoal",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-fortyflora?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-fortyflora",
-      "pageTitle": "V-FortyFlora Ingredients: All 4 and What the Research Says",
-      "pageDescription": "V-FortyFlora lists four ingredients: magnesium, lysine, calcium and activated charcoal. See the full label and what human studies show for magnesium.",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        }
-      ]
+      "first_batch": true
     },
     "v-glutation": {
       "slug": "v-glutation",
       "name": "V-GLUTATION",
-      "url": "/products/v-glutation",
-      "ingredients": "Vitamin C; glutathione; turmeric; Rose of Castile",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-glutation?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-glutation",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "glutathione",
-          "name": "Oral glutathione",
-          "url": "/ingredients/glutathione",
-          "posture": "Bioavailability is formulation- and duration-dependent; biomarker changes are documented, but clinical health-outcome benefits remain uncertain."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        }
-      ]
+      "first_batch": true
     },
     "v-itadol": {
       "slug": "v-itadol",
       "name": "V-ITADOL",
-      "url": "/products/v-itadol",
-      "ingredients": "Glucosamine; sarsaparilla; MSM (methylsulfonylmethane)",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-itadol?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-itadol",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "glucosamine",
-          "name": "Glucosamine",
-          "url": "/ingredients/glucosamine",
-          "posture": "Conflicting evidence for knee osteoarthritis symptoms; preparation-specific findings and guideline disagreement make broad claims inappropriate."
-        },
-        {
-          "slug": "msm",
-          "name": "Methylsulfonylmethane (MSM)",
-          "url": "/ingredients/msm",
-          "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain."
-        }
-      ]
+      "first_batch": true
     },
     "v-italay": {
       "slug": "v-italay",
       "name": "V-ITALAY",
-      "url": "/products/v-italay",
-      "ingredients": "Green tea; passionflower; valerian; mint; Tumba Vaquero",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-italay?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-italay",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "valerian",
-          "name": "Valerian (Valeriana officinalis)",
-          "url": "/ingredients/valerian",
-          "posture": "Evidence for sleep problems is inconsistent; authoritative guidance does not support presenting valerian as an established insomnia treatment."
-        }
-      ]
+      "first_batch": true
     },
     "v-italboost": {
       "slug": "v-italboost",
       "name": "V-ITALBOOST",
-      "url": "/products/v-italboost",
-      "ingredients": "Garlic extract; ginger extract; vitamins C and D; echinacea; fenugreek extract; cinnamon; turmeric; cayenne pepper extract",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/vitalboost?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/vitalboost",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "echinacea",
-          "name": "Echinacea",
-          "url": "/ingredients/echinacea",
-          "posture": "Possible small effect on cold incidence for some preparations; evidence for shortening or treating colds remains uncertain and product-specific."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        }
-      ]
+      "first_batch": true
     },
     "v-itaren": {
       "slug": "v-itaren",
       "name": "V-ITAREN",
-      "url": "/products/v-itaren",
-      "ingredients": "Hibiscus (Jamaica grass); horsetail; dandelion root; toad grass (Eryngium heterophyllum); moringa leaf; uva ursi leaf; gelatin capsule; silica",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "Ingredient-level evidence is now linked for hibiscus, horsetail, dandelion, moringa, and uva ursi. Eryngium heterophyllum, gelatin, and silica are not treated as reviewed efficacy topics here. Finished-product efficacy remains Under Review because doses, preparation matching, and direct product trials are not established.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-itaren?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-itaren",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "hibiscus",
-          "name": "Hibiscus (Hibiscus sabdariffa)",
-          "url": "/ingredients/hibiscus",
-          "posture": "Supportive human evidence for modest blood-pressure reduction; lipid and glycemic effects are less consistent and depend on population, preparation, and outcome."
-        },
-        {
-          "slug": "horsetail",
-          "name": "Horsetail (Equisetum arvense)",
-          "url": "/ingredients/horsetail",
-          "posture": "Small human trials suggest diuretic and blood-pressure effects for standardized extracts, but the evidence base is limited and does not support broad or finished-product claims."
-        },
-        {
-          "slug": "dandelion",
-          "name": "Dandelion (Taraxacum officinale)",
-          "url": "/ingredients/dandelion",
-          "posture": "Traditional-use support exists for urinary and gastrointestinal indications, but direct human efficacy evidence is sparse and plant-part specific."
-        },
-        {
-          "slug": "moringa",
-          "name": "Moringa (Moringa oleifera)",
-          "url": "/ingredients/moringa",
-          "posture": "Human cardiometabolic evidence is inconsistent and very low certainty overall; broad glucose, lipid, weight, or blood-pressure claims are not established."
-        },
-        {
-          "slug": "uva-ursi",
-          "name": "Uva ursi / bearberry (Arctostaphylos uva-ursi)",
-          "url": "/ingredients/uva-ursi",
-          "posture": "Human trials do not establish uva ursi as an equivalent treatment for uncomplicated UTI; symptom benefit was absent or inferior to antibiotic therapy in reviewed trials."
-        }
-      ]
+      "first_batch": true
     },
     "v-lovkafe": {
       "slug": "v-lovkafe",
       "name": "V-LOVKAFE",
-      "url": "/products/v-lovkafe",
-      "ingredients": "Instant dark-roast coffee (Coffea arabica); Tribulus terrestris fruit extract; Tongkat Ali root extract; Himalayan shilajit extract; Panax ginseng root extract",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-lovekafe?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-lovekafe",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "panax-ginseng",
-          "name": "Panax ginseng (Asian ginseng)",
-          "url": "/ingredients/panax-ginseng",
-          "posture": "Small or context-specific fatigue and cognitive effects are possible, but pooled results are inconsistent and broad adaptogen or performance claims are not established."
-        }
-      ]
+      "first_batch": true
     },
     "v-neurokafe": {
       "slug": "v-neurokafe",
       "name": "V-NEUROKAFE",
-      "url": "/products/v-neurokafe",
-      "ingredients": "Instant dark-roast coffee (Coffea arabica); inulin; Bacillus coagulans; Ganoderma lucidum extract; Panax ginseng extract; fulvic acid",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-neurokafe?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-neurokafe",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "panax-ginseng",
-          "name": "Panax ginseng (Asian ginseng)",
-          "url": "/ingredients/panax-ginseng",
-          "posture": "Small or context-specific fatigue and cognitive effects are possible, but pooled results are inconsistent and broad adaptogen or performance claims are not established."
-        },
-        {
-          "slug": "probiotics",
-          "name": "Probiotics",
-          "url": "/ingredients/probiotics",
-          "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable."
-        }
-      ]
+      "first_batch": true
     },
     "v-nitro": {
       "slug": "v-nitro",
       "name": "V-NITRO",
-      "url": "/products/v-nitro",
-      "ingredients": "Water; L-arginine; L-citrulline; natural orange flavor; glycerin; niacinamide (vitamin B3); potassium; black pepper with 95% piperine; beetroot; noni; moringa; red spinach; citric acid; potassium sorbate; potassium benzoate; stevia",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-nitro?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-nitro",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "l-arginine",
-          "name": "L-arginine",
-          "url": "/ingredients/l-arginine",
-          "posture": "Mixed human evidence for selected aerobic and anaerobic performance outcomes; possible benefits are small or context-dependent and do not support broad performance claims."
-        },
-        {
-          "slug": "l-citrulline",
-          "name": "L-citrulline / citrulline malate",
-          "url": "/ingredients/l-citrulline",
-          "posture": "Exercise-performance evidence is limited and conflicting; some acute resistance-exercise studies are positive, but overall support remains weak."
-        },
-        {
-          "slug": "moringa",
-          "name": "Moringa (Moringa oleifera)",
-          "url": "/ingredients/moringa",
-          "posture": "Human cardiometabolic evidence is inconsistent and very low certainty overall; broad glucose, lipid, weight, or blood-pressure claims are not established."
-        }
-      ]
+      "first_batch": true
     },
     "v-nrgy": {
       "slug": "v-nrgy",
       "name": "V NRGY",
-      "url": "/products/v-nrgy",
-      "ingredients": "Orange powder; orange flavor; guar gum; citric acid; DMAE; natural caffeine from green coffee bean extract; vitamin C; silicon dioxide; L-carnitine tartrate; turmeric root extract (95% curcuminoids); vitamin D3; niacin; quercetin; L-theanine; green tea extract; guarana extract; green coffee bean extract; pine bark extract; saffron extract; stevia; magnesium citrate; chromium picolinate; cayenne pepper extract; vitamin B6; biotin; vitamin B12; thiamine",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-nrgy?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-nrgy",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "l-theanine",
-          "name": "L-theanine",
-          "url": "/ingredients/l-theanine",
-          "posture": "Promising but not conclusive evidence for selected attention and cognitive outcomes; combination effects with caffeine are modest and context-specific."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        }
-      ]
+      "first_batch": true
     },
     "v-omega3": {
       "slug": "v-omega3",
       "name": "V-OMEGA3",
-      "url": "/products/v-omega3",
-      "ingredients": "Astaxanthin; tocotrienols; vitamin A; vitamin D3; vitamin E; Wild Alaska salmon oil",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-omega-3?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-omega-3",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "omega-3",
-          "name": "Long-chain omega-3 fatty acids / fish oil",
-          "url": "/ingredients/omega-3",
-          "posture": "Established triglyceride-lowering effect at appropriate EPA/DHA doses; broader cardiovascular outcomes are context-dependent."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        }
-      ]
+      "first_batch": true
     },
     "v-organex": {
       "slug": "v-organex",
       "name": "V-ORGANEX",
-      "url": "/products/v-organex",
-      "ingredients": "Boldo; milk thistle; Quassia/Casia amara; Sapo herb; guarana; magnesium; chicory; artichoke",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-organex?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-organex",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "milk-thistle",
-          "name": "Milk thistle (Silybum marianum)",
-          "url": "/ingredients/milk-thistle",
-          "posture": "Insufficient high-quality evidence for liver-disease benefits; broad liver-detox claims are not supported."
-        }
-      ]
+      "first_batch": true
     },
     "v-tedetox": {
       "slug": "v-tedetox",
       "name": "V-TEDETOX",
-      "url": "/products/v-tedetox",
-      "ingredients": "Senna leaf; milk thistle leaf; cactus pad; persimmon leaf; blessed thistle leaf; chamomile flower; mallow leaf; marshmallow leaf; ginger root powder; senna leaf extract",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-tedetox?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-tedetox",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "milk-thistle",
-          "name": "Milk thistle (Silybum marianum)",
-          "url": "/ingredients/milk-thistle",
-          "posture": "Insufficient high-quality evidence for liver-disease benefits; broad liver-detox claims are not supported."
-        },
-        {
-          "slug": "senna",
-          "name": "Senna",
-          "url": "/ingredients/senna",
-          "posture": "Established stimulant-laxative activity with supportive constipation evidence; this does not support broad detox or weight-loss claims."
-        }
-      ]
+      "first_batch": true
     },
     "v-thermokafe": {
       "slug": "v-thermokafe",
       "name": "V THERMOKAFE",
-      "url": "/products/v-thermokafe",
-      "ingredients": "Instant dark-roast coffee (Coffea arabica); guarana extract; white willow extract; standardized green tea extract; Fucus vesiculosus seaweed; ginger extract; Panax ginseng root extract; yerba mate leaf; cayenne pepper",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/v-thermokafe?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-thermokafe",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "caffeine",
-          "name": "Caffeine",
-          "url": "/ingredients/caffeine",
-          "posture": "Good evidence for some endurance and high-intensity intermittent performance outcomes; effects vary by dose, habitual use, timing, and individual response."
-        },
-        {
-          "slug": "panax-ginseng",
-          "name": "Panax ginseng (Asian ginseng)",
-          "url": "/ingredients/panax-ginseng",
-          "posture": "Small or context-specific fatigue and cognitive effects are possible, but pooled results are inconsistent and broad adaptogen or performance claims are not established."
-        }
-      ]
+      "first_batch": true
     },
     "vitalpro": {
       "slug": "vitalpro",
       "name": "VITALPRO",
-      "url": "/products/vitalpro",
-      "ingredients": "Whey protein isolate; soy protein isolate; hydrolyzed collagen peptides (grass-fed); agave inulin; cinnamon; amylase; protease; fruit and vegetable blend; cordyceps extract; mangosteen extract; maqui extract; Ganoderma lucidum extract; shiitake extract; turmeric extract (95% curcuminoids); omega-3 powder from anchovy oil; alpha-lipoic acid; AFA algae; coenzyme Q10; natural vanilla flavor; stevia; silica",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current manufacturer formulation checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://vitalhealthglobal.com/products/vitalpro?refID=149983",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/vitalpro",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "alpha-lipoic-acid",
-          "name": "Alpha-lipoic acid (ALA)",
-          "url": "/ingredients/alpha-lipoic-acid",
-          "posture": "Some evidence for reducing sensory symptoms of diabetic peripheral neuropathy; evidence does not justify generic blood-sugar or weight-management claims."
-        },
-        {
-          "slug": "coenzyme-q10",
-          "name": "Coenzyme Q10 (CoQ10)",
-          "url": "/ingredients/coenzyme-q10",
-          "posture": "Condition-specific evidence is mixed; recent meta-analyses suggest possible benefits in heart failure and statin-associated muscle symptoms, but certainty varies and broad energy or prevention claims are not established."
-        },
-        {
-          "slug": "omega-3",
-          "name": "Long-chain omega-3 fatty acids / fish oil",
-          "url": "/ingredients/omega-3",
-          "posture": "Established triglyceride-lowering effect at appropriate EPA/DHA doses; broader cardiovascular outcomes are context-dependent."
-        },
-        {
-          "slug": "collagen-peptides",
-          "name": "Oral collagen peptides",
-          "url": "/ingredients/collagen-peptides",
-          "posture": "Human evidence is mixed and outcome-specific; skin findings are sensitive to study quality/funding, while knee osteoarthritis meta-analysis suggests symptom benefit."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        }
-      ]
+      "first_batch": true
     },
     "v-glutation-plus": {
       "slug": "v-glutation-plus",
       "name": "V-GLUTATION PLUS",
-      "url": "/products/v-glutation-plus",
-      "ingredients": "Vitamin C (ascorbic acid); reduced L-glutathione; tetrahydrocurcumin (from Curcuma longa rhizomes); chlorophyll (sodium copper chlorophyllin); L-cysteine HCl; purified water; glycerin; mango pulp; natural mango flavor; potassium sorbate; malic acid; steviol glycosides",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-glutation-plus",
-      "shopUrl": "https://vitalhealthglobal.com/products/v-glutation-plus?refID=149983",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current catalog record checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "glutathione",
-          "name": "Oral glutathione",
-          "url": "/ingredients/glutathione",
-          "posture": "Bioavailability is formulation- and duration-dependent; biomarker changes are documented, but clinical health-outcome benefits remain uncertain."
-        },
-        {
-          "slug": "curcumin",
-          "name": "Turmeric / curcumin",
-          "url": "/ingredients/curcumin",
-          "posture": "Promising evidence in some outcomes, including osteoarthritis, but formulations vary and authoritative reviews do not support blanket efficacy claims."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        }
-      ]
+      "first_batch": true
     },
     "v-daily-sachet": {
       "slug": "v-daily-sachet",
       "name": "V-DAILY SACHET",
-      "url": "/products/v-daily-sachet",
-      "ingredients": "Vitamin A (vitamin A acetate); vitamin C (ascorbic acid); vitamin D3 (cholecalciferol); vitamin E (d-alpha tocopherol); vitamin K (phytonadione); thiamin; riboflavin; niacin; vitamin B6; folate (L-5-methyltetrahydrofolate); vitamin B12 (methylcobalamin); biotin; pantothenic acid; calcium; iron; magnesium; zinc; iodine; copper; chromium; potassium; proprietary fruits/greens/mushrooms blend; amino acid complex; trace minerals; inositol; MSM; FOS; Lactobacillus acidophilus; Bacillus coagulans; amla bioflavonoids; beet root extract; coenzyme Q10; boron; inulin; lime flavoring; guar gum; citric acid; steviol glycosides; silicon dioxide",
-      "formulationStatus": "Verified against current manufacturer product page on 2026-10-02; efficacy evidence remains under review.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-daily-sachet",
-      "shopUrl": "https://vitalhealthglobal.com/products/v-daily-sachet?refID=149983",
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current catalog record checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "coenzyme-q10",
-          "name": "Coenzyme Q10 (CoQ10)",
-          "url": "/ingredients/coenzyme-q10",
-          "posture": "Condition-specific evidence is mixed; recent meta-analyses suggest possible benefits in heart failure and statin-associated muscle symptoms, but certainty varies and broad energy or prevention claims are not established."
-        },
-        {
-          "slug": "magnesium",
-          "name": "Magnesium",
-          "url": "/ingredients/magnesium",
-          "posture": "Essential nutrient with established physiological roles; supplement benefits depend on baseline status, outcome, form, and dose."
-        },
-        {
-          "slug": "msm",
-          "name": "Methylsulfonylmethane (MSM)",
-          "url": "/ingredients/msm",
-          "posture": "Evidence is too limited to draw reliable conclusions for osteoarthritis or chronic pain."
-        },
-        {
-          "slug": "probiotics",
-          "name": "Probiotics",
-          "url": "/ingredients/probiotics",
-          "posture": "Evidence is strain- and indication-specific; generic probiotic claims are not scientifically interchangeable."
-        },
-        {
-          "slug": "vitamin-c",
-          "name": "Vitamin C",
-          "url": "/ingredients/vitamin-c",
-          "posture": "Essential nutrient with established physiological roles; routine supplementation does not prevent colds in the general population, though it may modestly shorten them."
-        },
-        {
-          "slug": "vitamin-d",
-          "name": "Vitamin D",
-          "url": "/ingredients/vitamin-d",
-          "posture": "Established nutrient role in calcium/bone physiology and deficiency prevention; many broader supplementation claims remain unproven."
-        },
-        {
-          "slug": "zinc",
-          "name": "Zinc",
-          "url": "/ingredients/zinc",
-          "posture": "Essential nutrient with established deficiency-related roles; cold benefits are formulation- and timing-specific rather than a generic property of zinc-containing supplements."
-        }
-      ]
+      "first_batch": true
     },
     "v-harmony": {
       "slug": "v-harmony",
       "name": "V-HARMONY",
-      "url": "/products/v-harmony",
-      "ingredients": "Complete ingredient panel not published on the current manufacturer product page.",
-      "formulationStatus": "Manufacturer product page checked 2026-10-02; complete ingredient panel unavailable, so formulation is not verified.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-harmony",
-      "shopUrl": "https://vitalhealthglobal.com/products/v-harmony?refID=149983",
-      "manufacturerDescriptionMentions": [
-        "inositols",
-        "resveratrol",
-        "DIM",
-        "saffron",
-        "magnesium",
-        "vitamin B6",
-        "probiotics",
-        "vitamin E",
-        "zinc"
-      ],
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current catalog record checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "ingredientEvidenceLinks": []
+      "first_batch": true
     },
     "v-prime": {
       "slug": "v-prime",
       "name": "V-PRIME",
-      "url": "/products/v-prime",
-      "ingredients": "Complete ingredient panel not published on the current manufacturer product page.",
-      "formulationStatus": "Manufacturer product page checked 2026-10-02; complete ingredient panel unavailable, so formulation is not verified.",
-      "formulationSource": "https://vitalhealthglobal.com/products/v-prime",
-      "shopUrl": "https://vitalhealthglobal.com/products/v-prime?refID=149983",
-      "manufacturerDescriptionMentions": [
-        "fenugreek",
-        "tongkat ali",
-        "maca",
-        "ashwagandha",
-        "shilajit",
-        "saw palmetto",
-        "pygeum",
-        "lycopene",
-        "zinc",
-        "boron",
-        "vitamin D3",
-        "vitamin K2"
-      ],
-      "category": "Product formulation",
-      "lastUpdated": "2026-10-02",
-      "tldr": "Current catalog record checked October 2, 2026. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress. Ingredient-level evidence will not be treated as finished-product evidence unless formulation, dose, population, duration, outcome, and study context are sufficiently relevant.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "ingredientEvidenceLinks": []
+      "first_batch": true
     },
     "zilara-fulvic-minerals": {
       "slug": "zilara-fulvic-minerals",
       "name": "Fulvic Minerals",
-      "brand": "Zilara",
-      "url": "/products/zilara-fulvic-minerals",
-      "ingredients": "Fulvic acid (plant-derived mineral complex), 350 mg per scoop",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Current manufacturer formulation checked 2026-11-11. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/fulvicpowder.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-11; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/pips/Fulvic.pdf",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "fulvic-acid",
-          "name": "Fulvic acid / fulvic minerals",
-          "url": "/ingredients/fulvic-acid",
-          "posture": "No randomized trials support the main health claims for fulvic acid supplements; human data are limited to short studies of one laboratory-made form and to trials of shilajit, a mixture."
-        }
-      ],
-      "coa": {
-        "url": "https://zilara.com/pdf/documentation/FulvicPowderCOA_Lot9FP518.pdf",
-        "note": "Zilara posts a certificate of analysis for one batch (lot 9FP518, tested May 2025). It lists arsenic 0.678 ppm, cadmium 0.213 ppm, lead 0.037 ppm and mercury 0.003 ppm, each within the certificate's own limits. The testing laboratory's name is redacted on the posted copy, and other batches may differ."
-      }
+      "first_batch": false
     },
     "zilara-fulvic-mineral-drops": {
       "slug": "zilara-fulvic-mineral-drops",
       "name": "Fulvic Mineral Drops",
-      "brand": "Zilara",
-      "url": "/products/zilara-fulvic-mineral-drops",
-      "ingredients": "Humic and fulvic acids including natural plant-based macro and trace ionic minerals; potassium carbonate; potassium bicarbonate; magnesium sulfate; reverse osmosis purified water",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Current manufacturer formulation checked 2026-11-11. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/fulvicacid.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-11; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/pips/FulvicAcid.pdf",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "fulvic-acid",
-          "name": "Fulvic acid / fulvic minerals",
-          "url": "/ingredients/fulvic-acid",
-          "posture": "No randomized trials support the main health claims for fulvic acid supplements; human data are limited to short studies of one laboratory-made form and to trials of shilajit, a mixture."
-        }
-      ],
-      "coa": {
-        "url": "https://zilara.com/pdf/FulvicAcidLiquidCOA.pdf",
-        "note": "Zilara links a certificate of analysis for this product from its product page. We have not reviewed its contents."
-      }
+      "first_batch": false
     },
     "zilara-paracleanse": {
       "slug": "zilara-paracleanse",
       "name": "ParaCleanse",
-      "brand": "Zilara",
-      "url": "/products/zilara-paracleanse",
-      "ingredients": "Black walnut hull; wormwood (Artemisia); clove bud; red rooibos; green tea; chicory root",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Current manufacturer formulation checked 2026-11-11. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/paracleanse.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-11; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/paracleanse.asp",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "black-walnut-hull",
-          "name": "Black walnut hull (Juglans nigra)",
-          "url": "/ingredients/black-walnut-hull",
-          "posture": "No human trials of black walnut hull were found for parasites or any other use; support is limited to laboratory studies of juglone and traditional use."
-        }
-      ]
+      "first_batch": false
     },
     "zilara-heavy-metal-toxin-binder": {
       "slug": "zilara-heavy-metal-toxin-binder",
       "name": "Heavy Metal & Toxin Binder",
-      "brand": "Zilara",
-      "url": "/products/zilara-heavy-metal-toxin-binder",
-      "ingredients": "Activated charcoal (from coconut shells); bentonite clay (montmorillonite); fulvic acid; Chlorella vulgaris (broken cell wall); organic spirulina powder; organic kelp blend; organic psyllium husk; organic milk thistle; organic dandelion root; organic parsley powder",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Current manufacturer formulation checked 2026-11-11. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/heavymetalbinder.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-11; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/heavymetalbinder.asp",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "fulvic-acid",
-          "name": "Fulvic acid / fulvic minerals",
-          "url": "/ingredients/fulvic-acid",
-          "posture": "No randomized trials support the main health claims for fulvic acid supplements; human data are limited to short studies of one laboratory-made form and to trials of shilajit, a mixture."
-        },
-        {
-          "slug": "spirulina",
-          "name": "Spirulina (Arthrospira/Spirulina)",
-          "url": "/ingredients/spirulina",
-          "posture": "Some human evidence supports modest blood-pressure lowering in selected adults, but the trial base is limited and generic cardiometabolic claims remain uncertain."
-        },
-        {
-          "slug": "milk-thistle",
-          "name": "Milk thistle (Silybum marianum)",
-          "url": "/ingredients/milk-thistle",
-          "posture": "Insufficient high-quality evidence for liver-disease benefits; broad liver-detox claims are not supported."
-        },
-        {
-          "slug": "dandelion",
-          "name": "Dandelion (Taraxacum officinale)",
-          "url": "/ingredients/dandelion",
-          "posture": "Traditional-use support exists for urinary and gastrointestinal indications, but direct human efficacy evidence is sparse and plant-part specific."
-        }
-      ]
+      "first_batch": false
     },
     "zilara-cocoblue": {
       "slug": "zilara-cocoblue",
       "name": "cocoBLUE",
-      "brand": "Zilara",
-      "url": "/products/zilara-cocoblue",
-      "ingredients": "Blue spirulina (Arthrospira platensis, cold water extracted); butterfly pea flower; moringa leaf; Orgen-B's (guava, holy basil, lemon); coconut water powder; Orgen-Mg (organic pumpkin extract); chlorella (broken cell wall); laver; Orgen-C (organic amla extract); Orgen-Si (organic bamboo extract); Icelandic triple kelp blend; sea lettuce; dulse; black pepper (whole fruit)",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Current manufacturer formulation checked 2026-11-11. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/cocoblue.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-11; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/pips/cocoblue.pdf",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "spirulina",
-          "name": "Spirulina (Arthrospira/Spirulina)",
-          "url": "/ingredients/spirulina",
-          "posture": "Some human evidence supports modest blood-pressure lowering in selected adults, but the trial base is limited and generic cardiometabolic claims remain uncertain."
-        },
-        {
-          "slug": "moringa",
-          "name": "Moringa (Moringa oleifera)",
-          "url": "/ingredients/moringa",
-          "posture": "Human cardiometabolic evidence is inconsistent and very low certainty overall; broad glucose, lipid, weight, or blood-pressure claims are not established."
-        }
-      ]
+      "first_batch": false
     },
     "orygn-triglp": {
       "slug": "orygn-triglp",
       "name": "triGLP Drops",
-      "brand": "Orygn",
-      "url": "/products/orygn-triglp",
-      "ingredients": "Complete ingredient panel not published on the current manufacturer product page.",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Complete ingredient panel not published by the manufacturer.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://johnfoster.orygn.co/triglp",
-      "formulationStatus": "Manufacturer product page checked 2026-11-11; complete ingredient panel unavailable, so formulation is not verified.",
-      "formulationSource": "https://orygn.co/triglp",
-      "ingredientEvidenceLinks": [],
-      "guides": [
-        {
-          "name": "Do GLP-1 supplements work?",
-          "url": "/glp-1/glp-1-supplements"
-        },
-        {
-          "name": "Do GLP-1 patches work?",
-          "url": "/glp-1/glp-1-patches"
-        }
-      ],
-      "manufacturerDescriptionMentions": [
-        "bioactive peptide technology from Norwegian marine sources",
-        "described as supporting GLP-1, GLP-2 and GIP pathways"
-      ]
+      "first_batch": false
     },
     "orygn-ignyt": {
       "slug": "orygn-ignyt",
       "name": "IGNYT Metabolic Booster",
-      "brand": "Orygn",
-      "url": "/products/orygn-ignyt",
-      "ingredients": "Complete ingredient panel not published on the current manufacturer product page.",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-11",
-      "tldr": "Complete ingredient panel not published by the manufacturer.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://johnfoster.orygn.co/ignyt",
-      "formulationStatus": "Manufacturer product page checked 2026-11-11; complete ingredient panel unavailable, so formulation is not verified.",
-      "formulationSource": "https://orygn.co/ignyt",
-      "ingredientEvidenceLinks": [],
-      "guides": [
-        {
-          "name": "Do GLP-1 supplements work?",
-          "url": "/glp-1/glp-1-supplements"
-        }
-      ],
-      "manufacturerDescriptionMentions": [
-        "patented Norwegian salmon peptides",
-        "described as activating GLP-1 and GIP receptors"
-      ]
+      "first_batch": false
     },
     "zilara-black-seed-oil": {
       "slug": "zilara-black-seed-oil",
       "name": "Black Seed Oil",
-      "brand": "Zilara",
-      "url": "/products/zilara-black-seed-oil",
-      "ingredients": "Black cumin seed oil, cold-pressed (Nigella sativa)",
-      "category": "Product formulation",
-      "lastUpdated": "2026-11-12",
-      "tldr": "Current manufacturer formulation checked 2026-11-12. Finished-product efficacy evidence remains under review.",
-      "research": "Evidence review in progress.",
-      "mechanism": "Under review.",
-      "evidenceGrade": "Under Review",
-      "evidenceGradeText": "No finalized finished-product evidence grade is being asserted.",
-      "faqs": [],
-      "citations": [],
-      "relatedProducts": [],
-      "totalCitations": 0,
-      "articleUrl": null,
-      "shopUrl": "https://zilara.com/blackseed.asp?site=447135",
-      "formulationStatus": "Verified against current manufacturer product information on 2026-11-12; efficacy evidence remains under review.",
-      "formulationSource": "https://zilara.com/blackseed.asp",
-      "ingredientEvidenceLinks": [
-        {
-          "slug": "black-seed-oil",
-          "name": "Black seed oil (Nigella sativa)",
-          "url": "/ingredients/black-seed-oil",
-          "posture": "Multiple meta-analyses of randomized trials show modest improvements in blood sugar, lipids, blood pressure and body weight; effects are small, trials are short, and results vary widely between studies."
-        }
-      ]
+      "first_batch": false
     }
   },
-  "catalogCheckedAt": "2026-10-02",
-  "catalogSource": "https://vitalhealthglobal.com/collections/all"
+  "catalogCheckedAt": "2026-10-02"
 }

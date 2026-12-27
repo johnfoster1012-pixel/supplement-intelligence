@@ -11,10 +11,8 @@
       "summary": "Numerous human trials support creatine monohydrate for strength, power, training capacity, and repeated high-intensity activity. Evidence is much weaker for endurance performance.",
       "studied_context": "NIH ODS describes the protocol most adult studies used: 20 g/day for 5–7 days, then 3–5 g/day. Other studies used about 3–6 g/day for 3–4 weeks with no higher starting amount. These are amounts used in research, not a recommended dose.",
       "safety": "NIH ODS reports few safety concerns at typical studied doses in healthy adults; water-related weight gain is common. Individual medical circumstances can change risk.",
-      "product_directness": "PERFORMANCE+ lists creatine monohydrate, but the current manufacturer page does not publish a creatine amount. The site therefore should not claim that the finished product delivers trial-equivalent dosing.",
-      "products": [
-        "performance-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -50,13 +48,8 @@
       "summary": "Long-chain omega-3 supplements can lower triglycerides. NIH ODS notes that high-dose prescription omega-3 therapy is used for elevated triglycerides, while evidence for other cardiovascular endpoints varies by population and dose.",
       "studied_context": "Clinical effects depend heavily on actual EPA/DHA intake, not simply the presence of fish oil.",
       "safety": "FDA and EFSA have considered combined EPA+DHA intakes up to about 5 g/day generally safe when used as recommended. But a 2021 pooled analysis of 7 large trials found a higher risk of atrial fibrillation, an irregular heartbeat, above all with more than 1 g a day. People who take blood thinners or have a heart rhythm problem should check with their clinician first.",
-      "product_directness": "V-OMEGA3 currently lists Wild Alaska salmon oil but does not publish EPA and DHA amounts on the manufacturer page. A triglyceride-lowering claim cannot be inferred from the ingredient list alone.",
-      "products": [
-        "v-omega3",
-        "nourish-plus",
-        "genius-shake-kids",
-        "vitalpro"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -110,17 +103,8 @@
       "summary": "Vitamin D is required for calcium absorption and normal bone mineralization. NIH ODS notes that evidence for many non-bone outcomes is inadequate or contradictory, especially in vitamin-D-replete populations.",
       "studied_context": "Clinical interpretation depends on baseline vitamin D status and dose. Serum 25-hydroxyvitamin D is the usual status marker.",
       "safety": "Too much supplemental vitamin D can cause high blood calcium and, in extreme cases, kidney failure, irregular heartbeat and death. The adult tolerable upper intake level is generally 4,000 IU/day unless medically supervised. Vitamin D can interact with thiazide diuretics (water pills), steroids, orlistat and some statins, so check with a clinician or pharmacist if you take any of them.",
-      "product_directness": "Several current products list vitamin D3, but their manufacturer pages do not consistently provide dose amounts. Broad immune, metabolic, or performance claims should not be inferred solely from inclusion of vitamin D.",
-      "products": [
-        "d-fenz-kids",
-        "genius-shake-kids",
-        "nourish-plus",
-        "v-daily",
-        "v-italboost",
-        "v-nrgy",
-        "v-omega3",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -174,18 +158,8 @@
       "summary": "Magnesium is essential to many physiological processes. NIH ODS reviews evidence across blood pressure, diabetes, bone health, and migraine, but this does not support a single blanket therapeutic claim for all magnesium products.",
       "studied_context": "Absorption differs by magnesium salt; citrate, chloride, lactate, and aspartate generally have higher bioavailability than oxide and sulfate.",
       "safety": "Supplemental magnesium can cause diarrhea, nausea and cramping, and excessive amounts can be dangerous, especially with impaired kidney function. It can block the absorption of some antibiotics (tetracyclines and quinolones) and of osteoporosis drugs called bisphosphonates, so they need to be taken hours apart. It may also lower how much of the thyroid medicine levothyroxine gets into the blood. In a 15-person trial, magnesium aspartate cut that by about 12%. The drop with magnesium citrate was smaller and could be chance. The authors still say people with low thyroid should take the two separately. A pharmacist can advise on timing.",
-      "product_directness": "Several products list magnesium or specific magnesium forms, but dose amounts are often absent. Form-specific cognitive claims, including for magnesium L-threonate, require separate direct evidence.",
-      "products": [
-        "d-fenz-kids",
-        "performance-plus",
-        "smartbiotics-kids",
-        "v-daily",
-        "v-fortyflora",
-        "v-nrgy",
-        "v-organex",
-        "v-daily-sachet",
-        "nourish-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -227,14 +201,8 @@
       "summary": "NIH ODS emphasizes that probiotic effects can be strain-specific. Some GI endpoints show modest benefits for particular strains or combinations, while other conditions have uncertain or negative evidence.",
       "studied_context": "Species name alone is often insufficient; strain, dose, duration, population, and outcome matter.",
       "safety": "Side effects are usually minor in healthy people, but serious infections have been reported in severely ill or immunocompromised people. Premature babies are at special risk. In 2023 the FDA warned that premature babies given probiotics can get severe, sometimes fatal infections, after one baby given a probiotic in the hospital died of sepsis. People who are seriously ill or have a weak immune system should ask their clinician before taking probiotics.",
-      "product_directness": "SMARTBIOTICS KIDS lists named strains, which is more useful than a generic 'probiotic blend,' but product efficacy still requires matching those exact strains and doses to human studies. Other products list probiotics without full dose/CFU information.",
-      "products": [
-        "smartbiotics-kids",
-        "nourish-plus",
-        "v-daily",
-        "v-neurokafe",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -282,11 +250,8 @@
       "summary": "NCCIH reports some evidence that berberine may improve blood glucose, insulin resistance, and lipid measures in people with type 2 diabetes, but study quality, populations, formulations, and effects vary. Evidence for weight loss is not conclusive.",
       "studied_context": "Published studies use varied formulations and doses, often in people with diabetes or other metabolic disease. Results should not be generalized to all users or all products.",
       "safety": "Common adverse effects are gastrointestinal. Berberine can interact with medicines, including cyclosporine, a drug that helps prevent rejection after an organ transplant. It should not be used during pregnancy or breastfeeding or given to infants. NCCIH says it has been linked to a harmful buildup of bilirubin in infants, which can cause brain damage.",
-      "product_directness": "S-BALANCE and NOURISH+ list berberine, but current manufacturer pages do not establish a trial-equivalent berberine dose. Product-level glucose or weight-loss claims therefore remain unverified.",
-      "products": [
-        "s-balance",
-        "nourish-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -329,10 +294,8 @@
       "summary": "NCCIH states that some ashwagandha preparations may help stress and insomnia, while evidence for many other promoted uses remains insufficient. Meta-analyses report benefit for stress/anxiety and sleep but also substantial heterogeneity and limitations.",
       "studied_context": "Trials use different root, leaf, and root/leaf extracts with different standardization and doses, so evidence is not interchangeable across preparations.",
       "safety": "Short-term use may be tolerated, but long-term safety is unclear. Rare liver injury has been reported. NCCIH says to avoid it in pregnancy and while breastfeeding. It also says people with hormone-sensitive prostate cancer should avoid it, because it may raise testosterone. NCCIH doesn't recommend it before surgery or for people with autoimmune or thyroid disorders, and says it may interact with some medicines.",
-      "product_directness": "NOURISH+ lists ashwagandha but does not publish the extract type, standardization, or dose on the manufacturer page. Trial results cannot be directly assigned to the finished product.",
-      "products": [
-        "nourish-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -387,17 +350,8 @@
       "summary": "NCCIH says there is not enough evidence to definitively conclude that turmeric or curcumin is beneficial for any broad health purpose, though research in osteoarthritis and several other areas is active. Meta-analyses of osteoarthritis trials report symptom improvements in some settings.",
       "studied_context": "Bioavailability varies greatly across curcumin formulations. Evidence from a standardized high-bioavailability extract should not be generalized to ordinary turmeric powder.",
       "safety": "Conventional oral turmeric/curcumin appears generally tolerated short term, but gastrointestinal adverse effects occur. NCCIH warns that some highly bioavailable formulations have been linked to liver injury.",
-      "product_directness": "Multiple products list turmeric or curcumin-related ingredients, but dose and formulation details are often missing. Finished-product joint, anti-inflammatory, or metabolic claims remain unverified until those details match the studies.",
-      "products": [
-        "v-curcumax",
-        "d-fenz-kids",
-        "nourish-plus",
-        "v-glutation",
-        "v-italboost",
-        "v-nrgy",
-        "vitalpro",
-        "v-glutation-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -434,11 +388,8 @@
       "summary": "Recent reviews of randomized trials report improvements in some skin and osteoarthritis outcomes, but skin evidence becomes much less convincing when analyses focus on higher-quality or non-industry-funded trials. Study products and collagen types vary.",
       "studied_context": "Hydrolyzed collagen products differ by source, peptide profile, dose, and co-ingredients. Finished-product claims require a match to the studied preparation and dose.",
       "safety": "Generally well tolerated in trials, but allergen/source issues matter, including fish and bovine sources.",
-      "product_directness": "COLLAGEN COMPLEX contains both bovine and marine collagen plus multiple co-ingredients, but the manufacturer page does not publish a collagen dose. Existing trial results should be presented as ingredient-level evidence, not proof of product efficacy.",
-      "products": [
-        "collagen",
-        "vitalpro"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed meta-analysis",
@@ -487,11 +438,8 @@
       "summary": "Human studies have produced different findings. An older single-dose study found negligible systemic availability, while a 6-month randomized trial reported increased glutathione stores, and newer pharmacokinetic research suggests formulation-dependent absorption.",
       "studied_context": "Dose, formulation, duration, and outcome matter. Raising a blood or tissue glutathione marker is not itself proof of a clinical benefit.",
       "safety": "Short-term studies generally report tolerability, but the evidence base for long-term clinical outcomes and formulation-specific safety is limited.",
-      "product_directness": "V-GLUTATION lists glutathione but does not provide a dose or formulation specification on the current manufacturer page. Clinical benefit claims should remain under review.",
-      "products": [
-        "v-glutation",
-        "v-glutation-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed RCT",
@@ -519,17 +467,8 @@
       "summary": "NIH ODS notes that caffeine can reduce perceived fatigue and help sustain exercise intensity, with the clearest support for endurance and some intermittent high-intensity activities. It is not a universal strength or power enhancer.",
       "studied_context": "Sports-performance guidance commonly discusses about 2–6 mg/kg taken before exercise. Lower amounts can work in some people, and higher doses generally increase adverse effects without reliably improving performance further.",
       "safety": "Caffeine can cause insomnia, anxiety, jitteriness, stomach symptoms and a fast or irregular heartbeat. The FDA says up to 400 mg a day is not generally linked to negative effects for most adults, but some conditions and medicines make people more sensitive. If you are pregnant, trying to get pregnant, breastfeeding, or have a health condition, ask your clinician whether to limit it. Medical experts advise against energy drinks for children and teens. Pure powdered caffeine is dangerous: one tablespoon can be fatal. Total intake from all sources matters, especially in products containing coffee, guarana, green tea or yerba mate.",
-      "product_directness": "Several current products contain coffee or other caffeine sources, but manufacturer pages generally do not publish total caffeine content. Trial-equivalent performance or safety claims therefore cannot be assigned to those finished products.",
-      "products": [
-        "lattekaffe",
-        "nourish-plus",
-        "v-italay",
-        "v-lovkafe",
-        "v-neurokafe",
-        "v-nrgy",
-        "v-organex",
-        "v-thermokafe"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -576,10 +515,8 @@
       "summary": "Recent randomized-trial meta-analyses suggest L-theanine may improve some reaction-time or attention outcomes, and theanine plus caffeine may produce small cognitive or mood benefits. Other cognitive measures are unchanged, and clinical significance remains uncertain.",
       "studied_context": "Recent meta-analytic findings include acute testing after single doses, often around 200 mg for L-theanine alone. Combination studies vary in both theanine and caffeine amounts.",
       "safety": "Short randomized trials generally report good tolerability, but the evidence base is much smaller than for established nutrients or caffeine and does not establish long-term safety across all populations.",
-      "product_directness": "V NRGY lists L-theanine and caffeine sources but does not publish their amounts. The site should not claim that the finished product reproduces the doses or effects studied in L-theanine/caffeine trials.",
-      "products": [
-        "v-nrgy"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed systematic review/meta-analysis",
@@ -616,12 +553,8 @@
       "summary": "Systematic reviews report mixed results. Some analyses find small fatigue benefits in selected populations, while pooled overall fatigue and physical-performance outcomes are inconsistent. Cognitive findings are also outcome- and preparation-specific, so results should not be generalized across ginseng products.",
       "studied_context": "Ginseng preparations differ substantially in extraction method and ginsenoside content. Findings from one preparation should not be generalized to an unspecified ginseng extract.",
       "safety": "Short-term oral use appears generally tolerated for many adults, but insomnia is common. NCCIH notes possible drug interactions, blood-clotting concerns, blood-sugar effects, autoimmune concerns, and pregnancy cautions.",
-      "product_directness": "V-LOVKAFE, V-NEUROKAFE, and V THERMOKAFE list Panax ginseng, but the current manufacturer pages do not publish extract standardization or dose. Trial findings cannot be assigned directly to these products.",
-      "products": [
-        "v-lovkafe",
-        "v-neurokafe",
-        "v-thermokafe"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -663,10 +596,8 @@
       "summary": "NIH ODS describes arginine performance findings as limited and conflicting. Newer meta-analyses report possible improvements in selected aerobic/anaerobic tests and VO2max, but effects vary by protocol and some pooled analyses show substantial heterogeneity. The evidence is not strong enough to treat arginine as a broadly reliable ergogenic aid.",
       "studied_context": "Clinical studies have commonly used about 2–20 g/day, often far above the amount that can be inferred from a multi-ingredient product with no disclosed dose.",
       "safety": "People who have had a heart attack should not take arginine unless their doctor says so. In a trial of 153 people who had just had one, 6 people on arginine died within 6 months and none on placebo, and enrollment was stopped. For others, short-term studies suggest up to about 9 g/day is generally tolerated, while higher doses more often cause gastrointestinal symptoms and can modestly lower blood pressure. Long-term high-dose safety is uncertain.",
-      "product_directness": "V-NITRO lists L-arginine but does not publish its amount. A nitric-oxide, pump, strength, or performance benefit cannot be inferred from ingredient presence alone.",
-      "products": [
-        "v-nitro"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -726,10 +657,8 @@
       "summary": "NIH ODS states that research does not provide strong support for citrulline or citrulline malate as an ergogenic aid. A systematic review/meta-analysis found mixed evidence for acute strength and power outcomes.",
       "studied_context": "Many positive studies use citrulline malate rather than plain L-citrulline, sometimes around 8 g shortly before resistance exercise. These formulations are not interchangeable by name alone.",
       "safety": "Short-term studies report relatively few problems, though gastrointestinal discomfort occurs. Long-term supplemental safety is not well established.",
-      "product_directness": "V-NITRO lists L-citrulline but does not publish its dose or a citrulline-malate formulation. The finished product should not inherit results from 8 g citrulline-malate trials.",
-      "products": [
-        "v-nitro"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -766,10 +695,8 @@
       "summary": "Evidence is formulation-specific. A meta-analysis of oral glucosamine sulfate found a small-to-moderate reduction in osteoarthritis pain with little effect on joint-space narrowing, while authoritative guidance and other evidence remain inconsistent. Prescription crystalline glucosamine sulfate should not be treated as interchangeable with unspecified glucosamine products.",
       "studied_context": "Glucosamine sulfate, glucosamine hydrochloride, and pharmaceutical-grade preparations should not be treated as interchangeable. Dose and formulation are central to evidence interpretation.",
       "safety": "Large osteoarthritis trials have not identified major safety problems, but glucosamine may affect blood glucose in some people and may increase bleeding risk with warfarin.",
-      "product_directness": "V-ITADOL lists glucosamine without a published form or dose. Its finished-product effect on osteoarthritis pain or joint function remains unverified.",
-      "products": [
-        "v-itadol"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -806,14 +733,8 @@
       "summary": "The evidence base remains small. A meta-analysis including MSM/DMSO trials did not find a clinically meaningful reduction in osteoarthritis pain, and authoritative reviews continue to conclude that reliable efficacy conclusions cannot be drawn.",
       "studied_context": "Small studies use different doses, durations, and combination products, making generalized efficacy claims unreliable.",
       "safety": "The limited evidence base also limits confidence about uncommon adverse effects and long-term use, especially in multi-ingredient products.",
-      "product_directness": "V-ASCULAX, V-CURCUMAX, V-DAILY, V-ITADOL, and V-DAILY SACHET list MSM, but current manufacturer pages do not establish a study-matched MSM dose. Finished-product joint or pain claims remain unsupported.",
-      "products": [
-        "v-asculax",
-        "v-curcumax",
-        "v-daily",
-        "v-itadol",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -849,10 +770,8 @@
       "summary": "A 2024 umbrella review found no convincing evidence that valerian treats insomnia, although some reviews report subjective sleep-quality improvement. Objective sleep outcomes, preparations, and study quality remain inconsistent.",
       "studied_context": "Short-term studies commonly use valerian root preparations at roughly 300–600 mg/day, but extracts and preparations vary.",
       "safety": "Short-term use appears generally tolerated in many adults, but long-term safety is unknown. Sedative effects, withdrawal after chronic use, and rare liver injury reports warrant caution.",
-      "product_directness": "V-ITALAY lists valerian but does not publish a valerian dose or standardized extract. A sleep or insomnia efficacy claim cannot be assigned to the finished product.",
-      "products": [
-        "v-italay"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -890,10 +809,8 @@
       "summary": "The 2014 Cochrane review found that echinacea products had not been shown to provide clear treatment benefit for colds, though a weak preventive effect from some preparations remained possible. Species, plant parts, and extraction methods vary widely, limiting generalization across products.",
       "studied_context": "Clinical trials use different Echinacea species and preparations. Without species, plant part, extract, and dose information, direct comparison to the research is weak.",
       "safety": "Short-term use is likely safe for many adults, but gastrointestinal effects and allergic reactions can occur. Drug interactions are possible, and evidence in children, pregnancy, and breastfeeding is limited.",
-      "product_directness": "V-ITALBOOST lists echinacea but does not publish species, plant part, extract standardization, or dose. Finished-product cold or immune claims therefore remain unverified.",
-      "products": [
-        "v-italboost"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -929,10 +846,8 @@
       "summary": "Senna is a stimulant laxative with human evidence supporting increased bowel movements and symptom improvement in constipation. That pharmacologic laxative effect is distinct from claims of systemic detoxification, fat loss, or generalized cleansing.",
       "studied_context": "Senna products vary in sennoside content and dosing. Short-term constipation use is distinct from prolonged use or multi-herb detox regimens.",
       "safety": "Senna is generally tolerated when used as recommended for short periods, but high doses or prolonged use can cause adverse effects and has been associated with clinically apparent liver injury.",
-      "product_directness": "V-TEDETOX contains senna leaf and senna extract, but the current manufacturer page does not publish sennoside content or dose. The site should not imply a predictable laxative effect or a detox benefit from ingredient presence alone.",
-      "products": [
-        "v-tedetox"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCBI LiverTox",
@@ -975,12 +890,8 @@
       "summary": "Systematic reviews of randomized trials have not shown reliable improvements in mortality, liver histology, or clinically meaningful liver-function outcomes. Evidence remains insufficient to support broad liver-treatment or detox claims.",
       "studied_context": "Milk-thistle extracts differ in silymarin content and composition. Evidence from a standardized extract should not be generalized to unspecified milk-thistle powder.",
       "safety": "Oral use is usually well tolerated, with digestive symptoms most common. Allergic reactions and supplement-quality problems can occur, and drug interactions are possible.",
-      "product_directness": "V-ORGANEX and V-TEDETOX list milk thistle, but the current manufacturer pages do not publish silymarin standardization or dose. Liver-support efficacy remains unverified.",
-      "products": [
-        "v-organex",
-        "v-tedetox",
-        "zilara-heavy-metal-toxin-binder"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -1023,12 +934,8 @@
       "summary": "NCCIH notes that alpha-lipoic acid may reduce pain associated with diabetic neuropathy but has not been shown to be helpful for blood-sugar control. A 2023 meta-analysis of oral ALA found improvements in symptom scores but not several objective neurologic measures.",
       "studied_context": "Diabetic-neuropathy trials often use hundreds of milligrams per day, including 600–1,800 mg/day in oral studies. Outcomes and studied populations should not be generalized to healthy users.",
       "safety": "ALA can cause stomach upset and may add to the effect of diabetes medicines. Rarely, it has been linked to insulin autoimmune syndrome, in which the body makes antibodies to insulin and blood sugar can drop suddenly, even in people without diabetes. In 2021 the European Food Safety Authority reviewed 49 case reports and said ALA supplements likely raise this risk in people with certain genes. In all 49 cases it cleared up within weeks to months after stopping. Shakiness, sweating or confusion while taking ALA needs prompt medical care.",
-      "product_directness": "NOURISH+, S-BALANCE, and VITALPRO list alpha-lipoic acid but do not publish a study-matched ALA dose. Finished-product neuropathy, glucose, or weight claims remain unverified.",
-      "products": [
-        "nourish-plus",
-        "s-balance",
-        "vitalpro"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -1071,13 +978,8 @@
       "summary": "Recent meta-analyses report favorable outcomes for some heart-failure endpoints and a possible reduction in statin-associated muscle pain, while other reviews have found inconsistent or null effects. Evidence differs by condition, formulation, dose, and study quality, so CoQ10 should not be presented as a general cardiovascular or energy enhancer.",
       "studied_context": "Clinical studies vary widely in dose, disease population, formulation, and treatment duration. CoQ10 presence in a multi-ingredient product is not enough to infer a studied clinical effect.",
       "safety": "Serious adverse effects are uncommon in available data, but mild insomnia or digestive symptoms can occur. CoQ10 may interact with warfarin, insulin, and some cancer treatments.",
-      "product_directness": "NOURISH+, V-DAILY, VITALPRO, and V-DAILY SACHET list CoQ10 but do not publish a study-matched dose. Finished-product cardiovascular, energy, or statin-related claims remain unverified.",
-      "products": [
-        "nourish-plus",
-        "v-daily",
-        "vitalpro",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -1131,11 +1033,8 @@
       "summary": "NCCIH summarizes low-certainty evidence suggesting resveratrol may influence fasting glucose or blood pressure in some people with type 2 diabetes, while other outcomes are neutral and more research is needed.",
       "studied_context": "Trials often use concentrated resveratrol doses far above typical dietary exposure. Dose, formulation, health status, and outcome strongly affect interpretation.",
       "safety": "Oral resveratrol appears generally tolerated in available studies, but it may interact with anticoagulant or antiplatelet drugs and supplements.",
-      "product_directness": "COLLAGEN COMPLEX and NOURISH+ list resveratrol but do not publish a trial-matched dose. Anti-aging, metabolic, or cardiovascular outcomes cannot be inferred from ingredient presence.",
-      "products": [
-        "collagen",
-        "nourish-plus"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NCCIH",
@@ -1157,13 +1056,8 @@
       "summary": "Zinc is an essential nutrient. A 2024 Cochrane review found little or no effect on preventing colds but suggested zinc may shorten the duration of an ongoing cold, with more non-serious adverse events and substantial variation across formulations and study methods.",
       "studied_context": "Cold studies generally use zinc acetate or gluconate lozenges/syrups at substantially higher short-term intakes than typical multivitamin doses. Those results should not be generalized to ordinary oral powders or capsules.",
       "safety": "Too much zinc can cause nausea, vomiting and headaches. Weeks of high doses (50 mg a day or more) can lower copper levels and weaken immune function. The adult upper limit is 40 mg a day from food and supplements together, unless a clinician advises more. Zinc can also block the absorption of some antibiotics (tetracyclines and quinolones) and of penicillamine. Zinc products used inside the nose, such as gels or swabs, may cause a loss of smell that can be permanent, according to NCCIH.",
-      "product_directness": "D-FENZ KIDS, NOURISH+, V-DAILY, and V-DAILY SACHET list zinc, but their use forms and amounts are not equivalent to studied cold lozenges. A cold-treatment claim would be inappropriate.",
-      "products": [
-        "d-fenz-kids",
-        "nourish-plus",
-        "v-daily",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -1205,17 +1099,8 @@
       "summary": "Vitamin C is an essential nutrient. Regular supplementation generally does not prevent colds in the general population, but systematic reviews find modest reductions in cold duration and, in some analyses, severity. Starting vitamin C only after symptoms begin has not shown consistent benefit.",
       "studied_context": "Common-cold evidence often examines regular intake of at least 200 mg/day, with larger effects in people exposed to extreme physical stress or with marginal vitamin C status.",
       "safety": "High oral doses can cause diarrhea, nausea, and abdominal cramps. The adult tolerable upper intake level is 2,000 mg/day, and high doses can worsen iron overload in people with hemochromatosis.",
-      "product_directness": "Several current products list vitamin C, but most do not publish a dose that can be matched to specific trials. Ingredient presence supports a nutrient-content statement, not a finished-product cold, immune, collagen, or antioxidant efficacy claim.",
-      "products": [
-        "collagen",
-        "d-fenz-kids",
-        "genius-shake-kids",
-        "v-curcumax",
-        "v-glutation",
-        "v-nrgy",
-        "v-glutation-plus",
-        "v-daily-sachet"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "NIH ODS",
@@ -1257,10 +1142,8 @@
       "summary": "A 2021 systematic review and meta-analysis of randomized trials found lemon balm improved anxiety and depressive symptom scores compared with placebo, but the authors stressed high heterogeneity, a small number of trials and differing methods. Evidence for sleep rests on a few small trials with mixed results. A lemon balm cream has some trial support for cold sores, and the largest trial of an extract for cognition in older adults (323 people, 96 weeks) found no benefit. The EMA accepts Melissa leaf as a traditional herbal medicine for mild mental stress, sleep and mild digestive complaints, based on long-standing use rather than clinical trials.",
       "studied_context": "Clinical studies use varied Melissa officinalis preparations, doses, durations and populations. Many trials tested leaf extracts for 2 to 12 weeks in specific patient groups; single-dose studies were done in healthy volunteers. The evidence does not establish interchangeability between leaf tea, standardized extracts, extracts made from other plant parts, creams, essential oil or combination products.",
       "safety": "The EMA monograph lists no known side effects for traditional leaf preparations and warns that lemon balm may impair the ability to drive and use machines. LactMed describes it as generally well tolerated in adults, with nausea, vomiting, abdominal pain, dizziness and wheezing reported occasionally; LiverTox reports no link to liver injury. The EMA does not recommend use in pregnancy or breastfeeding, or in children under 12, for lack of data, and lists no interaction data. Laboratory and animal studies indicate a water extract may inhibit thyroid-stimulating hormone; the clinical relevance is unknown. Long-term safety is not established for all extracts or doses.",
-      "product_directness": "V-CONTROL lists 'lemon balm fruit extract' without dose or standardization. The reviewed EMA monograph centers on Melissa leaf and the clinical literature uses varied preparations, so direct applicability to the finished product is not established.",
-      "products": [
-        "v-control"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "European Medicines Agency",
@@ -1340,13 +1223,8 @@
       "summary": "A GRADE-assessed systematic review and meta-analysis of randomized trials reported modest reductions in systolic and diastolic blood pressure, particularly in several higher-risk subgroups. The authors still noted a low number of studies and participants and an unresolved dose-response relationship.",
       "studied_context": "Randomized trials use different spirulina preparations, doses, populations, and intervention durations. Blood-pressure findings should not be generalized to unrelated outcomes or to products with undisclosed amounts.",
       "safety": "LiverTox reports that controlled trials generally have not shown liver enzyme elevations or clinically apparent liver injury, but rare possible liver-injury reports exist. Commercial spirulina can also be contaminated with toxin-producing cyanobacteria, making product quality relevant. Published case reports also describe rare but serious problems in people taking spirulina: severe allergic reactions, including one in a 17-year-old after his first tablet, a case of muscle breakdown (rhabdomyolysis), and autoimmune disease that started or got worse. Some of these people took mixed products, and a case report usually can't prove the cause. People with an autoimmune disease should ask their clinician first. Trouble breathing, swelling of the face or throat, severe muscle pain or dark urine needs emergency care.",
-      "product_directness": "V-CONTROL lists spirulina algae extract but does not disclose the amount, extract characterization, or contaminant testing on the tracked manufacturer page. Trial results therefore cannot be directly assigned to the product.",
-      "products": [
-        "v-control",
-        "nourish-plus",
-        "zilara-heavy-metal-toxin-binder",
-        "zilara-cocoblue"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed GRADE-assessed systematic review/meta-analysis",
@@ -1400,10 +1278,8 @@
       "summary": "A systematic review and meta-analysis of randomized trials found no significant effect on body weight, while some secondary body-composition, blood-pressure, and cholesterol outcomes favored Opuntia. Small controlled studies also report acute postprandial glucose effects, but preparations and doses vary substantially.",
       "studied_context": "Studies use whole or steamed nopal, cladodes, fruit-skin/cladode extracts, or other Opuntia preparations. Food-scale doses and standardized extracts are not interchangeable.",
       "safety": "The meta-analysis reported adverse events including gastric intolerance and flu-like symptoms. The reviewed evidence is too heterogeneous to establish a single safety profile for all concentrated extracts and doses.",
-      "product_directness": "V-CONTROL lists 'nopal leaf powder' without an amount. Reviewed studies use Opuntia foods, cladodes, or characterized extracts, so formulation and dose matching to V-CONTROL cannot be established.",
-      "products": [
-        "v-control"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed systematic review/meta-analysis",
@@ -1440,10 +1316,8 @@
       "summary": "Systematic reviews and meta-analyses of randomized trials generally report reductions in systolic and diastolic blood pressure, especially in people with elevated baseline blood pressure. Lipid and glycemic findings are more variable, and long-term therapeutic-dose safety and optimal dosing remain incompletely defined.",
       "studied_context": "Trials use Hibiscus sabdariffa beverages, teas, extracts, and varying doses for several weeks or longer. Effects are population- and preparation-dependent.",
       "safety": "A recent umbrella review did not find an overall increase in side effects, but it said long-term safety at the amounts used in trials needs more study. Hibiscus has not been shown to be safe in pregnancy or while breastfeeding, and the Drugs.com professional monograph says to avoid it then. It can lower blood pressure, so it may add to the effect of blood pressure medicine. It can also change how the body handles some medicines. In a 1994 study in healthy men, taking the malaria drug chloroquine with a hibiscus drink cut the amount that reached the blood by about 70%. If you take any medicine, ask your pharmacist or clinician before using hibiscus.",
-      "product_directness": "V-ITAREN lists hibiscus ('Jamaica grass') but does not disclose the plant part, preparation, standardization, or dose. Blood-pressure trial results therefore cannot be assigned directly to the finished product.",
-      "products": [
-        "v-itaren"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed umbrella review/meta-analysis",
@@ -1491,13 +1365,8 @@
       "summary": "A 2025 GRADE-assessed meta-analysis of randomized trials found no significant effect on most cardiometabolic outcomes and rated certainty very low. A modest diastolic blood-pressure signal was not robust in sensitivity analysis. Small individual trials likewise show inconsistent, non-dose-dependent effects.",
       "studied_context": "Trials use different Moringa oleifera leaf powders or preparations, doses, populations, and durations. Many studies are small and heterogeneous.",
       "safety": "The small and heterogeneous randomized-trial evidence base does not provide strong long-term safety certainty for concentrated or high-dose preparations. Memorial Sloan Kettering Cancer Center says people who are pregnant or breastfeeding should avoid moringa. Published case reports also describe rare but serious reactions after eating moringa leaves: a severe allergic reaction (anaphylaxis) and a severe skin reaction called Stevens-Johnson syndrome. Trouble breathing, swelling of the face or throat, or a blistering rash needs emergency care.",
-      "product_directness": "V-ITAREN lists moringa leaf without a disclosed amount or preparation details. The current low-certainty human evidence cannot establish finished-product cardiometabolic efficacy.",
-      "products": [
-        "v-itaren",
-        "nourish-plus",
-        "v-nitro",
-        "zilara-cocoblue"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed GRADE-assessed meta-analysis",
@@ -1537,13 +1406,10 @@
       "name": "Dandelion (Taraxacum officinale)",
       "posture": "Traditional-use support exists for urinary and gastrointestinal indications, but direct human efficacy evidence is sparse and plant-part specific.",
       "summary": "EU regulators accept dandelion root and leaf as traditional herbal medicines for minor digestive and urinary complaints, based on long-standing use rather than clinical trials. A 17-person, one-day pilot of a fresh leaf extract reported short-term increases in urination. A 2023 report on 37 women with a breast infection found no clear difference in fever or pain between granules made mostly from dandelion extract and an antibiotic, but it was too small to show that they work equally well. NCCIH states there is no compelling scientific evidence supporting dandelion for any health condition.",
-      "studied_context": "The human diuretic pilot used a fresh leaf hydroethanolic extract (8 mL three times in one day) with no placebo group. No human trial of dandelion root, dandelion tea or roasted-root 'coffee' was found in a PubMed search on 2026-11-10. V-ITAREN lists dandelion root, which is a different plant part and should not inherit the leaf-extract result.",
+      "studied_context": "The human diuretic pilot used a fresh leaf hydroethanolic extract (8 mL three times in one day) with no placebo group. No human trial of dandelion root, dandelion tea or roasted-root 'coffee' was found in a PubMed search on 2026-11-10. Dandelion root is a different plant part and should not inherit the leaf-extract result.",
       "safety": "Dandelion in food amounts is considered likely safe (NCCIH) and is generally recognized as safe as a food (LactMed). It can rarely cause allergic reactions, diarrhea and gastrointestinal upset. EMA monographs contraindicate use in people allergic to Asteraceae plants, advise against the root in bile duct obstruction, cholangitis, liver disease or gallstones, and advise against the leaf in renal failure, diabetes or heart failure because of possible hyperkalemia. Use is not recommended in pregnancy, breastfeeding or children under 12 for lack of data. NCCIH notes theoretical interactions with antidiabetes, anticoagulant, antiplatelet and diuretic drugs. Memorial Sloan Kettering adds possible effects on drugs processed by CYP1A2, CYP3A4 or UGT (animal and lab data) and a case report of toxic immunosuppressant levels after a herbal tea containing dandelion. The Cerner Multum herb monograph advises medical advice before combining dandelion with lithium, quinolone antibiotics, blood thinners or diuretics. No interaction has been confirmed in a human study.",
-      "product_directness": "V-ITAREN lists dandelion root. The direct human diuretic pilot reviewed here studied leaf extract, not root, and V-ITAREN does not disclose dose or extraction details. Product-level efficacy is therefore unverified.",
-      "products": [
-        "v-itaren",
-        "zilara-heavy-metal-toxin-binder"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "National Center for Complementary and Integrative Health",
@@ -1599,11 +1465,8 @@
       "summary": "A randomized crossover trial in 36 healthy men found an acute diuretic effect with a standardized dried extract. A separate small randomized trial in stage-I hypertension reported blood-pressure reductions similar to hydrochlorothiazide over three months. These findings require replication and should not be generalized across unstandardized horsetail products.",
       "studied_context": "The human trials used a standardized dry Equisetum arvense extract at 900 mg/day. One was a four-day crossover diuretic study in healthy men; the other was a three-month trial in 58 people with stage-I hypertension.",
       "safety": "The small trials reported few minor adverse events and no major laboratory toxicity over the studied periods. NIH's LiverTox rates horsetail a probable rare cause of liver injury, and discourages high, long-term doses for people who already have liver disease. The European Medicines Agency (EMA) says people who have been told to limit fluids, such as those with severe heart or kidney disease, should not use it to increase urine flow. The EMA says its safety in pregnancy and while breastfeeding has not been established, and neither has its use in children under 12. It also lists allergic reactions, such as a rash or swelling of the face. Horsetail contains an enzyme that breaks down vitamin B1 (thiamine), according to MedlinePlus, which also says it might lower potassium and might raise lithium levels. If you take lithium, a diuretic or another medicine, ask your pharmacist or clinician first.",
-      "product_directness": "V-ITAREN lists horsetail without dose or extract standardization. The 900 mg/day standardized-extract trial results cannot be assigned directly to this finished product.",
-      "products": [
-        "v-itaren",
-        "v-asculax"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed randomized double-blind clinical trial",
@@ -1646,10 +1509,8 @@
       "summary": "Two large randomized trials have tested uva ursi extract in women with suspected uncomplicated UTI. In a 382-woman UK trial it did not improve urinary symptoms or significantly reduce antibiotic use compared with placebo. In a 398-woman German trial, starting with uva ursi instead of fosfomycin cut antibiotic courses by 63.6% but failed symptom non-inferiority, with eight pyelonephritis cases against two (p = 0.067). The EMA accepts bearberry leaf only as a traditional remedy for symptoms of mild recurrent lower UTI in adult women, for no more than one week, and describes the human evidence as very poor. No human trials were found for diuretic, weight-loss or kidney-stone claims.",
       "studied_context": "The clinical trials involved adult women with suspected uncomplicated urinary tract infection and used defined uva ursi extracts with a known arbutin content for 3 to 5 days. The results concern strategies for treating a symptomatic UTI. They do not cover men, children, pregnancy, long-term use, tea, or general urinary wellness and diuretic claims.",
       "safety": "The EMA monograph lists nausea, vomiting and stomach ache, notes possible greenish-brown urine, limits use to one week, contraindicates use in kidney disorders, and does not recommend use in pregnancy, breastfeeding, men, or anyone under 18. In the German trial, eight women starting on uva ursi developed pyelonephritis against two on fosfomycin. LactMed advises avoiding uva ursi during breastfeeding; LiverTox reports no specific link to liver injury. Isolated case reports describe bull's-eye maculopathy after three years of use and severe hyponatremia during a high-fluid herbal detox regimen. Uva ursi should not be presented as a substitute for standard UTI evaluation or treatment. Fever, back or side pain, blood in the urine or worsening symptoms can signal a kidney infection and need prompt medical care. Anyone who has reacted to bearberry before should avoid it or ask a clinician first. No drug interactions have been reported, but anyone taking it with a medicine should tell their prescriber or pharmacist.",
-      "product_directness": "V-ITAREN lists uva ursi leaf but does not disclose the arbutin content or dose used in the reviewed trials. The product therefore cannot be assumed to reproduce the trial exposure or outcome.",
-      "products": [
-        "v-itaren"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "European Medicines Agency",
@@ -1709,12 +1570,8 @@
       "summary": "Fulvic acid is the water-soluble fraction of humic substances from soil, peat and similar deposits. A 2018 review described the research as minimal. Human studies of fulvic acid itself are limited to a one-week safety study in 30 men and a four-week eczema cream trial in 36 people, both using a laboratory-made carbohydrate-derived form. Shilajit, a resin containing fulvic acid, has small trials for testosterone, a collagen marker and bone density, which cannot be attributed to fulvic acid alone. No human trials were found for mineral absorption, detoxification, energy, gut health or weight loss.",
       "studied_context": "Human studies of fulvic acid itself used a laboratory-made form for one week by mouth or four weeks on the skin. Shilajit trials used purified extracts at 250 to 1,000 mg a day for 8 to 48 weeks. No trial has tested soil-derived fulvic mineral drops or powders.",
       "safety": "A one-week oral study reported no severe adverse events. Fulvic acid materials from natural deposits vary in composition and may contain heavy metals; a 2022 analysis found lead, arsenic and mercury above permitted limits in shilajit samples. Long-term use, pregnancy, breastfeeding and use in children have not been studied.",
-      "product_directness": "Three Zilara products list fulvic acid. Zilara Fulvic Minerals states 350 mg of plant-derived fulvic acid per scoop and links a certificate of analysis with heavy-metal results for one batch. No clinical trial has tested any of these products, so trial results cannot be assigned to them.",
-      "products": [
-        "zilara-fulvic-minerals",
-        "zilara-fulvic-mineral-drops",
-        "zilara-heavy-metal-toxin-binder"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed review",
@@ -1763,10 +1620,8 @@
       "summary": "Black walnut hull is the green outer husk of the black walnut fruit, sold mainly in parasite-cleanse products. No human trial of the hull was found for parasites or any other use. Laboratory studies show that juglone, a compound in the hull, has antimicrobial activity in cell and microbe tests. The two human trials found tested eating the nut. One (36 people, 30 days) gave mixed results for black walnuts. In the other (30 people, single meals), people felt fuller after black walnuts.",
       "studied_context": "No clinical study has tested black walnut hull in people, so there is no studied dose, duration or preparation. Laboratory studies used purified juglone or husk extracts on cells and microbes.",
       "safety": "Side effects have not been measured in a trial. Juglone reduced the survival of human skin cells and impaired early mouse embryo development in laboratory studies. Black walnut juice stains skin and dermatitis has been reported. Walnuts are a leading cause of tree-nut allergy and black walnut allergens have been identified. Avoid with walnut or tree-nut allergy, in pregnancy and breastfeeding, and in children.",
-      "product_directness": "Zilara ParaCleanse, a loose-leaf tea, lists black walnut hull with wormwood, clove bud, rooibos, green tea and chicory root, without amounts on its product page. No clinical trial has tested the product or the combination.",
-      "products": [
-        "zilara-paracleanse"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed laboratory study",
@@ -1827,10 +1682,8 @@
       "summary": "Black seed (Nigella sativa) has been tested in many randomized trials. Pooled analyses found lower fasting blood sugar and HbA1c (30 trials), improved lipids (34 trials, 2,278 participants), blood pressure lower by about 3.3/2.8 mmHg (11 trials averaging 8.3 weeks) and about 1.76 kg more weight loss than placebo (10 trials). Results vary widely between trials, and no reviewed trial measured clinical outcomes such as heart attacks or diabetes complications.",
       "studied_context": "Trials mostly enrolled adults with type 2 diabetes, metabolic syndrome, high cholesterol, raised blood pressure or fatty liver, using oil, powder or extract at varying doses; the blood pressure trials averaged about 8 weeks. Results may not apply to healthy people, other preparations or long-term use.",
       "safety": "LiverTox describes black cumin as well tolerated and not associated with liver injury. LactMed notes that black seed oil can cause allergic contact dermatitis and found no data on breast milk or infants. Rare case reports describe rhabdomyolysis with kidney injury and a possible bleeding complication in a patient also taking antiplatelet drugs and chemotherapy. Black seed lowers blood sugar and blood pressure, so people on medicines for either should consult a clinician.",
-      "product_directness": "Zilara Black Seed Oil lists a single ingredient, cold-pressed black cumin seed oil (Nigella sativa), in 1-ounce bottles; the manufacturer states a minimum of 5% thymoquinone. Trials used different oils, powders and extracts at different doses, so their results cannot be assumed to match this product.",
-      "products": [
-        "zilara-black-seed-oil"
-      ],
+      "product_directness": "Ingredient research alone does not establish finished-product efficacy.",
+      "products": [],
       "sources": [
         {
           "type": "PubMed systematic review/meta-analysis",

@@ -4,8 +4,8 @@ const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:a
 const read = file => fs.readFileSync(new URL('../'+file, require('node:url').pathToFileURL(__filename)), 'utf8');
 const products = Object.values(JSON.parse(read('products-data.json')).products);
 const ingredients = Object.keys(JSON.parse(read('ingredient-evidence.json')).ingredients);
-const paused = products.filter(p=>new URL(p.shopUrl).hostname === 'vitalhealthglobal.com');
-const retired = products.filter(p=>!paused.includes(p));
+const paused = products.filter(p=>p.first_batch === true);
+const retired = products.filter(p=>p.first_batch === false);
 const marker = new RegExp(['vitalhealthglobal','vital health','nourish\\+','performance\\+', ...paused.map(p=>p.name.replace(/[- ]/g,'[- ]?'))].join('|'),'i');
 async function audit(source=read('worker.js'), file=read) {
   let handler;
@@ -66,8 +66,8 @@ async function audit(source=read('worker.js'), file=read) {
   }
 
   const results = async query => JSON.parse(await expect('/api/v1/search?q=' + encodeURIComponent(query), 200)).results;
-  for (const {slug, url} of products) {
-    assert.equal(url, '/products/' + slug);
+  for (const {slug} of products) {
+    const url = '/products/' + slug;
     for (const path of [url, url.toUpperCase() + '/?utm_source=test', '/go/' + slug,
                          '/api/v1' + url, '/' + slug + '/', '/articles/' + slug + '-benefits.html']) {
       const api = path.startsWith('/api/');
