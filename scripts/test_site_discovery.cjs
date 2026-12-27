@@ -9,7 +9,7 @@ const external = 'https://supplementintel.beehiiv.com/subscribe';
 const origin = 'https://content.example/';
 const worker = readFile(new URL('worker.js', root), 'utf8');
 
-async function openWorker({ catalog, now = Date.now } = {}) {
+async function openWorker({ catalog, content, now = Date.now } = {}) {
   let handler;
   vm.runInNewContext(await worker, {
     URL, URLSearchParams, Response, CONTENT_BASE: origin,
@@ -18,6 +18,10 @@ async function openWorker({ catalog, now = Date.now } = {}) {
     async fetch(request, init) {
       if (catalog && typeof request === 'string' && request.startsWith(origin + 'ingredient-evidence.json')) {
         return catalog(init);
+      }
+      if (content && typeof request === 'string' && request.startsWith(origin)) {
+        const answer = await content(request, init);
+        if (answer) return answer;
       }
       if (typeof request === 'string' && request.startsWith(origin)) {
         return new Response(await readFile(new URL(new URL(request).pathname.slice(1), root), 'utf8'));
@@ -418,6 +422,71 @@ test('a failed refresh preserves the last good snapshot and allows the next requ
   assert.deepEqual(await load(), first);
   assert.equal(attempts.length, 3);
   assert.equal(attempts[0].cacheTtlByStatus['300-599'], -1);
+});
+
+const contentPaths = ['/ingredients', '/ingredients/magnesium', '/glp-1/oral-glp-1', '/corrections', '/robots.txt',
+  '/images/og/supplement-intelligence-default.png', '/api/v1/ingredients'];
+
+test('a file that GitHub refuses once is asked for again and the visitor sees the page', async () => {
+  for (const refuse of [() => new Response('busy', { status: 503 }), () => { throw new Error('connection lost'); }]) {
+    for (const path of contentPaths) {
+      const asked = new Map();
+      const page = await openWorker({
+        content(url) {
+          const file = new URL(url).pathname;
+          asked.set(file, [...(asked.get(file) || []), url]);
+          return asked.get(file).length === 1 ? refuse() : null;
+        },
+      });
+      const response = await page(path);
+      assert.equal(response.status, 200, path);
+      assert.doesNotMatch(await response.text(), /Temporarily unavailable/);
+      assert.ok(asked.size > 0, path);
+      for (const urls of asked.values()) {
+        assert.equal(urls.length, 2, path);
+        assert.notEqual(urls[0], urls[1], 'a retry must not reuse an address that may hold a saved refusal');
+      }
+    }
+  }
+});
+
+test('repeated refusals stop after three tries and nobody saves the error page', async () => {
+  for (const path of contentPaths) {
+    const asked = new Map();
+    const page = await openWorker({
+      content(url) {
+        const file = new URL(url).pathname;
+        asked.set(file, (asked.get(file) || 0) + 1);
+        return new Response('busy', { status: 503 });
+      },
+    });
+    const response = await page(path);
+    assert.equal(response.status, 503, path);
+    assert.equal(response.headers.get('cache-control'), 'no-store', path);
+    assert.deepEqual([...new Set(asked.values())], [3], path);
+  }
+});
+
+test('a missing file is not asked for again', async () => {
+  let asked = 0;
+  const page = await openWorker({ content() { asked += 1; return new Response('404: Not Found', { status: 404 }); } });
+  await page('/images/og/not-in-the-repo.png');
+  assert.equal(asked, 1);
+});
+
+test('Cloudflare is told to save good copies of pages and images, and never a refusal', async () => {
+  for (const [path, seconds] of [['/ingredients', 3600], ['/glp-1/oral-glp-1', 3600], ['/images/og/supplement-intelligence-default.png', 86400]]) {
+    const settings = [];
+    const page = await openWorker({ content(url, init) { settings.push(init.cf); return null; } });
+    assert.equal((await page(path)).status, 200);
+    assert.ok(settings.length > 0, path);
+    for (const cf of settings) {
+      assert.equal(cf.cacheTtl, undefined, 'a plain cacheTtl saves refusals too');
+      assert.equal(cf.cacheEverything, true, path);
+      assert.equal(cf.cacheTtlByStatus['200-299'], seconds, path);
+      assert.equal(cf.cacheTtlByStatus['300-599'], -1, path);
+    }
+  }
 });
 
 test('late results and errors cannot overwrite a new search or cleared input', async () => {

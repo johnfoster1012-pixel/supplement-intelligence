@@ -28,6 +28,32 @@ function contentUrl(path) {
   return GITHUB_RAW_BASE + path + separator + 'si_rev=' + CONTENT_CACHE_NAMESPACE;
 }
 
+// GitHub sometimes refuses a request for a moment, so a refused file is asked for again.
+// Each try has its own address, in case a cache still holds an old answer for the last one.
+const CONTENT_TRIES = 3;
+
+async function fetchContent(path, cf) {
+  for (let attempt = 1; ; attempt++) {
+    const isLast = attempt === CONTENT_TRIES;
+    try {
+      const res = await fetch(contentUrl(path) + (attempt > 1 ? '&try=' + attempt : ''), {
+        headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' },
+        cf,
+      });
+      if (res.status < 500 || isLast) return res;
+      await res.body?.cancel();
+    } catch (err) {
+      if (isLast) throw err;
+    }
+  }
+}
+
+// Cloudflare saves good copies only. A plain cacheTtl saves refusals too, and showed one
+// to every visitor nearby for up to an hour.
+function saveGoodCopies(seconds) {
+  return { cacheEverything: true, cacheTtlByStatus: { '200-299': seconds, '300-599': -1 } };
+}
+
 const VALID_INGREDIENT_SLUGS = new Set([
   'alpha-lipoic-acid',
   'ashwagandha',
@@ -767,7 +793,7 @@ ${script}
 // Fetches a repo file as text. Returns { body } on success or { error: Response }.
 async function fetchRaw(path) {
   try {
-    const res = await fetch(contentUrl(path), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 3600 } });
+    const res = await fetchContent(path, saveGoodCopies(3600));
     if (!res.ok) return { error: new Response('Temporarily unavailable', { status: 503, headers: textHeaders({ 'Cache-Control': 'no-store' }) }) };
     return { body: normalizeText(await res.text()) };
   } catch (err) {
@@ -800,7 +826,7 @@ const IMAGE_TYPES = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', w
 async function handleImage(request, repoPath, ext) {
   let res;
   try {
-    res = await fetch(contentUrl(repoPath), { headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' }, cf: { cacheTtl: 86400 } });
+    res = await fetchContent(repoPath, saveGoodCopies(86400));
   } catch (_) {
     return notFound('Image Not Found');
   }
@@ -973,10 +999,7 @@ async function getIngredientData() {
   const now = Date.now();
   if (cache.ingredientData && (now - cache.ts) < CACHE_TTL) return cache.ingredientData;
   try {
-    const res = await fetch(contentUrl('ingredient-evidence.json'), {
-      headers: { 'User-Agent': 'Supplement-Intelligence-Worker/11.0' },
-      cf: { cacheTtlByStatus: { '200-299': 3600, '300-599': -1 } },
-    });
+    const res = await fetchContent('ingredient-evidence.json', { cacheTtlByStatus: { '200-299': 3600, '300-599': -1 } });
     if (res.ok) {
       const json = await res.json();
       // A partial snapshot must not turn known ingredients into 404s or replace a good cache.
