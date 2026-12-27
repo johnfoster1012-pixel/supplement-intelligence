@@ -1,4 +1,5 @@
-import { search, norm, type Catalog } from "./search";
+import { norm, type Catalog } from "./search";
+import { searchGuides, searchIngredients } from "./discovery";
 import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import packageManifest from "../package.json";
@@ -45,6 +46,21 @@ function logToolEvent(tool: string, status: "success" | "error", startedAt: numb
     duration_ms: Date.now() - startedAt,
     data_version: DATA_VERSION,
   }));
+}
+
+// Log that a tool ran, never its input. Label text and questions can hold health details.
+function logged<Input, Output>(tool: string, run: (input: Input) => Output) {
+  return async (input: Input): Promise<Output> => {
+    const startedAt = Date.now();
+    try {
+      const output = run(input);
+      logToolEvent(tool, "success", startedAt);
+      return output;
+    } catch (error) {
+      logToolEvent(tool, "error", startedAt);
+      throw error;
+    }
+  };
 }
 
 function asToolError(error: unknown) {
@@ -109,14 +125,14 @@ function createServer(): McpServer {
     {
       title: "Search Supplement Intelligence",
       description:
-        "Search reviewed ingredient evidence by name or topic. This tool does not search the open web or recommend supplements.",
+        "Search reviewed ingredient evidence by name, topic or short question. A result can match the ingredient without covering the rest of the question; read its applicability note. This tool does not search the open web or recommend supplements.",
       inputSchema: z.object({
         query: z
           .string()
           .trim()
           .min(2)
           .max(120)
-          .describe("Ingredient or topic, such as creatine, magnesium or sleep."),
+          .describe("Ingredient, topic or short question, such as creatine, sleep or 'does creatine cause weight gain'. Leave out personal health details."),
       }),
       outputSchema: z.object({
         query: z.string(),
@@ -132,7 +148,8 @@ function createServer(): McpServer {
       const startedAt = Date.now();
       try {
         const q = norm(query);
-        const results = search(query, ingredientMap);
+        const results = searchIngredients(query, ingredientMap);
+        const guideCount = results.length ? 0 : searchGuides(query, guides).results.length;
         const output = {
           query: query.trim(),
           query_normalized: q,
@@ -148,7 +165,8 @@ function createServer(): McpServer {
               type: "text",
               text:
                 output.count === 0
-                  ? `No Supplement Intelligence records matched "${query}".`
+                  ? `No Supplement Intelligence records matched "${query}".` +
+                    (guideCount ? ` find_educational_guides has ${guideCount} guide(s) for this search.` : "")
                   : `Found ${output.count} Supplement Intelligence record(s) matching "${query}".`,
             },
           ],
@@ -166,7 +184,7 @@ function createServer(): McpServer {
     {
       title: "Get ingredient evidence",
       description:
-        "Retrieve Supplement Intelligence's reviewed evidence record for one ingredient. Use this for questions about what human evidence supports, studied context, safety, source quality, and whether tracked products directly match the research. This is ingredient-level evidence, not proof of finished-product efficacy.",
+        "Retrieve Supplement Intelligence's reviewed evidence record for one ingredient. Use this for questions about what human evidence supports, studied context, safety and source quality. This is ingredient-level evidence, not proof of finished-product efficacy.",
       inputSchema: z.object({
         slug: z
           .string()
@@ -342,27 +360,28 @@ function createServer(): McpServer {
 
   const guideInput = z.object({ query: z.string().trim().min(2).max(120) });
   server.registerTool("find_educational_guides", {
-    description:"Find published Supplement Intelligence guides on GLP-1, ingredient and peptide topics by title or URL. Guides are not trial evidence.",
+    description:"Find published Supplement Intelligence guides on GLP-1, ingredient and peptide topics by title, address or main subject. Accepts short questions and drug brand names. Guides are not trial evidence.",
     inputSchema:guideInput, annotations:readOnlyAnnotations
-  }, async ({query})=>{
-    const words=norm(query).split(" ").filter(Boolean);
-    const results=guides.filter(g=>words.length>0 && words.every(w=>(" "+norm(g.title+" "+g.url.split("/").slice(3).join(" "))+" ").includes(" "+w+" ")));
-    return toolOutput({count:results.length,results,scope:"published GLP-1, ingredient and peptide guides"});
-  });
+  }, logged("find_educational_guides", ({query}: z.infer<typeof guideInput>)=>{
+    const {results,note}=searchGuides(query,guides);
+    const ingredients=results.length ? 0 : searchIngredients(query,ingredientMap).length;
+    const hint=ingredients ? `No guide matched. search_supplement_intelligence has ${ingredients} ingredient record(s) for this search.` : note;
+    return toolOutput({count:results.length,results,scope:"published GLP-1, ingredient and peptide guides",...(hint?{note:hint}:{})});
+  }));
   server.registerTool("check_supplement_claim", {
     description:"Check exact claim wording against curated outcome assessments. Extract only the label claim, ingredient, product if applicable and measured outcome. Missing coverage is not evidence of no effect.",
     inputSchema:claimInput,annotations:readOnlyAnnotations
-  }, async input=>toolOutput(checkClaim(input,ingredientMap)));
+  }, logged("check_supplement_claim", (input: z.infer<typeof claimInput>)=>toolOutput(checkClaim(input,ingredientMap))));
   server.registerTool("compare_supplement_label", {
     description:"Compare ingredients and quantities transcribed from a label with reviewed research. Mark unreadable values; omit unstated amounts. Only send label facts.",
     inputSchema:labelInput,annotations:readOnlyAnnotations
-  }, async input=>toolOutput(compareLabel(input,ingredientMap)));
+  }, logged("compare_supplement_label", (input: z.infer<typeof labelInput>)=>toolOutput(compareLabel(input,ingredientMap))));
   server.registerTool("analyze_supplement_label", {
     title: "Analyze Supplement Facts",
     description: "Parse pasted Supplement Facts or OCR text and compare disclosed ingredient amounts with reviewed studies. Blend totals are recorded separately from ingredient amounts. Only send label text.",
     inputSchema: supplementLabelToolInput,
     annotations: readOnlyAnnotations,
-  }, async ({ label_text, source_type }) => {
+  }, logged("analyze_supplement_label", ({ label_text, source_type }: z.infer<typeof supplementLabelToolInput>) => {
     const analysis = analyzeLabelText(label_text, { source_type });
     const evidence = bridgeLabelAnalysisToEvidence(analysis, studies);
     const result = toolOutput({ analysis, evidence });
@@ -372,7 +391,7 @@ function createServer(): McpServer {
       text: evidence.needs_human_review ? `${summary} Review the flagged rows and label warnings.` : summary,
     });
     return result;
-  });
+  }));
   return server;
 }
 

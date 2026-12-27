@@ -1,4 +1,6 @@
-# Supplement Intelligence portable plugin package v1.5.0
+# Supplement Intelligence portable plugin package v1.5.1
+
+Version 1.5.1 lets ingredient and guide search understand short questions, common spellings and drug brand names, and removes outdated wording about tracked products.
 
 Version 1.5.0 adds ingredient and peptide guides to GLP-1 guide search and updates the MCP Registry description to reflect the current tools.
 

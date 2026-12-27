@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "supplement-intelligence",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Research supplement ingredients and analyze Supplement Facts labels you provide.",
   "author": {
     "name": "Supplement Intelligence",
@@ -97,7 +97,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 1.5.0 adds ingredient and peptide guides to GLP-1 guide search and updates the MCP Registry description to reflect the current tools."
+        "release_notes": "Version 1.5.1 lets ingredient and guide search understand short questions, common spellings and drug brand names, and removes outdated wording about tracked products."
       }
     }
   }

@@ -40,7 +40,7 @@ V1 returns structured MCP content only and does not advertise a UI output templa
 The MCP Worker bundles ingredient evidence and guide metadata at deployment. It excludes the archived product catalog. The sync step runs automatically before validation/deployment, and generated copies are not maintained in Git. Tool outputs expose explicit data-version and review/check-date fields so ChatGPT does not need to infer freshness from prose.
 
 ## Operational telemetry
-V1.1 logs only tool name, success/error status, latency, and data version. Query text, ingredient/product input, medical details, and returned content are not logged by the application telemetry wrapper.
+Every tool logs only tool name, success/error status, latency, and data version. Query text, ingredient/product input, medical details, and returned content are not logged by the application telemetry wrapper.
 
 ## V1.2 review evidence
 Selected ingredient records include a structured `review_evidence` array derived from verified systematic reviews, meta-analyses, umbrella reviews, or comparable higher-level human evidence. Each record includes the finding and limitations together. These records remain ingredient-level evidence and are never treated as proof of finished-product efficacy.

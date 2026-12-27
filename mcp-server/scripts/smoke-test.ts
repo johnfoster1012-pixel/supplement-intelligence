@@ -73,6 +73,16 @@ try {
     throw new Error("CoQ10 synonym search did not resolve.");
   }
 
+  const question = await callTool("search_supplement_intelligence", { query: "Does creatine cause weight gain?" });
+  const asked = (question.structuredContent as { results?: Array<{ slug: string }> })?.results;
+  if (asked?.length !== 1 || asked[0].slug !== "creatine-monohydrate") {
+    throw new Error("Question search did not find only the creatine record.");
+  }
+  const brand = await callTool("find_educational_guides", { query: "Wegovy" });
+  if (!(brand.structuredContent as { count: number })?.count) {
+    throw new Error("Guide search did not match a drug brand name.");
+  }
+
   const ingredient = await callTool("get_ingredient_evidence", { slug: "creatine-monohydrate" });
   const ingredientJson = JSON.stringify(ingredient.structuredContent ?? ingredient.content).toLowerCase();
   if (!ingredientJson.includes("last_reviewed_at") || !ingredientJson.includes("source_count")) {
@@ -172,6 +182,8 @@ try {
           "peptide-guide-search",
           "creatine-search",
           "ingredient-prefix-search",
+          "question-search",
+          "brand-name-guide-search",
           "label-analyzer-proprietary-blend",
           "fish-oil-synonym",
           "coq10-synonym",
