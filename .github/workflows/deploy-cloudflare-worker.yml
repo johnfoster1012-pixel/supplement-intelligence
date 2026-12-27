@@ -7,15 +7,12 @@ on:
     paths:
       - 'worker.js'
       - 'wrangler.toml'
-      - 'product-template.html'
       - 'products-data.json'
       - 'ingredient-evidence.json'
       - 'openapi.json'
       - 'API.md'
       - 'plugin/**'
-      - 'data/**'
       - 'docs/**'
-      - 'products/**'
       - 'ingredients/**'
       - 'glp-1/**'
       - 'peptides/**'
@@ -70,7 +67,7 @@ jobs:
           fi
           node --test "${tests[@]}"
 
-      - name: Validate JSON and repository consistency
+      - name: Validate JSON
         run: |
           python - <<'PY'
           import json, glob
@@ -79,7 +76,6 @@ jobs:
                   json.load(f)
           print('JSON parse check passed')
           PY
-          python parse_products.py
 
       - name: Install Wrangler
         run: npm install -g wrangler

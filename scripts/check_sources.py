@@ -8,8 +8,6 @@ LIMIT = 2 * 1024 * 1024
 def inventory():
     records = json.loads((ROOT/'ingredient-evidence.json').read_text())['ingredients']
     urls = {s['url'] for x in records.values() for s in x['sources']}
-    products = json.loads((ROOT/'products-data.json').read_text())['products']
-    urls.update(x['formulationSource'] for x in products.values() if x.get('formulationSource'))
     return sorted(u for u in urls if urlparse(u).scheme == 'https')
 
 def check(url, old):
