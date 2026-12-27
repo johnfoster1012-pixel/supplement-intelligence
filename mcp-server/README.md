@@ -15,7 +15,8 @@ The Worker is stateless and read-only. It bundles ingredient evidence and educat
 - Type-check, development, and deployment scripts refresh those snapshots automatically before use.
 - Generated snapshots are gitignored, so there is no second maintained copy to drift out of sync.
 - Tool responses include a data version and snapshot revision. Ingredient responses also include the review date and source count.
-- Application telemetry logs only tool name, success/error, latency, and data version. Query content is not logged by the telemetry wrapper.
+- All eight tools log one `mcp_tool_call` line with only the tool name, success/error, latency, and data version. Questions, claims and label text are never logged. A call rejected by input validation does not reach the tool and is not counted.
+- `wrangler.toml` stores those lines in Workers Logs, which keeps them for up to 7 days. To count label checks, filter `event = mcp_tool_call` and group by `tool`. Invocation logs are off, so request headers are not stored.
 
 ## V1.2 structured evidence
 
@@ -26,6 +27,8 @@ For reviewed ingredients with higher-level human evidence, `get_ingredient_evide
 ### search_supplement_intelligence
 Search reviewed ingredient evidence with normalized synonym handling for common terms such as fish oil/omega-3, CoQ10/coenzyme Q10, ALA/alpha-lipoic acid, and turmeric/curcumin.
 Single-word prefixes of at least four characters can return a `partial_identity` match. These matches are for discovery only. Claim checks and label comparisons still require a recognized ingredient identity.
+
+When that matching finds nothing, `src/discovery.ts` reads the search as a short question: it finds ingredient names, listed misspellings and listed synonyms inside the sentence, or falls back to a topic. Each question match carries an `applicability` note, which names any words the record does not mention. The word lists are explicit, with no approximate matching, and claim checks and label tools do not use them.
 
 ### get_ingredient_evidence
 Return evidence posture, studied context, safety, product-directness notes, and sources for one reviewed ingredient.
@@ -89,7 +92,7 @@ Run `npm test` for offline MCP transport tests, `npm run typecheck`, then `npx w
 - **check_supplement_claim** takes the verbatim claim, outcome, and optional ingredient and product. Exact curated wording can receive an assessment; related outcome studies and review summaries remain available when wording differs. Product claims do not inherit ingredient verdicts. Unreviewed drafts are excluded from study results. A missing grade means ungraded.
 - **compare_supplement_label** accepts structured quantities per serving, label text, serving information and uncertainties. The tool compares daily mass only when units, basis, serving information and preparation description permit. For other ingredients it links to the catalog's narrative research context. Neither description nor mass proves chemical equivalence.
 - **analyze_supplement_label** takes `label_text` (nonblank, up to 12,000 characters) and optional `source_type` (`text` by default or `ocr`). It reports proprietary blend totals separately from individual amounts and compares disclosed mass per serving with studied daily mass when form and weight basis match. `structuredContent` contains `analysis`, `evidence`, `data_version`, and `snapshot_revision`. The first MCP text block contains the same JSON, and the second summarizes comparison coverage and whether human review is needed. Invalid arguments return an MCP tool error naming the affected field.
-- **find_educational_guides** searches titles and canonical paths from published GLP-1, ingredient and peptide guides. The guide status and recorded search date are independent of formal medical review.
+- **find_educational_guides** searches titles and canonical paths from published GLP-1, ingredient and peptide guides. If no title has every word, it also tries listed spellings, US drug brand names and the main subject; a `note` says when only the subject matched. The guide status and recorded search date are independent of formal medical review.
 
 `evidence/outcomes.json` is a small curated index. Two records structure findings from existing reviewed ingredient records; their dates refer to the underlying review, not new editorial sign-off. Their letter grades are unknown. A third draft awaits review. Full-text verification versus abstract verification is documented in each record's source locator. No live literature search occurs at request time.
 

@@ -4,6 +4,14 @@ compatibility_date = "2026-10-02"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# Keep the one-line tool counts from logToolEvent. Cloudflare holds them for up to 7 days.
+# Invocation logs stay off because they record request headers, which can include IP addresses.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = false
+
 [[routes]]
 pattern = "mcp.supplement-intelligence.com"
 custom_domain = true
