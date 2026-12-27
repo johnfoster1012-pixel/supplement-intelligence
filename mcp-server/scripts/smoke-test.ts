@@ -112,6 +112,30 @@ try {
     throw new Error(`Reviewed ingredient library did not report ${expectedIngredientCount} topics.`);
   }
 
+  const claim = await callTool("check_supplement_claim", {
+    ingredient: "berb", outcome: "HbA1c", claim: "Lowers HbA1c",
+  });
+  const assessment = claim.structuredContent as { status: string; grade: string | null };
+  if (assessment?.status !== "needs_clarification" || assessment.grade !== null) {
+    throw new Error("The claim checker must ask for clarification on an incomplete ingredient name.");
+  }
+
+  const label = await callTool("compare_supplement_label", {
+    ingredients: [{ name: "magnesium glycinate", blend_total_only: true }],
+  });
+  const rowsCompared = (label.structuredContent as {
+    rows: Array<{ quantity_status: string; label_mg_per_day: number | null }>;
+  })?.rows;
+  if (rowsCompared?.[0]?.quantity_status !== "individual_amount_undisclosed" || rowsCompared[0].label_mg_per_day !== null) {
+    throw new Error("Label comparison must preserve an undisclosed ingredient amount.");
+  }
+
+  const guides = await callTool("find_educational_guides", { query: "BPC-157" });
+  const links = (guides.structuredContent as { results: Array<{ url: string }> })?.results;
+  if (!links?.some(guide => guide.url === "https://supplement-intelligence.com/peptides/bpc-157")) {
+    throw new Error("Guide search did not return the BPC-157 page.");
+  }
+
   const analyzer = await callTool("analyze_supplement_label", {
     source_type: "text",
     label_text: [
@@ -143,6 +167,9 @@ try {
         endpoint,
         tools: names,
         checks: [
+          "claim-clarification",
+          "label-comparison-undisclosed-amount",
+          "peptide-guide-search",
           "creatine-search",
           "ingredient-prefix-search",
           "label-analyzer-proprietary-blend",

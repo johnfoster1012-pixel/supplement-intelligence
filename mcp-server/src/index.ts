@@ -342,12 +342,12 @@ function createServer(): McpServer {
 
   const guideInput = z.object({ query: z.string().trim().min(2).max(120) });
   server.registerTool("find_educational_guides", {
-    description:"Find published Supplement Intelligence guides in the GLP-1 library only. Other website guides may be outside this tool’s scope. Guides are not trial evidence.",
+    description:"Find published Supplement Intelligence guides on GLP-1, ingredient and peptide topics by title or URL. Guides are not trial evidence.",
     inputSchema:guideInput, annotations:readOnlyAnnotations
   }, async ({query})=>{
     const words=norm(query).split(" ").filter(Boolean);
     const results=guides.filter(g=>words.length>0 && words.every(w=>(" "+norm(g.title+" "+g.url.split("/").slice(3).join(" "))+" ").includes(" "+w+" ")));
-    return toolOutput({count:results.length,results,scope:"published GLP-1 educational guides only"});
+    return toolOutput({count:results.length,results,scope:"published GLP-1, ingredient and peptide guides"});
   });
   server.registerTool("check_supplement_claim", {
     description:"Check exact claim wording against curated outcome assessments. Extract only the label claim, ingredient, product if applicable and measured outcome. Missing coverage is not evidence of no effect.",

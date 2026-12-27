@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,17 +22,27 @@ if (dandelion?.studied_context) {
 }
 writeFileSync(path.join(dataDir, 'ingredient-evidence.json'), JSON.stringify(json));
 
-// Derive educational guide metadata from the canonical pages, never from model output.
+// Read the actual route maps without dispatching a request or scanning ordinary ingredient pages.
+const worker = readFileSync(path.join(repoRoot, "worker.js"), "utf8");
+const sections = runInNewContext(
+  worker + "\n;({ 'glp-1': GLP1_GUIDES, ingredients: INGREDIENT_TOPIC_GUIDES, peptides: PEPTIDE_GUIDES })",
+  { addEventListener() {} },
+  { filename: "worker.js", timeout: 1000 },
+);
 
-const guides = readdirSync(path.join(repoRoot, "glp-1"))
-  .filter((f) => f.endsWith(".html"))
-  .sort()
-  .map((f) => {
-    const html = readFileSync(path.join(repoRoot, "glp-1", f), "utf8");
-    const title = /<title>([^<]+)<\/title>/.exec(html)?.[1]?.split(" | ")[0];
-    const url = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
-    if (!title || !url?.startsWith("https://supplement-intelligence.com/glp-1"))
-      throw Error("Invalid guide metadata: " + f);
+const guides = Object.entries(sections).flatMap(([section, routes]) => {
+  if (!routes.size) throw Error("Empty guide registry: " + section);
+  // Keep the previous filename order for existing GLP-1 results.
+  const entries = [...routes].sort((a, b) => a[1].file.localeCompare(b[1].file));
+  return entries.map(([slug, { file }]) => {
+    if (!file || !file.startsWith(section + "/") || !/^[a-z0-9-]+\/[a-z0-9-]+\.html$/.test(file))
+      throw Error(`Invalid guide file for ${section}/${slug}`);
+    const html = readFileSync(path.join(repoRoot, file), "utf8");
+    const title = /<title>([^<]+)<\/title>/i.exec(html)?.[1]?.split(" | ")[0].trim();
+    const url = /<link rel="canonical" href="([^"]+)"/i.exec(html)?.[1];
+    const route = slug ? section + "/" + slug : section;
+    if (!title || url !== "https://supplement-intelligence.com/" + route)
+      throw Error("Missing title or invalid canonical URL in " + file);
     return {
       title,
       url,
@@ -48,6 +59,7 @@ const guides = readdirSync(path.join(repoRoot, "glp-1"))
       last_evidence_review: null,
     };
   });
+});
 writeFileSync(path.join(dataDir, "guides.json"), JSON.stringify(guides));
 
 // Snapshot identity tracks content even when legacy catalog dates are unchanged.
