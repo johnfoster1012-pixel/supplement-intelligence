@@ -1,4 +1,4 @@
-# Supplement Intelligence portable plugin package v1.4.1
+# Supplement Intelligence portable plugin package v1.4.2
 
 This folder is the portable Agent Plugins package for Supplement Intelligence.
 
@@ -14,6 +14,8 @@ This folder is the portable Agent Plugins package for Supplement Intelligence.
 Use `analyze_supplement_label` to parse pasted Supplement Facts or OCR text and map eligible label rows to reviewed studies. It records proprietary-blend totals separately from undisclosed component amounts. The curated outcome catalog now has seven reviewed records, including ashwagandha, magnesium citrate, and prescription omega-3 evidence.
 
 V1.4.1 fixes three label-analyzer gaps: blend headers with a stated total, a branded extract name on a root-extract row, and rows whose Daily Value the label footnotes as not established. Analyzer output from 1.4.0 can differ on those labels.
+
+V1.4.2 updates the public listing to say what the plugin does now: it covers ingredient evidence and label analysis, and lists no products. Tool names are the same as in 1.4.1. Since 1.4.1 was first released, product records have been removed, so searches return ingredients only and `get_product_formulation` answers `not listed`.
 
 ## V1.3 tools
 

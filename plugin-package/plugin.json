@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "supplement-intelligence",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Research supplement ingredients and analyze Supplement Facts labels you provide.",
   "author": {
     "name": "Supplement Intelligence",
