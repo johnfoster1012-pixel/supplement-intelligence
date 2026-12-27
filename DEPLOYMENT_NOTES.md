@@ -4,7 +4,6 @@
 
 - Cloudflare Worker: `worker.js` (v11.10)
 - Current product data: `products-data.json`
-- Label-verification ledger: `data/product-label-verification.json`
 - Ingredient evidence: `ingredient-evidence.json`
 - Evidence method: `docs/EVIDENCE_METHOD.md`
 - AI guidance: `llm.txt` and `llms.txt`
