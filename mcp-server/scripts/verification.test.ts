@@ -407,9 +407,19 @@ test("worker MCP transport: discovery, retrieval, claim, label and guide respons
           x.content_type === "educational_guide",
       ),
     );
-    const limitedGuides = await call("find_educational_guides", { query: "magnesium glycinate vs citrate" });
-    assert.equal(limitedGuides.scope, "published GLP-1 educational guides only");
-    assert.deepEqual(limitedGuides.results, []);
+    for (const [query, path] of [
+      ["magnesium glycinate", "/ingredients/magnesium-glycinate-vs-citrate"],
+      ["magnesium glycinate vs citrate", "/ingredients/magnesium-glycinate-vs-citrate"],
+      ["creatine weight gain", "/ingredients/creatine-weight-gain"],
+      ["BPC-157", "/peptides/bpc-157"],
+      ["muscle loss", "/glp-1/muscle-loss"],
+    ]) {
+      const guides = await call("find_educational_guides", { query });
+      assert.equal(guides.scope, "published GLP-1, ingredient and peptide guides");
+      assert.ok(guides.results.some((guide: { url: string }) =>
+        guide.url === "https://supplement-intelligence.com" + path), query);
+    }
+    assert.deepEqual((await call("find_educational_guides", { query: "uva-ursi" })).results, []);
     assert.equal(
       (
         await client.callTool({

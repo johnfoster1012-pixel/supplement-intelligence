@@ -7,6 +7,9 @@ on:
       - 'products-data.json'
       - 'ingredient-evidence.json'
       - 'glp-1/**'
+      - 'peptides/**'
+      - 'ingredients/**'
+      - 'worker.js'
       - '.github/workflows/validate-mcp-worker.yml'
       - '.github/workflows/deploy-mcp-worker.yml'
   workflow_dispatch:

@@ -1,4 +1,6 @@
-# Supplement Intelligence portable plugin package v1.4.1
+# Supplement Intelligence portable plugin package v1.5.0
+
+Version 1.5.0 adds ingredient and peptide guides to GLP-1 guide search and updates the MCP Registry description to reflect the current tools.
 
 This folder is the portable Agent Plugins package for Supplement Intelligence.
 
